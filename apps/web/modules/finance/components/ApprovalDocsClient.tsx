@@ -58,7 +58,7 @@ export function ApprovalDocsClient({ accountant, lawyer }: Props) {
       });
       setResult(
         rpcError
-          ? 'O texto está publicado. O registo do parecer ainda não ficou gravado. A base precisa da actualização 0052.'
+          ? 'O texto está publicado. O parecer não ficou gravado. Não é um problema de página em falta.'
           : 'Parecer gravado. Não altera impostos, contratos nem dinheiro.',
       );
     } catch {

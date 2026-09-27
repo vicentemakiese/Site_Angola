@@ -13,8 +13,8 @@ export const agenteCopyPt = {
   demoTitle: 'Pré-visualização Beta do pipeline',
   demoHint:
     'Dados ilustrativos com o inventário Beta — para experimentar a jornada sem permissão de agente.',
-  demoVisits: 'Visitas',
-  demoAgenda: 'Agenda',
+  demoVisits: 'Visitas de demonstração',
+  demoAgenda: 'Agenda de demonstração',
   demoPipeline: 'Pipeline',
   requestAgent: 'Pedir activação (contacto)',
   requestAgentHint:

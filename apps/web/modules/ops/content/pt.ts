@@ -81,7 +81,7 @@ export const opsCopyPt = {
     contractsCompleted: 'Contratos terminados',
     soonFree: 'Prestes a libertar',
     newClients: 'Novos clientes',
-    partners: 'Parceiros',
+    partners: 'Parceiros com casa',
     agents: 'Agentes',
     trustPending: 'Confiança pendente',
     avgOccupancy: 'Ocupação média',

@@ -53,7 +53,7 @@ export function ExploreListClient() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [offset, setOffset] = useState(0);
+  const [cursor, setCursor] = useState<{ at: string; id: string } | null>(null);
   const [hasMore, setHasMore] = useState(true);
   const [filters, setFilters] = useState<Filters>({ futureAvailability: futureMode });
 
@@ -67,7 +67,7 @@ export function ExploreListClient() {
   const inflight = useRef(false);
 
   const fetchPage = useCallback(
-    async (nextOffset: number, nextFilters: Filters, replace: boolean) => {
+    async (nextCursor: { at: string; id: string } | null, nextFilters: Filters, replace: boolean) => {
       if (inflight.current) return;
       inflight.current = true;
       if (replace) setLoading(true);
@@ -80,7 +80,7 @@ export function ExploreListClient() {
         propertyType: nextFilters.propertyType || null,
         query: nextFilters.query || null,
         futureAvailability: nextFilters.futureAvailability,
-        offset: nextOffset,
+        cursor: replace ? null : nextCursor,
         limit: PAGE_SIZE,
       });
 
@@ -91,7 +91,7 @@ export function ExploreListClient() {
       } else {
         const openFeed =
           replace &&
-          nextOffset === 0 &&
+          nextCursor == null &&
           !nextFilters.futureAvailability &&
           !nextFilters.query &&
           !nextFilters.purpose &&
@@ -105,7 +105,7 @@ export function ExploreListClient() {
         }
         setError(null);
         setRows((prev) => (replace ? nextRows : [...prev, ...result.data.rows]));
-        setOffset(result.data.nextOffset);
+        setCursor(result.data.nextCursor);
         setHasMore(result.data.hasMore);
       }
 
@@ -130,9 +130,9 @@ export function ExploreListClient() {
 
   function applyFilters(next: Filters) {
     setFilters(next);
-    setOffset(0);
+    setCursor(null);
     setHasMore(true);
-    void fetchPage(0, next, true);
+    void fetchPage(null, next, true);
   }
 
   useEffect(() => {
@@ -154,7 +154,7 @@ export function ExploreListClient() {
       setProvince(next.province || '');
       setCity(next.city || '');
       setFilters(next);
-      await fetchPage(0, next, true);
+      await fetchPage(null, next, true);
     }
     if (sessionStatus === 'error') {
       setLoading(false);
@@ -174,14 +174,14 @@ export function ExploreListClient() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          void fetchPage(offset, filters, false);
+          void fetchPage(cursor, filters, false);
         }
       },
       { root: scrollRoot, rootMargin: '480px 0px', threshold: 0 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [canExplore, loading, hasMore, offset, filters, fetchPage]);
+  }, [canExplore, loading, hasMore, cursor, filters, fetchPage]);
 
   return (
     <SessionStatusGate status={sessionStatus} error={sessionError}>

@@ -208,11 +208,18 @@ export type ExploreFilters = {
 };
 
 export type ExplorePageParams = ExploreFilters & {
-  /** Zero-based row offset (Supabase range). */
+  /** Zero-based row offset. Prefer cursor once the feed has started. */
   offset?: number;
   /** Page size — keep small for feed fluidity (default 12). */
   limit?: number;
+  /**
+   * Continues after the last row already shown.
+   * Avoids counting from the start, which gets slow as the catalogue grows.
+   */
+  cursor?: ExploreCursor | null;
 };
+
+export type ExploreCursor = { at: string; id: string };
 
 export type ExplorePageResult = {
   rows: HousingPropertyRow[];
@@ -220,6 +227,7 @@ export type ExplorePageResult = {
   limit: number;
   hasMore: boolean;
   nextOffset: number;
+  nextCursor: ExploreCursor | null;
 };
 
 const DEFAULT_EXPLORE_LIMIT = 12;
@@ -292,9 +300,19 @@ export async function exploreActivePropertiesPage(
       query = query.eq('property_type', params.propertyType.trim());
     }
 
-    // Fetch one extra row to detect hasMore without a separate count query.
-    const from = offset;
-    const to = offset + limit; // inclusive end → limit+1 rows when available
+    if (params.cursor?.at && params.cursor.id) {
+      const at = `"${params.cursor.at}"`;
+      const id = `"${params.cursor.id}"`;
+      const column = futureOnly ? 'expected_available_on' : 'created_at';
+      const older = futureOnly
+        ? `${column}.gt.${at},and(${column}.eq.${at},id.gt.${id})`
+        : `${column}.lt.${at},and(${column}.eq.${at},id.lt.${id})`;
+      query = query.or(older);
+    }
+
+    // One extra row tells us there is another page, without counting the whole table.
+    const from = params.cursor ? 0 : offset;
+    const to = from + limit;
     const { data, error } = await query.range(from, to);
     if (error) return { ok: false, message: copy.loadError };
 
@@ -308,6 +326,10 @@ export async function exploreActivePropertiesPage(
     );
     const hasMore = rows.length > limit;
     if (hasMore) rows = rows.slice(0, limit);
+    const last = rows[rows.length - 1];
+    const cursorAt = futureOnly ? last?.expected_available_on : last?.created_at;
+    const nextCursor =
+      hasMore && last && cursorAt ? { at: cursorAt, id: last.id } : null;
 
     return {
       ok: true,
@@ -317,6 +339,7 @@ export async function exploreActivePropertiesPage(
         limit,
         hasMore,
         nextOffset: offset + rows.length,
+        nextCursor,
       },
     };
   } catch {

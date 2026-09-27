@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AppSessionData } from '@/modules/authentication/components/app-session';
 import { getIdentidadeCopy } from '@/modules/identidade/content';
 import { buildKisKaiSuggestions } from '@/modules/identidade/lib/trust-center';
@@ -115,11 +115,13 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
   const [stats, setStats] = useState<OpsStats | null>(null);
   const [kisInsights, setKisInsights] = useState<KaiInsight[]>([]);
   const [loading, setLoading] = useState(true);
+  const loadedOnce = useRef(false);
+  const rolesKey = session.roles.join(',');
 
   useEffect(() => {
     let cancelled = false;
     async function run() {
-      setLoading(true);
+      if (!loadedOnce.current) setLoading(true);
       const client = createBrowserClient();
       const {
         data: { user },
@@ -135,6 +137,7 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
       const [data, identity] = await Promise.all([loadOpsStats(user.id), loadMyIdentity()]);
       if (!cancelled) {
         setStats(data);
+        loadedOnce.current = true;
         setKisInsights(
           identity.ok ? buildKisKaiSuggestions(identity.data, getIdentidadeCopy(locale)) : [],
         );
@@ -145,7 +148,7 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
     return () => {
       cancelled = true;
     };
-  }, [session.roles, mode, locale]);
+  }, [rolesKey, mode, locale]);
 
   const insights = useMemo(() => {
     const ops = stats ? buildKaiInsights(mode, stats) : [];

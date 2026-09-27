@@ -86,7 +86,9 @@ export function ProviderCardClient() {
             />
           ) : (
             <article className="kuteka-detail-panel p-5">
-              <p className="kuteka-detail-eyebrow">{providerCategoryLabel(row.category)}</p>
+              <p className="kuteka-detail-eyebrow">
+                {row.description?.match(/^Tipo: (.+)$/m)?.[1] ?? providerCategoryLabel(row.category)}
+              </p>
               <Heading level={1}>{row.business_name}</Heading>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Badge variant="success">{row.active ? 'Prestador activo' : 'Pendente'}</Badge>

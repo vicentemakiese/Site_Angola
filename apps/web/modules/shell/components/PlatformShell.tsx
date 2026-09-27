@@ -14,6 +14,8 @@ import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { getShellCopy } from '../content';
 import { groupNavItems, isNavItemActive, visibleNavItems } from '../nav';
 import { NavIcon } from '../nav-icons';
+import { PlatformSearch } from './PlatformSearch';
+import { KaiDesk } from '@/modules/ops/components/KaiDesk';
 import { AtmosphereBackground } from './AtmosphereBackground';
 import { RoleRouteGuard } from './RoleRouteGuard';
 import { TopbarActions } from './TopbarActions';
@@ -239,6 +241,7 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
         >
           <main className="kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 sm:px-6 sm:py-6">
             <div className="flex flex-col gap-5">
+              <PlatformSearch />
               <RoleRouteGuard>{children}</RoleRouteGuard>
             </div>
           </main>
@@ -287,6 +290,7 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           </aside>
         </div>
       ) : null}
+      <KaiDesk mode={mode} />
     </div>
   );
 }

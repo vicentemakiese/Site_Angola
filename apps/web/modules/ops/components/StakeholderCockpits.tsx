@@ -143,7 +143,7 @@ export function SupervisorOpsCockpit({ s, loading }: { s: OpsStats | null; loadi
       subtitle="Processos atribuídos, análise de patrimónios, pendências, SLA, contacto PP e escalação."
       stats={[
         { label: 'Confiança pendente', value: String(s?.trustPending ?? 0), href: '/app/confianca/revisao' },
-        { label: 'Parceiros', value: String(s?.partnersCount ?? 0), href: '/app/admin/utilizadores?papel=patrimonial_partner' },
+        { label: 'Parceiros com casa', value: String(s?.partnersCount ?? 0), href: '/app/admin/utilizadores?papel=patrimonial_partner' },
         { label: 'Agentes', value: String(s?.agentsCount ?? 0), href: '/app/admin/utilizadores?papel=certified_agent' },
         { label: 'Contratos activos', value: String(s?.contractsActiveTotal ?? 0), href: '/app/contratos?estado=active' },
         { label: 'Libertações futuras', value: String(s?.propertiesFutureFree ?? 0), href: '/app/habitacao/explorar?disponibilidade=futura' },
@@ -189,12 +189,12 @@ export function FounderOpsCockpit({ s, loading }: { s: OpsStats | null; loading:
       title="Founder Center · visão executiva"
       subtitle="Governação, pessoas institucionais, flags, KOCC, auditoria e escalações no topo."
       stats={[
-        { label: 'Utilizadores', value: realUsers != null ? String(realUsers) : s ? String(s.users) : '—', href: '/app/admin/utilizadores', settled: realUsers != null },
-        { label: 'Parceiros', value: String(s?.partnersCount ?? 0), href: '/app/admin/utilizadores?papel=patrimonial_partner' },
-        { label: 'Agentes', value: String(s?.agentsCount ?? 0), href: '/app/admin/utilizadores?papel=certified_agent' },
-        { label: 'Contratos activos', value: String(s?.contractsActiveTotal ?? 0), href: '/app/contratos?estado=active' },
-        { label: 'Ocupação', value: s?.occupancyPct != null ? `${s.occupancyPct}%` : '—', href: '/app/patrimonios' },
-        { label: 'Receita mensal', value: formatAoa(s?.monthlyRevenueAoa), href: '/app/super?tab=revenue' },
+        { label: 'Utilizadores', value: realUsers != null ? String(realUsers) : '…', href: '/app/admin/utilizadores', settled: realUsers != null },
+        { label: 'Parceiros com casa', value: s ? String(s.partnersCount) : '…', href: '/app/admin/utilizadores?papel=patrimonial_partner', settled: s != null },
+        { label: 'Agentes', value: s ? String(s.agentsCount) : '…', href: '/app/admin/utilizadores?papel=certified_agent', settled: s != null },
+        { label: 'Contratos activos', value: s ? String(s.contractsActiveTotal) : '…', href: '/app/contratos?estado=active', settled: s != null },
+        { label: 'Ocupação', value: s ? (s.occupancyPct != null ? `${s.occupancyPct}%` : '—') : '…', href: '/app/patrimonios', settled: s != null },
+        { label: 'Receita mensal', value: s ? formatAoa(s.monthlyRevenueAoa) : '…', href: '/app/super?tab=revenue', settled: s != null },
       ]}
       links={[
         { href: '/app/fundador', label: 'Founder Center', primary: true },

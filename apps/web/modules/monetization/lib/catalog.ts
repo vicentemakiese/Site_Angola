@@ -16,6 +16,10 @@ export function urgencyOptionLabel(value: SmartMoveUrgency, locale: AppLocale = 
 
 export const PROVIDER_CATEGORIES = [
   { value: 'all', label: 'Todas' },
+  { value: 'agency', label: 'Agência imobiliária' },
+  { value: 'bank', label: 'Banco e crédito à habitação' },
+  { value: 'condo', label: 'Administração de condomínio' },
+  { value: 'construction', label: 'Construção' },
   { value: 'cleaning', label: 'Limpeza' },
   { value: 'moving', label: 'Mudanças' },
   { value: 'painting', label: 'Pintura' },

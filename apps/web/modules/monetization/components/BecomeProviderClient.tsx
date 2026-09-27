@@ -14,7 +14,7 @@ const PATH = ['Conta', 'Três dados', 'Aprovação', 'Activo'];
 export function BecomeProviderClient() {
   const { status, error: sessionError } = useAppSession();
   const [businessName, setBusinessName] = useState('');
-  const [category, setCategory] = useState('cleaning');
+  const [category, setCategory] = useState('agency');
   const [phone, setPhone] = useState('');
   const [about, setAbout] = useState('');
   const [more, setMore] = useState(false);
@@ -67,7 +67,7 @@ export function BecomeProviderClient() {
           <p className="kuteka-detail-eyebrow">Rede de prestadores</p>
           <Heading level={1}>Registar a empresa</Heading>
           <Text className="mt-1 text-slate-700">
-            Três dados chegam. O pedido fica pendente até um Administrador, o Super Admin ou um Founder o activar. Não tem de ser o Owner. Não há pagamento neste passo.
+            Serve para empresa, agência imobiliária, banco, administração de condomínio, construção e ofícios da casa. Três dados chegam. O pedido fica pendente até um Administrador, o Super Admin ou um Founder o activar. Não tem de ser o Owner. Não há pagamento neste passo.
           </Text>
           <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {PATH.map((step, index) => (
@@ -118,7 +118,7 @@ export function BecomeProviderClient() {
                 minLength={12}
                 value={about}
                 onChange={(e) => setAbout(e.target.value)}
-                placeholder="Ex.: limpeza de apartamentos em Talatona, de segunda a sábado."
+                placeholder="Ex.: agência de venda em Luanda, ou crédito à habitação."
                 className="mt-1 min-h-24 w-full rounded-kuteka border border-slate-300 px-3 py-2 text-sm"
               />
             </div>

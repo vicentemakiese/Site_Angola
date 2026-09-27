@@ -10,7 +10,8 @@ import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { LOCALE_INTL_TAG } from '@/modules/i18n/types';
 import { ResidentOpsClient } from '@/modules/ops/components/ResidentOpsClient';
 import { getHabitacaoCopy } from '../content';
-import { visitRequestState } from '../lib/visit-request';
+import { VisitDayCalendar } from './VisitDayCalendar';
+import { visitRequestState, visitWhen } from '../lib/visit-request';
 import { PreferencesForm } from './PreferencesForm';
 import { cancelMyVisitRequest } from '../services/housing-client';
 
@@ -77,6 +78,17 @@ export function ClientHubClient() {
   const shown = vista === 'visitas'
     ? interests.filter((row) => visitRequestState(row.notes) !== 'none')
     : interests;
+  const visitDays = useMemo(() => {
+    const groups = new Map<string, InterestRow[]>();
+    for (const row of shown) {
+      const day = visitWhen(row.notes).day;
+      if (!day) continue;
+      const list = groups.get(day) ?? [];
+      list.push(row);
+      groups.set(day, list);
+    }
+    return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
+  }, [shown]);
 
   function interestStatus(status: string): string {
     if (status === 'submitted') return 'Enviado';
@@ -162,9 +174,29 @@ export function ClientHubClient() {
           </h2>
           <p className="kuteka-detail-meta mt-1">
             {vista === 'visitas'
-              ? 'Só aparecem os pedidos em que indicou um dia. Aceite significa que o agente viu o pedido. A hora exacta combina-se por mensagem.'
+              ? 'Os dias abaixo são os que pediu. Não há hora marcada. A hora combina-se por mensagem.'
               : copy.hub.favorites.description}
           </p>
+          {vista === 'visitas' && visitDays.length > 0 ? (
+            <>
+              <VisitDayCalendar
+                marks={visitDays.map(([day, rows]) => ({
+                  day,
+                  titles: rows.map((row) => row.properties?.title ?? 'Imóvel'),
+                }))}
+              />
+              <ul className="mt-3 flex flex-col gap-2">
+              {visitDays.map(([day, rows]) => (
+                <li key={day} className="rounded-kuteka border border-slate-200 bg-white px-3 py-2 text-sm">
+                  <p className="font-semibold text-slate-900">{day}</p>
+                  <p className="text-slate-600">
+                    {rows.map((row) => row.properties?.title ?? 'Imóvel').join(' · ')}
+                  </p>
+                </li>
+              ))}
+              </ul>
+            </>
+          ) : null}
           {loading ? <p className="kuteka-detail-meta mt-4">{copy.hub.loading}</p> : null}
           {!loading && shown.length === 0 ? (
             <div className="mt-4 flex flex-col gap-3">

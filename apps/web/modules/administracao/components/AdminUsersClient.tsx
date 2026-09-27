@@ -10,8 +10,13 @@ import { EmptyState } from '@/modules/shell/components/EmptyState';
 import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { getAdministracaoCopy } from '../content';
-import { assignCertifiedAgent, fetchPlatformStats, listAdminUsers, type AdminUserRow } from '../services/admin-client';
+import { listPublishedPartnerIds } from '@/modules/ops/published-partners';
+import { assignCertifiedAgent, fetchPlatformStats, listAdminUsers, listSupervisorLinks, setSupervisorAgent, type AdminUserRow } from '../services/admin-client';
+import { createBrowserClient } from '@/lib/supabase/client';
 import { listMyAssignments, listOpenPropertyInterestLeads, type AgentAssignmentRow, type PropertyInterestLeadRow } from '@/modules/agente/services/agent-client';
+import { visitRequestState } from '@/modules/habitacao/lib/visit-request';
+import { listOperationalEscalations } from '../services/escalation-client';
+import { rememberWorkerPerformance } from '@/modules/ops/kai-ask';
 
 export function AdminUsersClient() {
   const { locale } = useLocale();
@@ -22,6 +27,7 @@ export function AdminUsersClient() {
   const denied = sessionStatus === 'ready' && !allowed;
 
   const [rows, setRows] = useState<AdminUserRow[]>([]);
+  const [publishedPartners, setPublishedPartners] = useState<string[]>([]);
   const [platformUsers, setPlatformUsers] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +39,40 @@ export function AdminUsersClient() {
   const [agentWork, setAgentWork] = useState<AgentAssignmentRow[]>([]);
   const [agentLeads, setAgentLeads] = useState<PropertyInterestLeadRow[]>([]);
   const [workNote, setWorkNote] = useState<string | null>(null);
+  const [handledEscalations, setHandledEscalations] = useState<number | null>(null);
+  const [teamLinks, setTeamLinks] = useState<{ supervisor_id: string; agent_id: string }[]>([]);
+  const [teamNote, setTeamNote] = useState<string | null>(null);
+  const [viewerId, setViewerId] = useState<string | null>(null);
+  const [supervisorPick, setSupervisorPick] = useState('');
+  const roles = session?.roles ?? [];
+  const supervisorOnly =
+    roles.includes('supervisor') &&
+    !roles.some((role) => ['administrator', 'super_administrator', 'founder', 'co_founder'].includes(role));
+  const canAssignTeam = roles.some((role) =>
+    ['administrator', 'super_administrator', 'founder', 'co_founder'].includes(role),
+  );
+
+  useEffect(() => {
+    if (!allowed) return;
+    let cancelled = false;
+    void (async () => {
+      const client = createBrowserClient();
+      const { data } = await client.auth.getUser();
+      if (!cancelled) setViewerId(data.user?.id ?? null);
+      const links = await listSupervisorLinks();
+      if (cancelled) return;
+      if (!links.ok) {
+        setTeamLinks([]);
+        setTeamNote('A equipa ainda não está na base. Um supervisor não vê agentes até isso estar gravado.');
+        return;
+      }
+      setTeamLinks(links.data);
+      setTeamNote(null);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [allowed, message]);
 
   useEffect(() => {
     try {
@@ -63,7 +103,9 @@ export function AdminUsersClient() {
       }
       setLoading(true);
       const result = await listAdminUsers();
+      const partners = await listPublishedPartnerIds();
       if (cancelled) return;
+      setPublishedPartners(partners);
       if (!result.ok) {
         setError(result.message);
         setRows([]);
@@ -107,14 +149,56 @@ export function AdminUsersClient() {
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return rows.filter((row) => {
-      if (role && !row.roles.includes(role)) return false;
+      if (role === 'patrimonial_partner') {
+        if (!row.roles.includes('patrimonial_partner') || !publishedPartners.includes(row.id)) return false;
+      } else if (role === 'partner_intent') {
+        if (!row.roles.includes('patrimonial_partner') || publishedPartners.includes(row.id)) return false;
+      } else if (role && !row.roles.includes(role)) return false;
+      if (supervisorOnly && row.roles.includes('certified_agent')) {
+        const mine = teamLinks.some((link) => link.supervisor_id === viewerId && link.agent_id === row.id);
+        if (!mine) return false;
+      }
       if (!q) return true;
       const name = (row.display_name ?? '').toLowerCase();
       return name.includes(q) || row.id.toLowerCase().includes(q);
     });
-  }, [query, role, rows]);
-  const openRow = shown.find((row) => row.id === openId) ?? rows.find((row) => row.id === openId) ?? null;
+  }, [publishedPartners, query, role, rows, supervisorOnly, teamLinks, viewerId]);
+
+  function partnerLabel(code: string, userId: string): string {
+    if (code === 'patrimonial_partner' && !publishedPartners.includes(userId)) {
+      return 'Intenção de parceiro';
+    }
+    return copy.roleLabels[code as keyof typeof copy.roleLabels] ?? code;
+  }
+
+  function roleText(row: AdminUserRow): string {
+    if (row.roles.length === 0) return 'Sem papel';
+    return row.roles.map((code) => partnerLabel(code, row.id)).join(', ');
+  }
+
+  const openRow = shown.find((row) => row.id === openId) ?? null;
   const openAgentId = openRow?.roles.includes('certified_agent') ? openRow.id : null;
+  const visitCounts = {
+    waiting: agentLeads.filter((row) => visitRequestState(row.notes) === 'requested').length,
+    accepted: agentLeads.filter((row) => visitRequestState(row.notes) === 'accepted').length,
+    cancelled: agentLeads.filter((row) => visitRequestState(row.notes) === 'cancelled').length,
+  };
+
+  useEffect(() => {
+    if (!openRow) return;
+    const name = openRow.display_name || 'Trabalhador sem nome';
+    const agentLine = openRow.roles.includes('certified_agent')
+      ? `Imóveis atribuídos: ${agentWork.length}. Interesses: ${agentLeads.length}. Visitas por aceitar: ${visitCounts.waiting}. Aceites: ${visitCounts.accepted}. Canceladas pelo cliente: ${visitCounts.cancelled}.`
+      : 'Não é agente. Não há imóveis nem visitas atribuídos a este papel.';
+    const escalationLine =
+      handledEscalations == null
+        ? 'Escalações: não consegui ler.'
+        : `Escalações que tratou: ${handledEscalations}.`;
+    rememberWorkerPerformance({
+      name,
+      reply: `${name}. ${agentLine} ${escalationLine} Avaliações, reclamações e tempo médio não têm registo. Não dou uma nota e não puno.`,
+    });
+  }, [openRow, agentWork.length, agentLeads.length, visitCounts.waiting, visitCounts.accepted, visitCounts.cancelled, handledEscalations]);
 
   useEffect(() => {
     if (!openAgentId) {
@@ -141,6 +225,30 @@ export function AdminUsersClient() {
     };
   }, [openAgentId]);
 
+  useEffect(() => {
+    if (!openId) {
+      setHandledEscalations(null);
+      return;
+    }
+    let cancelled = false;
+    void listOperationalEscalations(40).then((result) => {
+      if (cancelled) return;
+      if (!result.ok) {
+        setHandledEscalations(null);
+        return;
+      }
+      setHandledEscalations(
+        result.data.filter(
+          (row) =>
+            row.resolved_by === openId && (row.status === 'resolved' || row.status === 'acknowledged'),
+        ).length,
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [openId]);
+
   return (
     <SessionStatusGate status={sessionStatus} error={sessionError}>
       <div className="flex flex-col gap-8">
@@ -157,7 +265,7 @@ export function AdminUsersClient() {
                   ? `${platformUsers} pessoas reais na plataforma.`
                   : 'A contar as pessoas reais…'}
                 {rows.length > 0
-                  ? ` Esta lista mostra ${shown.length} de ${rows.length} carregadas (últimas 100).`
+                  ? ` Esta lista mostra ${shown.length} de ${rows.length} carregadas (últimas 100). Parceiro só é quem já publicou uma casa activa em seu nome.`
                   : ''}
               </p>
             ) : null}
@@ -214,7 +322,8 @@ export function AdminUsersClient() {
                   >
                     <option value="">Todos os papéis</option>
                     <option value="client">Cliente</option>
-                    <option value="patrimonial_partner">Parceiro</option>
+                    <option value="patrimonial_partner">Parceiro com casa publicada</option>
+                    <option value="partner_intent">Intenção de parceiro</option>
                     <option value="certified_agent">Agente</option>
                     <option value="service_provider">Prestador</option>
                     <option value="supervisor">Supervisor</option>
@@ -223,7 +332,12 @@ export function AdminUsersClient() {
                   </select>
                 </div>
                 {shown.length === 0 ? (
-                  <EmptyState title="Nenhuma pessoa neste filtro" description="Mude a pesquisa ou o papel." />
+                  <EmptyState title="Nenhuma pessoa neste filtro" description={supervisorOnly ? 'A sua equipa não tem agentes atribuídos, ou o filtro não encontra ninguém.' : 'Mude a pesquisa ou o papel.'} />
+                ) : null}
+                {supervisorOnly ? (
+                  <p className="text-sm text-slate-700">
+                    {teamNote ?? 'Só vê os agentes da sua equipa. Os outros não aparecem, mesmo que mude o endereço.'}
+                  </p>
                 ) : null}
                 {openRow ? (
                   <section className="kuteka-detail-panel flex flex-col gap-3 p-4">
@@ -242,7 +356,7 @@ export function AdminUsersClient() {
                       </div>
                       <div>
                         <dt className="text-xs uppercase text-slate-500">Papéis</dt>
-                        <dd>{openRow.roles.join(', ') || 'Sem papel'}</dd>
+                        <dd>{roleText(openRow)}</dd>
                       </div>
                       <div>
                         <dt className="text-xs uppercase text-slate-500">Estado</dt>
@@ -252,6 +366,83 @@ export function AdminUsersClient() {
                     <p className="text-sm text-slate-600">
                       Zona, sanções e tempo de resposta só aparecem quando houver registo. Esta ficha não inventa esses números e não muda papéis sensíveis.
                     </p>
+                    {openRow.roles.includes('certified_agent') ? (
+                      <div className="rounded-kuteka border border-slate-200 bg-white px-3 py-3 text-sm">
+                        <p className="font-semibold text-slate-900">Equipa do supervisor</p>
+                        {teamLinks.filter((link) => link.agent_id === openRow.id).length === 0 ? (
+                          <p className="mt-1 text-slate-600">Ainda sem supervisor atribuído.</p>
+                        ) : (
+                          <ul className="mt-1">
+                            {teamLinks
+                              .filter((link) => link.agent_id === openRow.id)
+                              .map((link) => (
+                                <li key={link.supervisor_id}>
+                                  {rows.find((row) => row.id === link.supervisor_id)?.display_name || 'Supervisor'}
+                                </li>
+                              ))}
+                          </ul>
+                        )}
+                        {canAssignTeam ? (
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <select
+                              aria-label="Supervisor da equipa"
+                              className="kuteka-ops-input"
+                              value={supervisorPick}
+                              onChange={(event) => setSupervisorPick(event.target.value)}
+                            >
+                              <option value="">Escolher supervisor</option>
+                              {rows
+                                .filter((row) => row.roles.includes('supervisor'))
+                                .map((row) => (
+                                  <option key={row.id} value={row.id}>
+                                    {row.display_name || row.id.slice(0, 8)}
+                                  </option>
+                                ))}
+                            </select>
+                            <Button
+                              type="button"
+                              disabled={!supervisorPick || busyId === openRow.id}
+                              onClick={() => {
+                                const agentId = openRow.id;
+                                const supervisorId = supervisorPick;
+                                if (!supervisorId) return;
+                                setBusyId(agentId);
+                                void setSupervisorAgent({ supervisorId, agentId, assign: true }).then(async (result) => {
+                                  setBusyId(null);
+                                  if (!result.ok) {
+                                    setError(result.message);
+                                    return;
+                                  }
+                                  setMessage('Agente colocado na equipa do supervisor.');
+                                  const links = await listSupervisorLinks();
+                                  if (links.ok) setTeamLinks(links.data);
+                                });
+                              }}
+                            >
+                              Atribuir à equipa
+                            </Button>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                    <div className="rounded-kuteka border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-800">
+                      <p className="font-semibold text-slate-900">Desempenho visível</p>
+                      {openRow.roles.includes('certified_agent') ? (
+                        <p className="mt-1">
+                          Imóveis atribuídos: {agentWork.length}. Interesses: {agentLeads.length}. Visitas por aceitar: {visitCounts.waiting}. Aceites: {visitCounts.accepted}. Canceladas pelo cliente: {visitCounts.cancelled}.
+                        </p>
+                      ) : (
+                        <p className="mt-1">Este papel não tem imóveis nem visitas atribuídos.</p>
+                      )}
+                      <p className="mt-1">
+                        {handledEscalations == null
+                          ? 'Escalações: ainda não li, ou esta conta não pode ler.'
+                          : `Escalações que tratou: ${handledEscalations}.`}
+                      </p>
+                      <p className="mt-1 text-slate-600">
+                        Avaliações, reclamações e tempo médio: sem registo. Não há nota. Abra a KAI e pergunte o desempenho desta pessoa.
+                      </p>
+                    </div>
                     {openRow.roles.includes('certified_agent') ? (
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
@@ -329,7 +520,7 @@ export function AdminUsersClient() {
                           {row.roles.length > 0 ? (
                             row.roles.map((code) => (
                               <Badge key={code} variant="brand">
-                                {copy.roleLabels[code as keyof typeof copy.roleLabels] ?? code}
+                                {partnerLabel(code, row.id)}
                               </Badge>
                             ))
                           ) : (

@@ -95,7 +95,7 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
   const shell = getShellCopy(locale);
   const feed = shell.feed;
   const [items, setItems] = useState<FeedStreamItem[]>([]);
-  const [offset, setOffset] = useState(0);
+  const [cursor, setCursor] = useState<{ at: string; id: string } | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [hydrated, setHydrated] = useState(false);
@@ -105,13 +105,13 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
   const inflight = useRef(false);
 
   const loadPage = useCallback(
-    async (nextOffset: number, nextPageIndex: number) => {
+    async (nextCursor: { at: string; id: string } | null, nextPageIndex: number) => {
       if (!canExplore || inflight.current) return;
       inflight.current = true;
-      if (nextOffset > 0) setLoadingMore(true);
+      if (nextCursor) setLoadingMore(true);
 
       const result = await exploreActivePropertiesPage({
-        offset: nextOffset,
+        cursor: nextCursor,
         limit: PAGE_SIZE,
       });
 
@@ -125,14 +125,14 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
       }
 
       let rows = result.data.rows;
-      if (nextOffset === 0) {
+      if (nextPageIndex === 0) {
         const demos = await listDemoPublications();
         rows = withDemoShowcase(rows, demos, readRetiredDemoCodes());
       }
 
       setError(null);
       setItems((prev) => appendFeedPage(prev, rows, nextPageIndex, locale));
-      setOffset(result.data.nextOffset);
+      setCursor(result.data.nextCursor);
       setPageIndex(nextPageIndex + 1);
       setHasMore(result.data.hasMore);
       setHydrated(true);
@@ -150,11 +150,11 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
       return;
     }
     setItems([]);
-    setOffset(0);
+    setCursor(null);
     setPageIndex(0);
     setHasMore(true);
     setHydrated(false);
-    void loadPage(0, 0);
+    void loadPage(null, 0);
   }, [canExplore, loadPage]);
 
   useEffect(() => {
@@ -170,14 +170,14 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          void loadPage(offset, pageIndex);
+          void loadPage(cursor, pageIndex);
         }
       },
       { root: scrollRoot, rootMargin: '640px 0px', threshold: 0 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [canExplore, hydrated, hasMore, offset, pageIndex, loadPage]);
+  }, [canExplore, hydrated, hasMore, cursor, pageIndex, loadPage]);
 
   const canRetireDemo =
     mode === 'founder' ||

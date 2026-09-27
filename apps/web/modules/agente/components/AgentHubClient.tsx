@@ -10,7 +10,8 @@ import { EmptyState } from '@/modules/shell/components/EmptyState';
 import { FlowNextSteps } from '@/modules/shell/components/FlowNextSteps';
 import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
-import { visitRequestState } from '@/modules/habitacao/lib/visit-request';
+import { visitRequestState, visitWhen } from '@/modules/habitacao/lib/visit-request';
+import { VisitDayCalendar } from '@/modules/habitacao/components/VisitDayCalendar';
 import { getAgenteCopy } from '../content';
 import { AGENT_DEMO_PIPELINE } from '../demo/pipeline';
 import {
@@ -331,14 +332,24 @@ export function AgentHubClient() {
             <section id="visitas" className="flex flex-col gap-2">
               <Heading level={2}>Visitas</Heading>
               <Text className="text-sm text-slate-600">
-                Por aceitar, já aceites e cancelados pelo cliente. Não é um calendário com hora marcada.
+                O dia pedido aparece quando o cliente o indicou. Não há hora marcada na Kuteka.
               </Text>
+              <VisitDayCalendar
+                marks={visitLeads.flatMap((lead) => {
+                  const day = visitWhen(lead.notes).day;
+                  return day ? [{ day, titles: [lead.property?.title ?? 'Imóvel'] }] : [];
+                })}
+              />
               <h3 className="text-sm font-semibold text-slate-900">Por aceitar · {visitLeads.length}</h3>
               <ul className="flex flex-col gap-2">
                 {visitLeads.map((lead) => (
                   <li key={`visit-${lead.id}`} className="rounded-kuteka border border-slate-200 bg-white px-4 py-3 text-sm">
                     <p className="font-medium text-slate-900">{lead.property?.title ?? lead.property_id}</p>
-                    <p className="text-slate-600">{lead.notes}</p>
+                    <p className="text-slate-600">
+                      {visitWhen(lead.notes).day
+                        ? `Dia pedido: ${visitWhen(lead.notes).day} · ${visitWhen(lead.notes).window ?? 'sem período'}`
+                        : lead.notes}
+                    </p>
                     <Button
                       type="button"
                       size="sm"
@@ -380,7 +391,11 @@ export function AgentHubClient() {
                 {acceptedVisits.map((lead) => (
                   <li key={`ok-${lead.id}`} className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm">
                     <p className="font-medium text-slate-900">{lead.property?.title ?? lead.property_id}</p>
-                    <p className="text-slate-600">{lead.notes}</p>
+                    <p className="text-slate-600">
+                      {visitWhen(lead.notes).day
+                        ? `Dia pedido: ${visitWhen(lead.notes).day} · ${visitWhen(lead.notes).window ?? 'sem período'}`
+                        : lead.notes}
+                    </p>
                   </li>
                 ))}
                 {!loading && acceptedVisits.length === 0 ? (
