@@ -26,13 +26,13 @@ A palavra «factura» no ecrã é um documento interno. Não é uma factura cert
 
 ## Separação que precisa da sua confirmação
 
-| Quem | Faz hoje | Não faz |
-|---|---|---|
-| Kuteka | Mostra dados que já estão na plataforma | Não declara impostos e não substitui a AGT |
+| Quem                 | Faz hoje                                                       | Não faz                                           |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------------------- |
+| Kuteka               | Mostra dados que já estão na plataforma                        | Não declara impostos e não substitui a AGT        |
 | Contabilista nomeado | Lê o financeiro necessário, prepara o fecho e anexa documentos | Não muda o Founder, flags, comissões nem dinheiro |
-| Founder | Nomeia o contabilista e autoriza, no futuro, um pagamento | Não inventa a regra fiscal nem a regra jurídica |
-| Canal oficial | Ainda não está ligado | Não há pagamento real a partir da Kuteka |
-| AGT | Autoridade fiscal | Não é um módulo da plataforma |
+| Founder              | Nomeia o contabilista e autoriza, no futuro, um pagamento      | Não inventa a regra fiscal nem a regra jurídica   |
+| Canal oficial        | Ainda não está ligado                                          | Não há pagamento real a partir da Kuteka          |
+| AGT                  | Autoridade fiscal                                              | Não é um módulo da plataforma                     |
 
 ## Perguntas para o seu parecer
 
