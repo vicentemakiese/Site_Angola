@@ -18,13 +18,13 @@ Essas decisões são do contabilista e, quando forem de direito, do jurista. A A
 
 ## Separação de responsabilidades
 
-| Quem | Faz | Não faz |
-|---|---|---|
-| Kuteka | Organiza os dados que já estão no Kuteka Pay e nas facturas internas | Não declara nem paga impostos |
-| Contabilista | Valida o tratamento, o fecho e os documentos em falta | Não muda o Founder, flags, comissões nem dinheiro |
-| Founder | Autoriza pagamentos quando o canal oficial existir | Não inventa a regra fiscal |
-| Canal oficial | Processa a declaração ou o pagamento | Ainda não está ligado |
-| AGT | Autoridade fiscal | Não é um módulo da Kuteka |
+| Quem          | Faz                                                                  | Não faz                                           |
+| ------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| Kuteka        | Organiza os dados que já estão no Kuteka Pay e nas facturas internas | Não declara nem paga impostos                     |
+| Contabilista  | Valida o tratamento, o fecho e os documentos em falta                | Não muda o Founder, flags, comissões nem dinheiro |
+| Founder       | Autoriza pagamentos quando o canal oficial existir                   | Não inventa a regra fiscal                        |
+| Canal oficial | Processa a declaração ou o pagamento                                 | Ainda não está ligado                             |
+| AGT           | Autoridade fiscal                                                    | Não é um módulo da Kuteka                         |
 
 ## O que o jurista deve confirmar
 

@@ -41,7 +41,13 @@ export function FindProviderClient() {
     const q = query.trim().toLowerCase();
     if (!q) return rows;
     return rows.filter((row) =>
-      [row.business_name, row.description, row.municipality, row.province, providerCategoryLabel(row.category)]
+      [
+        row.business_name,
+        row.description,
+        row.municipality,
+        row.province,
+        providerCategoryLabel(row.category),
+      ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
@@ -105,7 +111,10 @@ export function FindProviderClient() {
                 <li key={row.id} className="kuteka-detail-panel p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <Link href={`/app/servicos/ficha?id=${row.id}`} className="font-semibold text-slate-900 underline">
+                      <Link
+                        href={`/app/servicos/ficha?id=${row.id}`}
+                        className="font-semibold text-slate-900 underline"
+                      >
                         {row.business_name}
                       </Link>
                       <p className="text-sm text-slate-600">

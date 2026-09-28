@@ -40,7 +40,9 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
   const filteredGroups = groups
     .map(({ group, items: groupItems }) => ({
       group,
-      items: groupItems.filter((item) => !q || shell.items[item.labelKey].toLowerCase().includes(q)),
+      items: groupItems.filter(
+        (item) => !q || shell.items[item.labelKey].toLowerCase().includes(q),
+      ),
     }))
     .filter((group) => group.items.length > 0);
 

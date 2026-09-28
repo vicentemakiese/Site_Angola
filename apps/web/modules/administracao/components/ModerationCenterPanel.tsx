@@ -148,7 +148,9 @@ export function ModerationCenterPanel() {
                 onClick={() => setStatus('')}
                 className={cn(
                   'rounded-kuteka border px-3 py-1.5 text-xs font-semibold',
-                  status === '' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-700',
+                  status === ''
+                    ? 'border-slate-900 bg-slate-900 text-white'
+                    : 'border-slate-300 bg-white text-slate-700',
                 )}
               >
                 Todos · {items.length}

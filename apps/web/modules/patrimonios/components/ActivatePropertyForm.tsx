@@ -767,7 +767,8 @@ export function ActivatePropertyForm() {
                   />
                 </div>
                 <p className="text-xs text-slate-600">
-                  Fica em análise. Não entra como disponível hoje. Depois da aprovação, o cliente vê a data em Explorar com disponibilidade futura e pode pedir aviso.
+                  Fica em análise. Não entra como disponível hoje. Depois da aprovação, o cliente vê
+                  a data em Explorar com disponibilidade futura e pode pedir aviso.
                 </p>
               </div>
             ) : null}

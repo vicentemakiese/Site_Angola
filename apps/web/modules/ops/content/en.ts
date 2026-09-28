@@ -109,7 +109,8 @@ export const opsCopyEn: OpsCopy = {
     title: 'Housing management',
     subtitle: 'Current contract, payments and exit intent. Visit requests are under Housing.',
     loading: 'Loading cockpit…',
-    noContractBody: 'You do not have an active contract yet. Explore housing. Visit requests are under Housing → Visits.',
+    noContractBody:
+      'You do not have an active contract yet. Explore housing. Visit requests are under Housing → Visits.',
     exploreHousing: 'Explore Housing',
     contractTitle: 'Current contract',
     statusLabel: 'Status',

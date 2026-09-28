@@ -45,7 +45,11 @@ export function ApprovalDocsClient({ accountant, lawyer }: Props) {
     },
   ];
 
-  async function review(code: string, audience: 'accountant' | 'lawyer', decision: 'approved' | 'changes_requested') {
+  async function review(
+    code: string,
+    audience: 'accountant' | 'lawyer',
+    decision: 'approved' | 'changes_requested',
+  ) {
     setBusy(code + decision);
     setResult(null);
     try {
@@ -74,27 +78,46 @@ export function ApprovalDocsClient({ accountant, lawyer }: Props) {
           <p className="kuteka-detail-eyebrow">Aprovação externa</p>
           <Heading level={1}>Documentos para ler e aprovar</Heading>
           <Text className="mt-1 text-slate-700">
-            Minutas para o contabilista e o jurista. Aprovar não liga pagamento real e não inventa a lei.
+            Minutas para o contabilista e o jurista. Aprovar não liga pagamento real e não inventa a
+            lei.
             {session?.email ? ` Conta: ${session.email}.` : ''}
           </Text>
           <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold">
-            <Link href="/app/contabilista" className="underline">Cockpit do contabilista</Link>
-            <Link href="/app/juridico" className="underline">Mesa jurídica</Link>
-            <Link href="/app/financeiro" className="underline">Facturas</Link>
-            <Link href="/app/fundador?tab=pessoas" className="underline">Nomear Contabilista</Link>
-            <Link href="/termos" className="underline">Termos</Link>
-            <Link href="/privacidade" className="underline">Privacidade</Link>
-            <Link href="/cookies" className="underline">Cookies</Link>
+            <Link href="/app/contabilista" className="underline">
+              Cockpit do contabilista
+            </Link>
+            <Link href="/app/juridico" className="underline">
+              Mesa jurídica
+            </Link>
+            <Link href="/app/financeiro" className="underline">
+              Facturas
+            </Link>
+            <Link href="/app/fundador?tab=pessoas" className="underline">
+              Nomear Contabilista
+            </Link>
+            <Link href="/termos" className="underline">
+              Termos
+            </Link>
+            <Link href="/privacidade" className="underline">
+              Privacidade
+            </Link>
+            <Link href="/cookies" className="underline">
+              Cookies
+            </Link>
           </div>
         </header>
 
         {result ? (
-          <p className="rounded-kuteka border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800">{result}</p>
+          <p className="rounded-kuteka border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800">
+            {result}
+          </p>
         ) : null}
 
         {docs.map((doc) => (
           <article key={doc.code} className="kuteka-detail-panel flex flex-col gap-3 p-5">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Para o {doc.who}</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+              Para o {doc.who}
+            </p>
             <h2 className="text-base font-semibold text-slate-900">{doc.title}</h2>
             <MarkdownArticle markdown={doc.markdown} />
             <Link href={doc.href} className="text-sm font-semibold text-brand-700 underline">
@@ -106,20 +129,35 @@ export function ApprovalDocsClient({ accountant, lawyer }: Props) {
             <textarea
               id={`notes-${doc.code}`}
               value={notes[doc.code] ?? ''}
-              onChange={(event) => setNotes((prev) => ({ ...prev, [doc.code]: event.target.value }))}
+              onChange={(event) =>
+                setNotes((prev) => ({ ...prev, [doc.code]: event.target.value }))
+              }
               className="min-h-20 rounded-kuteka border border-slate-300 px-3 py-2 text-sm"
             />
             {canReview ? (
               <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" loading={busy === doc.code + 'approved'} onClick={() => void review(doc.code, doc.audience, 'approved')}>
+                <Button
+                  type="button"
+                  size="sm"
+                  loading={busy === doc.code + 'approved'}
+                  onClick={() => void review(doc.code, doc.audience, 'approved')}
+                >
                   Aprovado
                 </Button>
-                <Button type="button" size="sm" variant="secondary" loading={busy === doc.code + 'changes_requested'} onClick={() => void review(doc.code, doc.audience, 'changes_requested')}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  loading={busy === doc.code + 'changes_requested'}
+                  onClick={() => void review(doc.code, doc.audience, 'changes_requested')}
+                >
                   Pedir alterações
                 </Button>
               </div>
             ) : (
-              <p className="text-sm text-slate-600">Pode ler. Só o Founder ou o Contabilista grava o parecer.</p>
+              <p className="text-sm text-slate-600">
+                Pode ler. Só o Founder ou o Contabilista grava o parecer.
+              </p>
             )}
           </article>
         ))}

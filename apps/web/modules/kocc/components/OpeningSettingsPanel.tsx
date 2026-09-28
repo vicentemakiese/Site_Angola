@@ -2,19 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { useAppSession } from '@/modules/authentication/components/app-session';
-import {
-  readOpeningSettings,
-  setOpeningSetting,
-  type OpeningRow,
-} from '../lib/opening-settings';
+import { readOpeningSettings, setOpeningSetting, type OpeningRow } from '../lib/opening-settings';
 
 export function OpeningSettingsPanel() {
   const { session } = useAppSession();
   const canRegulate = Boolean(
     session?.permissions.includes('finance.manage') ||
-      session?.permissions.includes('founder.manage') ||
-      session?.permissions.includes('admin.panel') ||
-      session?.roles.includes('accountant'),
+    session?.permissions.includes('founder.manage') ||
+    session?.permissions.includes('admin.panel') ||
+    session?.roles.includes('accountant'),
   );
   const [rows, setRows] = useState<OpeningRow[]>([]);
   const [note, setNote] = useState<string | null>(null);
@@ -46,16 +42,22 @@ export function OpeningSettingsPanel() {
     <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
       <h2 className="text-sm font-semibold text-slate-900">Abertura da plataforma</h2>
       <p className="text-sm text-slate-700">
-        Estas opções já existem. Abrir ou fechar não pede programação nova. A cobrança nasce fechada e só abre aqui.
+        Estas opções já existem. Abrir ou fechar não pede programação nova. A cobrança nasce fechada
+        e só abre aqui.
       </p>
       <ul className="flex flex-col gap-3">
         {rows.map((row) => (
-          <li key={row.code} className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3">
+          <li
+            key={row.code}
+            className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3"
+          >
             <div>
               <p className="text-sm font-medium text-slate-900">{row.label}</p>
               <p className="text-sm text-slate-600">{row.description}</p>
               {!row.stored ? (
-                <p className="text-xs text-slate-500">Ainda não gravado. O estado mostrado é o de origem.</p>
+                <p className="text-xs text-slate-500">
+                  Ainda não gravado. O estado mostrado é o de origem.
+                </p>
               ) : null}
             </div>
             {canRegulate ? (
@@ -65,7 +67,11 @@ export function OpeningSettingsPanel() {
                 disabled={busy === row.code}
                 onClick={() => void onToggle(row)}
               >
-                {busy === row.code ? 'A gravar…' : row.enabled ? 'Aberto · fechar' : 'Fechado · abrir'}
+                {busy === row.code
+                  ? 'A gravar…'
+                  : row.enabled
+                    ? 'Aberto · fechar'
+                    : 'Fechado · abrir'}
               </button>
             ) : (
               <span className="text-sm text-slate-600">{row.enabled ? 'Aberto' : 'Fechado'}</span>

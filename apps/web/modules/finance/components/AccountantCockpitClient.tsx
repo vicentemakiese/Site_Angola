@@ -225,7 +225,8 @@ export function AccountantCockpitClient() {
 
         {!allowed ? (
           <p className="rounded-kuteka border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-            Esta área é do Founder, do Super e de quem tem leitura financeira. Um cliente não vê a contabilidade da empresa.
+            Esta área é do Founder, do Super e de quem tem leitura financeira. Um cliente não vê a
+            contabilidade da empresa.
           </p>
         ) : (
           <>
@@ -249,10 +250,30 @@ export function AccountantCockpitClient() {
             <SoftListSlot pending={loading}>
               {tab === 'painel' ? (
                 <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <Metric label="Facturas visíveis" value={formatAoaAmount(invoiceTotal)} hint={`${invoices.length} documentos`} onOpen={() => setTab('facturacao')} />
-                  <Metric label="Reembolsos visíveis" value={formatAoaAmount(refundTotal)} hint={`${refunds.length} movimentos`} onOpen={() => setTab('pagamentos')} />
-                  <Metric label="Comissão de serviços" value={formatAoaAmount(commissionTotal)} hint={`${orderCount} pedidos visíveis`} onOpen={() => setTab('receitas')} />
-                  <Metric label="Preparação do fecho" value={`${closePct}%`} hint="Não fecha o período" onOpen={() => setTab('fecho')} />
+                  <Metric
+                    label="Facturas visíveis"
+                    value={formatAoaAmount(invoiceTotal)}
+                    hint={`${invoices.length} documentos`}
+                    onOpen={() => setTab('facturacao')}
+                  />
+                  <Metric
+                    label="Reembolsos visíveis"
+                    value={formatAoaAmount(refundTotal)}
+                    hint={`${refunds.length} movimentos`}
+                    onOpen={() => setTab('pagamentos')}
+                  />
+                  <Metric
+                    label="Comissão de serviços"
+                    value={formatAoaAmount(commissionTotal)}
+                    hint={`${orderCount} pedidos visíveis`}
+                    onOpen={() => setTab('receitas')}
+                  />
+                  <Metric
+                    label="Preparação do fecho"
+                    value={`${closePct}%`}
+                    hint="Não fecha o período"
+                    onOpen={() => setTab('fecho')}
+                  />
                 </section>
               ) : null}
 
@@ -260,7 +281,8 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel p-5">
                   <h2 className="text-sm font-semibold text-slate-900">Preparação do fecho</h2>
                   <p className="mt-1 text-sm text-slate-600">
-                    Lista de trabalho nesta sessão. Marcar uma caixa não altera facturas, ledger nem impostos.
+                    Lista de trabalho nesta sessão. Marcar uma caixa não altera facturas, ledger nem
+                    impostos.
                   </p>
                   <ul className="mt-3 flex flex-col gap-2">
                     {CLOSE_ITEMS.map((item) => (
@@ -278,7 +300,9 @@ export function AccountantCockpitClient() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-sm font-medium text-slate-900">Progresso de preparação: {closePct}%</p>
+                  <p className="mt-3 text-sm font-medium text-slate-900">
+                    Progresso de preparação: {closePct}%
+                  </p>
                 </section>
               ) : null}
 
@@ -289,7 +313,8 @@ export function AccountantCockpitClient() {
                   <p>Comissões de serviços visíveis: {formatAoaAmount(commissionTotal)}</p>
                   <p>Campanhas activas: {campaigns.filter((row) => row.active).length}</p>
                   <p className="mt-2">
-                    Publicidade, destaque, assinatura e B2B ainda não geram receita real. Não somo valores inventados.
+                    Publicidade, destaque, assinatura e B2B ainda não geram receita real. Não somo
+                    valores inventados.
                   </p>
                 </section>
               ) : null}
@@ -298,8 +323,9 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel p-5 text-sm text-slate-700">
                   <h2 className="font-semibold text-slate-900">Despesas</h2>
                   <p className="mt-1">
-                    Ainda não há livro de despesas próprio. Fornecedores, rendas e serviços da empresa ficam pendentes
-                    até o contabilista definir as categorias. Não criei uma segunda tabela.
+                    Ainda não há livro de despesas próprio. Fornecedores, rendas e serviços da
+                    empresa ficam pendentes até o contabilista definir as categorias. Não criei uma
+                    segunda tabela.
                   </p>
                   <Badge variant="warning">Pendente de validação</Badge>
                 </section>
@@ -319,7 +345,9 @@ export function AccountantCockpitClient() {
                         <span>{formatAoaAmount(Number(row.total))}</span>
                       </li>
                     ))}
-                    {invoices.length === 0 ? <li className="py-2 text-sm text-slate-600">Sem facturas visíveis.</li> : null}
+                    {invoices.length === 0 ? (
+                      <li className="py-2 text-sm text-slate-600">Sem facturas visíveis.</li>
+                    ) : null}
                   </ul>
                 </section>
               ) : null}
@@ -328,8 +356,9 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel p-5 text-sm text-slate-700">
                   <h2 className="font-semibold text-slate-900">Pagamentos fiscais</h2>
                   <p className="mt-1">
-                    O fluxo previsto é: obrigação → contabilista valida → Founder autoriza → canal oficial → reconciliação.
-                    Não há botão para pagar a AGT. O canal oficial ainda não está ligado.
+                    O fluxo previsto é: obrigação → contabilista valida → Founder autoriza → canal
+                    oficial → reconciliação. Não há botão para pagar a AGT. O canal oficial ainda
+                    não está ligado.
                   </p>
                   <Badge variant="warning">Bloqueado</Badge>
                 </section>
@@ -339,10 +368,13 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel p-5 text-sm text-slate-700">
                   <h2 className="font-semibold text-slate-900">Reconciliação</h2>
                   <p className="mt-1">
-                    Reembolsos visíveis: {refunds.length} · {formatAoaAmount(refundTotal)}. A reconciliação bancária
-                    continua no Super. Esta página só lê.
+                    Reembolsos visíveis: {refunds.length} · {formatAoaAmount(refundTotal)}. A
+                    reconciliação bancária continua no Super. Esta página só lê.
                   </p>
-                  <Link href="/app/super" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}>
+                  <Link
+                    href="/app/super"
+                    className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}
+                  >
                     Abrir Super
                   </Link>
                 </section>
@@ -354,11 +386,17 @@ export function AccountantCockpitClient() {
                     {tab === 'fiscais' ? 'Obrigações fiscais' : 'Calendário fiscal'}
                   </h2>
                   <p className="mt-1">
-                    IVA, imposto industrial, segurança social e facturação certificada aparecem só como pendência.
-                    Esta página não diz a data nem o valor legal. Isso é do contabilista e da AGT.
+                    IVA, imposto industrial, segurança social e facturação certificada aparecem só
+                    como pendência. Esta página não diz a data nem o valor legal. Isso é do
+                    contabilista e da AGT.
                   </p>
                   <ul className="mt-3 flex flex-col gap-2">
-                    {['IVA', 'Imposto industrial', 'Segurança social', 'Facturação certificada'].map((item) => (
+                    {[
+                      'IVA',
+                      'Imposto industrial',
+                      'Segurança social',
+                      'Facturação certificada',
+                    ].map((item) => (
                       <li key={item} className="flex items-center justify-between gap-2">
                         <span>{item}</span>
                         <Badge variant="warning">A validar</Badge>
@@ -372,12 +410,19 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel flex flex-col gap-3 p-5 text-sm text-slate-700">
                   <h2 className="font-semibold text-slate-900">Documentos de trabalho</h2>
                   <p>
-                    Anexe o nome do comprovativo e uma nota. O ficheiro não vai para um banco nem para a AGT.
-                    Fica nesta conta, neste navegador, até o remover.
+                    Anexe o nome do comprovativo e uma nota. O ficheiro não vai para um banco nem
+                    para a AGT. Fica nesta conta, neste navegador, até o remover.
                   </p>
                   <ul className="list-disc pl-5">
-                    <li>Comprovativo bancário do período — por receber, se o contabilista o tiver</li>
-                    <li>Validação fiscal — continua no <Link href="/app/aprovacoes" className="underline">parecer</Link></li>
+                    <li>
+                      Comprovativo bancário do período — por receber, se o contabilista o tiver
+                    </li>
+                    <li>
+                      Validação fiscal — continua no{' '}
+                      <Link href="/app/aprovacoes" className="underline">
+                        parecer
+                      </Link>
+                    </li>
                     <li>Factura certificada AGT — desligada</li>
                   </ul>
                   <label className="text-sm font-medium text-slate-800">
@@ -406,15 +451,22 @@ export function AccountantCockpitClient() {
                         <span>
                           <span className="font-medium text-slate-900">{item.name}</span>
                           <span className="mt-0.5 block text-xs text-slate-600">
-                            {item.note || 'Sem nota'} · {new Date(item.addedAt).toLocaleString('pt-AO')}
+                            {item.note || 'Sem nota'} ·{' '}
+                            {new Date(item.addedAt).toLocaleString('pt-AO')}
                           </span>
                         </span>
-                        <button type="button" className="text-xs font-semibold text-red-700" onClick={() => removeFile(item.id)}>
+                        <button
+                          type="button"
+                          className="text-xs font-semibold text-red-700"
+                          onClick={() => removeFile(item.id)}
+                        >
                           Remover
                         </button>
                       </li>
                     ))}
-                    {files.length === 0 ? <li className="py-2 text-slate-600">Ainda não há anexos neste navegador.</li> : null}
+                    {files.length === 0 ? (
+                      <li className="py-2 text-slate-600">Ainda não há anexos neste navegador.</li>
+                    ) : null}
                   </ul>
                 </section>
               ) : null}
@@ -423,14 +475,15 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel flex flex-col gap-3 p-5 text-sm text-slate-700">
                   <h2 className="font-semibold text-slate-900">Pacote de trabalho</h2>
                   <p>
-                    Descarrega um CSV com as facturas, reembolsos e comissões visíveis. Não é declaração fiscal nem Excel oficial.
+                    Descarrega um CSV com as facturas, reembolsos e comissões visíveis. Não é
+                    declaração fiscal nem Excel oficial.
                   </p>
                   <Button type="button" variant="secondary" onClick={downloadPackage}>
                     Gerar pacote de trabalho
                   </Button>
                   <p>
-                    Produtos financeiros activos: {products.filter((row) => row.active).length}. Campanhas:{' '}
-                    {campaigns.length}.
+                    Produtos financeiros activos: {products.filter((row) => row.active).length}.
+                    Campanhas: {campaigns.length}.
                   </p>
                 </section>
               ) : null}
@@ -441,15 +494,22 @@ export function AccountantCockpitClient() {
                   <ul className="mt-2 list-disc pl-5">
                     <li>
                       O Founder nomeia o contabilista em{' '}
-                      <Link href="/app/fundador?tab=pessoas" className="underline">Pessoas</Link>.
-                      O papel só lê, prepara o fecho e anexa documentos.
+                      <Link href="/app/fundador?tab=pessoas" className="underline">
+                        Pessoas
+                      </Link>
+                      . O papel só lê, prepara o fecho e anexa documentos.
                     </li>
-                    <li>Despesas da empresa ainda não têm livro. O contabilista define as categorias.</li>
+                    <li>
+                      Despesas da empresa ainda não têm livro. O contabilista define as categorias.
+                    </li>
                     <li>Pagamento à AGT bloqueado. Não há botão de dinheiro real.</li>
                     <li>O fecho mensal não tranca o período.</li>
                     <li>
                       Os textos para aprovar estão em{' '}
-                      <Link href="/app/aprovacoes" className="underline">Aprovações</Link>.
+                      <Link href="/app/aprovacoes" className="underline">
+                        Aprovações
+                      </Link>
+                      .
                     </li>
                   </ul>
                 </section>
@@ -459,9 +519,13 @@ export function AccountantCockpitClient() {
                 <section className="kuteka-detail-panel p-5 text-sm text-slate-700">
                   <h2 className="font-semibold text-slate-900">Auditoria</h2>
                   <p className="mt-1">
-                    Este cockpit não apaga histórico e não muda parâmetros comerciais. A auditoria institucional continua no Founder Center.
+                    Este cockpit não apaga histórico e não muda parâmetros comerciais. A auditoria
+                    institucional continua no Founder Center.
                   </p>
-                  <Link href="/app/fundador?tab=auditoria" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}>
+                  <Link
+                    href="/app/fundador?tab=auditoria"
+                    className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}
+                  >
                     Abrir auditoria do Founder
                   </Link>
                 </section>
@@ -486,7 +550,11 @@ function Metric({
   onOpen?: () => void;
 }) {
   return (
-    <button type="button" onClick={onOpen} className="kuteka-detail-panel p-4 text-left transition hover:border-slate-900">
+    <button
+      type="button"
+      onClick={onOpen}
+      className="kuteka-detail-panel p-4 text-left transition hover:border-slate-900"
+    >
       <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-1 text-lg font-semibold text-slate-900">{value}</p>
       <p className="text-xs text-slate-600">{hint}</p>

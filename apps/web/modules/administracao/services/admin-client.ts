@@ -54,7 +54,10 @@ export async function listSupervisorLinks(): Promise<
 > {
   try {
     const client = createBrowserClient();
-    const { data, error } = await client.from('supervisor_agents').select('supervisor_id, agent_id').limit(200);
+    const { data, error } = await client
+      .from('supervisor_agents')
+      .select('supervisor_id, agent_id')
+      .limit(200);
     if (error) return { ok: false, message: error.message };
     return {
       ok: true,

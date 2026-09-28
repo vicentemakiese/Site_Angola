@@ -251,7 +251,8 @@ export async function setProviderActive(
     });
     if (!error) return { ok: true };
     const fallback = await client.from('service_providers').update({ active }).eq('id', id);
-    if (fallback.error) return { ok: false, message: error.message || fallback.error.message || copy().actionError };
+    if (fallback.error)
+      return { ok: false, message: error.message || fallback.error.message || copy().actionError };
     return { ok: true };
   } catch {
     return { ok: false, message: copy().actionError };

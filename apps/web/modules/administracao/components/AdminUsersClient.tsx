@@ -11,9 +11,21 @@ import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate'
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { getAdministracaoCopy } from '../content';
 import { listPublishedPartnerIds } from '@/modules/ops/published-partners';
-import { assignCertifiedAgent, fetchPlatformStats, listAdminUsers, listSupervisorLinks, setSupervisorAgent, type AdminUserRow } from '../services/admin-client';
+import {
+  assignCertifiedAgent,
+  fetchPlatformStats,
+  listAdminUsers,
+  listSupervisorLinks,
+  setSupervisorAgent,
+  type AdminUserRow,
+} from '../services/admin-client';
 import { createBrowserClient } from '@/lib/supabase/client';
-import { listMyAssignments, listOpenPropertyInterestLeads, type AgentAssignmentRow, type PropertyInterestLeadRow } from '@/modules/agente/services/agent-client';
+import {
+  listMyAssignments,
+  listOpenPropertyInterestLeads,
+  type AgentAssignmentRow,
+  type PropertyInterestLeadRow,
+} from '@/modules/agente/services/agent-client';
 import { visitRequestState } from '@/modules/habitacao/lib/visit-request';
 import { listOperationalEscalations } from '../services/escalation-client';
 import { rememberWorkerPerformance } from '@/modules/ops/kai-ask';
@@ -47,7 +59,9 @@ export function AdminUsersClient() {
   const roles = session?.roles ?? [];
   const supervisorOnly =
     roles.includes('supervisor') &&
-    !roles.some((role) => ['administrator', 'super_administrator', 'founder', 'co_founder'].includes(role));
+    !roles.some((role) =>
+      ['administrator', 'super_administrator', 'founder', 'co_founder'].includes(role),
+    );
   const canAssignTeam = roles.some((role) =>
     ['administrator', 'super_administrator', 'founder', 'co_founder'].includes(role),
   );
@@ -63,7 +77,9 @@ export function AdminUsersClient() {
       if (cancelled) return;
       if (!links.ok) {
         setTeamLinks([]);
-        setTeamNote('A equipa ainda não está na base. Um supervisor não vê agentes até isso estar gravado.');
+        setTeamNote(
+          'A equipa ainda não está na base. Um supervisor não vê agentes até isso estar gravado.',
+        );
         return;
       }
       setTeamLinks(links.data);
@@ -150,12 +166,16 @@ export function AdminUsersClient() {
     const q = query.trim().toLowerCase();
     return rows.filter((row) => {
       if (role === 'patrimonial_partner') {
-        if (!row.roles.includes('patrimonial_partner') || !publishedPartners.includes(row.id)) return false;
+        if (!row.roles.includes('patrimonial_partner') || !publishedPartners.includes(row.id))
+          return false;
       } else if (role === 'partner_intent') {
-        if (!row.roles.includes('patrimonial_partner') || publishedPartners.includes(row.id)) return false;
+        if (!row.roles.includes('patrimonial_partner') || publishedPartners.includes(row.id))
+          return false;
       } else if (role && !row.roles.includes(role)) return false;
       if (supervisorOnly && row.roles.includes('certified_agent')) {
-        const mine = teamLinks.some((link) => link.supervisor_id === viewerId && link.agent_id === row.id);
+        const mine = teamLinks.some(
+          (link) => link.supervisor_id === viewerId && link.agent_id === row.id,
+        );
         if (!mine) return false;
       }
       if (!q) return true;
@@ -198,7 +218,15 @@ export function AdminUsersClient() {
       name,
       reply: `${name}. ${agentLine} ${escalationLine} Avaliações, reclamações e tempo médio não têm registo. Não dou uma nota e não puno.`,
     });
-  }, [openRow, agentWork.length, agentLeads.length, visitCounts.waiting, visitCounts.accepted, visitCounts.cancelled, handledEscalations]);
+  }, [
+    openRow,
+    agentWork.length,
+    agentLeads.length,
+    visitCounts.waiting,
+    visitCounts.accepted,
+    visitCounts.cancelled,
+    handledEscalations,
+  ]);
 
   useEffect(() => {
     if (!openAgentId) {
@@ -209,7 +237,10 @@ export function AdminUsersClient() {
     }
     let cancelled = false;
     void (async () => {
-      const [work, leads] = await Promise.all([listMyAssignments(), listOpenPropertyInterestLeads()]);
+      const [work, leads] = await Promise.all([
+        listMyAssignments(),
+        listOpenPropertyInterestLeads(),
+      ]);
       if (cancelled) return;
       if (!work.ok) {
         setAgentWork([]);
@@ -218,7 +249,9 @@ export function AdminUsersClient() {
         setAgentWork(work.data.filter((row) => row.agent_id === openAgentId));
         setWorkNote(null);
       }
-      setAgentLeads(leads.ok ? leads.data.filter((row) => row.assigned_agent_id === openAgentId) : []);
+      setAgentLeads(
+        leads.ok ? leads.data.filter((row) => row.assigned_agent_id === openAgentId) : [],
+      );
     })();
     return () => {
       cancelled = true;
@@ -240,7 +273,8 @@ export function AdminUsersClient() {
       setHandledEscalations(
         result.data.filter(
           (row) =>
-            row.resolved_by === openId && (row.status === 'resolved' || row.status === 'acknowledged'),
+            row.resolved_by === openId &&
+            (row.status === 'resolved' || row.status === 'acknowledged'),
         ).length,
       );
     });
@@ -332,16 +366,26 @@ export function AdminUsersClient() {
                   </select>
                 </div>
                 {shown.length === 0 ? (
-                  <EmptyState title="Nenhuma pessoa neste filtro" description={supervisorOnly ? 'A sua equipa não tem agentes atribuídos, ou o filtro não encontra ninguém.' : 'Mude a pesquisa ou o papel.'} />
+                  <EmptyState
+                    title="Nenhuma pessoa neste filtro"
+                    description={
+                      supervisorOnly
+                        ? 'A sua equipa não tem agentes atribuídos, ou o filtro não encontra ninguém.'
+                        : 'Mude a pesquisa ou o papel.'
+                    }
+                  />
                 ) : null}
                 {supervisorOnly ? (
                   <p className="text-sm text-slate-700">
-                    {teamNote ?? 'Só vê os agentes da sua equipa. Os outros não aparecem, mesmo que mude o endereço.'}
+                    {teamNote ??
+                      'Só vê os agentes da sua equipa. Os outros não aparecem, mesmo que mude o endereço.'}
                   </p>
                 ) : null}
                 {openRow ? (
                   <section className="kuteka-detail-panel flex flex-col gap-3 p-4">
-                    <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Perfil operacional</p>
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      Perfil operacional
+                    </p>
                     <h2 className="text-base font-semibold text-slate-900">
                       {openRow.display_name || 'Utilizador sem nome'}
                     </h2>
@@ -364,7 +408,8 @@ export function AdminUsersClient() {
                       </div>
                     </dl>
                     <p className="text-sm text-slate-600">
-                      Zona, sanções e tempo de resposta só aparecem quando houver registo. Esta ficha não inventa esses números e não muda papéis sensíveis.
+                      Zona, sanções e tempo de resposta só aparecem quando houver registo. Esta
+                      ficha não inventa esses números e não muda papéis sensíveis.
                     </p>
                     {openRow.roles.includes('certified_agent') ? (
                       <div className="rounded-kuteka border border-slate-200 bg-white px-3 py-3 text-sm">
@@ -377,7 +422,8 @@ export function AdminUsersClient() {
                               .filter((link) => link.agent_id === openRow.id)
                               .map((link) => (
                                 <li key={link.supervisor_id}>
-                                  {rows.find((row) => row.id === link.supervisor_id)?.display_name || 'Supervisor'}
+                                  {rows.find((row) => row.id === link.supervisor_id)
+                                    ?.display_name || 'Supervisor'}
                                 </li>
                               ))}
                           </ul>
@@ -407,7 +453,11 @@ export function AdminUsersClient() {
                                 const supervisorId = supervisorPick;
                                 if (!supervisorId) return;
                                 setBusyId(agentId);
-                                void setSupervisorAgent({ supervisorId, agentId, assign: true }).then(async (result) => {
+                                void setSupervisorAgent({
+                                  supervisorId,
+                                  agentId,
+                                  assign: true,
+                                }).then(async (result) => {
                                   setBusyId(null);
                                   if (!result.ok) {
                                     setError(result.message);
@@ -429,7 +479,9 @@ export function AdminUsersClient() {
                       <p className="font-semibold text-slate-900">Desempenho visível</p>
                       {openRow.roles.includes('certified_agent') ? (
                         <p className="mt-1">
-                          Imóveis atribuídos: {agentWork.length}. Interesses: {agentLeads.length}. Visitas por aceitar: {visitCounts.waiting}. Aceites: {visitCounts.accepted}. Canceladas pelo cliente: {visitCounts.cancelled}.
+                          Imóveis atribuídos: {agentWork.length}. Interesses: {agentLeads.length}.
+                          Visitas por aceitar: {visitCounts.waiting}. Aceites:{' '}
+                          {visitCounts.accepted}. Canceladas pelo cliente: {visitCounts.cancelled}.
                         </p>
                       ) : (
                         <p className="mt-1">Este papel não tem imóveis nem visitas atribuídos.</p>
@@ -440,38 +492,56 @@ export function AdminUsersClient() {
                           : `Escalações que tratou: ${handledEscalations}.`}
                       </p>
                       <p className="mt-1 text-slate-600">
-                        Avaliações, reclamações e tempo médio: sem registo. Não há nota. Abra a KAI e pergunte o desempenho desta pessoa.
+                        Avaliações, reclamações e tempo médio: sem registo. Não há nota. Abra a KAI
+                        e pergunte o desempenho desta pessoa.
                       </p>
                     </div>
                     {openRow.roles.includes('certified_agent') ? (
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <p className="text-sm font-semibold text-slate-900">Imóveis atribuídos ({agentWork.length})</p>
+                          <p className="text-sm font-semibold text-slate-900">
+                            Imóveis atribuídos ({agentWork.length})
+                          </p>
                           {workNote ? <p className="text-sm text-amber-800">{workNote}</p> : null}
                           {agentWork.length === 0 && !workNote ? (
-                            <p className="text-sm text-slate-600">Nenhum acompanhamento visível para esta pessoa.</p>
+                            <p className="text-sm text-slate-600">
+                              Nenhum acompanhamento visível para esta pessoa.
+                            </p>
                           ) : (
                             <ul className="mt-2 flex flex-col gap-2">
                               {agentWork.map((item) => (
                                 <li key={item.id}>
-                                  <Link href={`/app/agente/detalhe?id=${encodeURIComponent(item.property_id)}`} className="text-sm font-semibold text-brand-700 underline">
+                                  <Link
+                                    href={`/app/agente/detalhe?id=${encodeURIComponent(item.property_id)}`}
+                                    className="text-sm font-semibold text-brand-700 underline"
+                                  >
                                     {item.property?.title ?? item.property_id}
                                   </Link>
-                                  <p className="text-xs text-slate-500">{item.status} · {new Date(item.created_at).toLocaleDateString('pt-PT')}</p>
+                                  <p className="text-xs text-slate-500">
+                                    {item.status} ·{' '}
+                                    {new Date(item.created_at).toLocaleDateString('pt-PT')}
+                                  </p>
                                 </li>
                               ))}
                             </ul>
                           )}
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-slate-900">Interesses atribuídos ({agentLeads.length})</p>
+                          <p className="text-sm font-semibold text-slate-900">
+                            Interesses atribuídos ({agentLeads.length})
+                          </p>
                           {agentLeads.length === 0 ? (
-                            <p className="text-sm text-slate-600">Sem interesses atribuídos visíveis.</p>
+                            <p className="text-sm text-slate-600">
+                              Sem interesses atribuídos visíveis.
+                            </p>
                           ) : (
                             <ul className="mt-2 flex flex-col gap-2">
                               {agentLeads.map((item) => (
                                 <li key={item.id}>
-                                  <Link href={`/app/habitacao/detalhe?id=${encodeURIComponent(item.property_id)}`} className="text-sm font-semibold text-brand-700 underline">
+                                  <Link
+                                    href={`/app/habitacao/detalhe?id=${encodeURIComponent(item.property_id)}`}
+                                    className="text-sm font-semibold text-brand-700 underline"
+                                  >
                                     {item.property?.title ?? item.property_id}
                                   </Link>
                                   <p className="text-xs text-slate-500">{item.status}</p>
@@ -483,67 +553,86 @@ export function AdminUsersClient() {
                       </div>
                     ) : null}
                     <div className="flex flex-wrap gap-2">
-                      <Link href="/app/contratos" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
+                      <Link
+                        href="/app/contratos"
+                        className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                      >
                         Contratos
                       </Link>
-                      <Link href="/app/confianca/revisao" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
+                      <Link
+                        href="/app/confianca/revisao"
+                        className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                      >
                         Confiança
                       </Link>
-                      <Link href="/app/mensagens" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
+                      <Link
+                        href="/app/mensagens"
+                        className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                      >
                         Mensagens
                       </Link>
                       {openRow.roles.includes('certified_agent') ? (
-                        <Link href="/app/agente" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
+                        <Link
+                          href="/app/agente"
+                          className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                        >
                           Trabalho do agente
                         </Link>
                       ) : null}
-                      <Link href="/app/fundador?tab=pessoas" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
+                      <Link
+                        href="/app/fundador?tab=pessoas"
+                        className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                      >
                         Papéis institucionais
                       </Link>
                     </div>
                   </section>
                 ) : null}
-              <ul className="flex flex-col gap-3">
-                {shown.map((row) => {
-                  const isAgent = row.roles.includes('certified_agent');
-                  return (
-                    <li
-                      key={row.id}
-                      className="flex flex-col gap-3 rounded-kuteka border border-slate-200 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
-                    >
-                      <button type="button" className="min-w-0 text-left" onClick={() => setOpenId(row.id)}>
-                        <p className="font-medium text-slate-900">
-                          {row.display_name || 'Utilizador sem nome'}
-                        </p>
-                        <p className="mt-0.5 font-mono text-xs text-slate-400">{row.id}</p>
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {row.roles.length > 0 ? (
-                            row.roles.map((code) => (
-                              <Badge key={code} variant="brand">
-                                {partnerLabel(code, row.id)}
-                              </Badge>
-                            ))
-                          ) : (
-                            <span className="text-sm text-slate-500">Sem papéis</span>
-                          )}
-                        </div>
-                      </button>
-                      <Button
-                        type="button"
-                        disabled={isAgent || busyId === row.id}
-                        onClick={() => void onAssign(row.id)}
-                        className="w-fit shrink-0"
+                <ul className="flex flex-col gap-3">
+                  {shown.map((row) => {
+                    const isAgent = row.roles.includes('certified_agent');
+                    return (
+                      <li
+                        key={row.id}
+                        className="flex flex-col gap-3 rounded-kuteka border border-slate-200 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
                       >
-                        {busyId === row.id
-                          ? copy.assigning
-                          : isAgent
-                            ? copy.alreadyAgent
-                            : copy.assignAgent}
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
+                        <button
+                          type="button"
+                          className="min-w-0 text-left"
+                          onClick={() => setOpenId(row.id)}
+                        >
+                          <p className="font-medium text-slate-900">
+                            {row.display_name || 'Utilizador sem nome'}
+                          </p>
+                          <p className="mt-0.5 font-mono text-xs text-slate-400">{row.id}</p>
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {row.roles.length > 0 ? (
+                              row.roles.map((code) => (
+                                <Badge key={code} variant="brand">
+                                  {partnerLabel(code, row.id)}
+                                </Badge>
+                              ))
+                            ) : (
+                              <span className="text-sm text-slate-500">Sem papéis</span>
+                            )}
+                          </div>
+                        </button>
+                        <Button
+                          type="button"
+                          disabled={isAgent || busyId === row.id}
+                          onClick={() => void onAssign(row.id)}
+                          className="w-fit shrink-0"
+                        >
+                          {busyId === row.id
+                            ? copy.assigning
+                            : isAgent
+                              ? copy.alreadyAgent
+                              : copy.assignAgent}
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             ) : null}
           </SoftListSlot>

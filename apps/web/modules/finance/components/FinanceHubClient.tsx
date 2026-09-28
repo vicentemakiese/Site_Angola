@@ -84,7 +84,10 @@ export function FinanceHubClient() {
     const q = invoiceQuery.trim().toLowerCase();
     if (!q) return invoices;
     return invoices.filter((inv) =>
-      [inv.number, inv.status, moneyStatus(inv.status), inv.currency].join(' ').toLowerCase().includes(q),
+      [inv.number, inv.status, moneyStatus(inv.status), inv.currency]
+        .join(' ')
+        .toLowerCase()
+        .includes(q),
     );
   }, [invoiceQuery, invoices]);
 
@@ -193,7 +196,10 @@ export function FinanceHubClient() {
           </Text>
           {session?.email ? <p className="kuteka-detail-meta mt-2">{session.email}</p> : null}
           {mode === 'founder' || mode === 'super_administrator' || mode === 'administrator' ? (
-            <Link href="/app/contabilista" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-4')}>
+            <Link
+              href="/app/contabilista"
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-4')}
+            >
               Cockpit do contabilista
             </Link>
           ) : null}
@@ -346,7 +352,9 @@ export function FinanceHubClient() {
 
           <section className="kuteka-detail-panel p-5">
             <h2 className="kuteka-detail-title">As minhas faturas</h2>
-            <p className="mt-1 text-sm text-slate-500">Últimas 10 visíveis. Esta lista não liga um pagamento.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              Últimas 10 visíveis. Esta lista não liga um pagamento.
+            </p>
             {invoices.length > 0 ? (
               <input
                 value={invoiceQuery}

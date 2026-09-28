@@ -328,7 +328,10 @@ export function PublicationReviewQueue() {
           <EmptyState title={copy.publicationQueueTitle} description={copy.emptyQueue} />
         ) : null}
         {!loading && items.length > 0 && filtered.length === 0 ? (
-          <EmptyState title="Nada neste filtro" description="Mude a pesquisa ou o estado da fila." />
+          <EmptyState
+            title="Nada neste filtro"
+            description="Mude a pesquisa ou o estado da fila."
+          />
         ) : null}
 
         {filtered.length > 0 ? (

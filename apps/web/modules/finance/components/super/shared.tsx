@@ -22,7 +22,9 @@ export function Metric({
     <>
       <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums text-slate-900">{value}</p>
-      {href || onOpen ? <p className="mt-2 text-xs font-semibold text-[#08263f]">Abrir tratamento</p> : null}
+      {href || onOpen ? (
+        <p className="mt-2 text-xs font-semibold text-[#08263f]">Abrir tratamento</p>
+      ) : null}
     </>
   );
   const className =

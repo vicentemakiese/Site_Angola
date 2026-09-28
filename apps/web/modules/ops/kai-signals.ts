@@ -23,7 +23,11 @@ async function namesFor(ids: string[]): Promise<Map<string, string>> {
   if (ids.length === 0) return map;
   try {
     const client = createBrowserClient();
-    const { data } = await client.from('profiles').select('id, display_name').in('id', ids).limit(20);
+    const { data } = await client
+      .from('profiles')
+      .select('id, display_name')
+      .in('id', ids)
+      .limit(20);
     for (const row of data ?? []) {
       const name = typeof row.display_name === 'string' ? row.display_name.trim() : '';
       if (row.id && name) map.set(row.id as string, name);

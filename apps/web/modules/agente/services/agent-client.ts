@@ -324,9 +324,13 @@ export type PropertyInterestLeadRow = {
   property?: AgentPropertyRow | null;
 };
 
-export async function acceptVisitRequest(id: string, notes: string | null): Promise<{ ok: true } | { ok: false; message: string }> {
+export async function acceptVisitRequest(
+  id: string,
+  notes: string | null,
+): Promise<{ ok: true } | { ok: false; message: string }> {
   const copy = getAgenteCopy(resolveUiLocale());
-  const next = `${notes ?? ''}\nVisita aceite pelo agente. A hora exacta combina-se por mensagem.`.trim();
+  const next =
+    `${notes ?? ''}\nVisita aceite pelo agente. A hora exacta combina-se por mensagem.`.trim();
   try {
     const client = createBrowserClient();
     const { error } = await client.from('property_interests').update({ notes: next }).eq('id', id);

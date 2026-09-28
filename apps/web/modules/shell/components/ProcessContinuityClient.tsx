@@ -76,7 +76,13 @@ export function ProcessContinuityClient() {
     return ORDER.filter((key) => {
       if (!q) return true;
       const profile = ROLE_OPERATING_MATRIX[key];
-      const blob = [EXPERIENCE_LABELS[key], profile.mission, profile.reportsTo, ...profile.mustDo, ...profile.mustNot]
+      const blob = [
+        EXPERIENCE_LABELS[key],
+        profile.mission,
+        profile.reportsTo,
+        ...profile.mustDo,
+        ...profile.mustNot,
+      ]
         .join(' ')
         .toLowerCase();
       return blob.includes(q);
@@ -91,8 +97,8 @@ export function ProcessContinuityClient() {
           <Heading level={1}>Processos e continuidade</Heading>
           <Text className="mt-2 text-slate-700">
             Quem faz o quê, com o papel que já existe. O papel activo nesta sessão é{' '}
-            {EXPERIENCE_LABELS[mode]}. Se o Founder não estiver, a operação segue pelos papéis abaixo.
-            Nada disto muda permissões nem liga dinheiro.
+            {EXPERIENCE_LABELS[mode]}. Se o Founder não estiver, a operação segue pelos papéis
+            abaixo. Nada disto muda permissões nem liga dinheiro.
           </Text>
         </header>
 
@@ -102,12 +108,18 @@ export function ProcessContinuityClient() {
               <h2 className="text-sm font-semibold text-slate-900">Se o Founder não estiver</h2>
               <ul className="flex flex-col gap-3">
                 {CONTINUITY.map((row) => (
-                  <li key={row.who} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <li
+                    key={row.who}
+                    className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+                  >
                     <div>
                       <p className="text-sm font-semibold text-slate-900">{row.who}</p>
                       <p className="text-sm text-slate-600">{row.does}</p>
                     </div>
-                    <Link href={row.href} className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit')}>
+                    <Link
+                      href={row.href}
+                      className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit')}
+                    >
                       Abrir
                     </Link>
                   </li>
@@ -198,7 +210,9 @@ export function ProcessContinuityClient() {
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
                       {current ? 'Papel activo' : 'Papel'}
                     </p>
-                    <h2 className="text-base font-semibold text-slate-900">{EXPERIENCE_LABELS[key]}</h2>
+                    <h2 className="text-base font-semibold text-slate-900">
+                      {EXPERIENCE_LABELS[key]}
+                    </h2>
                     <p className="text-sm text-slate-700">{profile.mission}</p>
                     <p className="text-sm text-slate-500">Reporta a: {profile.reportsTo}</p>
                   </div>
@@ -227,7 +241,10 @@ export function ProcessContinuityClient() {
                         key={cta.href + cta.labelKey}
                         href={cta.href}
                         className={cn(
-                          buttonVariants({ variant: cta.primary ? 'primary' : 'secondary', size: 'sm' }),
+                          buttonVariants({
+                            variant: cta.primary ? 'primary' : 'secondary',
+                            size: 'sm',
+                          }),
                         )}
                       >
                         {ROLE_HOME_CTA_LABELS_PT[cta.labelKey]}

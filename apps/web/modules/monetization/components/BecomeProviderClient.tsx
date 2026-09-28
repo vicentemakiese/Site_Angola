@@ -67,11 +67,17 @@ export function BecomeProviderClient() {
           <p className="kuteka-detail-eyebrow">Rede de prestadores</p>
           <Heading level={1}>Registar a empresa</Heading>
           <Text className="mt-1 text-slate-700">
-            Serve para empresa, agência imobiliária, banco, administração de condomínio, construção e ofícios da casa. Três dados chegam. O pedido fica pendente até um Administrador, o Super Admin ou um Founder o activar. Não tem de ser o Owner. Não há pagamento neste passo.
+            Serve para empresa, agência imobiliária, banco, administração de condomínio, construção
+            e ofícios da casa. Três dados chegam. O pedido fica pendente até um Administrador, o
+            Super Admin ou um Founder o activar. Não tem de ser o Owner. Não há pagamento neste
+            passo.
           </Text>
           <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {PATH.map((step, index) => (
-              <li key={step} className="rounded-kuteka border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800">
+              <li
+                key={step}
+                className="rounded-kuteka border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800"
+              >
                 {index + 1}. {step}
               </li>
             ))}
@@ -83,13 +89,24 @@ export function BecomeProviderClient() {
 
         {done ? (
           <p className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-            Pedido enviado. Estado: Pendente. Não aparece ao público. A activação está em Administração → Aprovar prestadores. O papel de prestador entra quando essa activação estiver gravada na base.
+            Pedido enviado. Estado: Pendente. Não aparece ao público. A activação está em
+            Administração → Aprovar prestadores. O papel de prestador entra quando essa activação
+            estiver gravada na base.
           </p>
         ) : (
-          <form onSubmit={(event) => void onSubmit(event)} className="kuteka-detail-panel grid gap-3 p-5">
+          <form
+            onSubmit={(event) => void onSubmit(event)}
+            className="kuteka-detail-panel grid gap-3 p-5"
+          >
             <div>
               <Label htmlFor="biz">Nome da empresa</Label>
-              <Input id="biz" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required minLength={2} />
+              <Input
+                id="biz"
+                value={businessName}
+                onChange={(e) => setBusinessName(e.target.value)}
+                required
+                minLength={2}
+              />
             </div>
             <div>
               <Label htmlFor="phone">Telefone</Label>
@@ -145,7 +162,11 @@ export function BecomeProviderClient() {
                 </div>
                 <div>
                   <Label htmlFor="muni">Município</Label>
-                  <Input id="muni" value={municipality} onChange={(e) => setMunicipality(e.target.value)} />
+                  <Input
+                    id="muni"
+                    value={municipality}
+                    onChange={(e) => setMunicipality(e.target.value)}
+                  />
                 </div>
                 <div className="sm:col-span-2">
                   <Label htmlFor="zones">Zonas onde trabalha</Label>

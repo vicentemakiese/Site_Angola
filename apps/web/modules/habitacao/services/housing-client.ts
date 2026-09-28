@@ -328,8 +328,7 @@ export async function exploreActivePropertiesPage(
     if (hasMore) rows = rows.slice(0, limit);
     const last = rows[rows.length - 1];
     const cursorAt = futureOnly ? last?.expected_available_on : last?.created_at;
-    const nextCursor =
-      hasMore && last && cursorAt ? { at: cursorAt, id: last.id } : null;
+    const nextCursor = hasMore && last && cursorAt ? { at: cursorAt, id: last.id } : null;
 
     return {
       ok: true,
@@ -459,8 +458,10 @@ export async function expressInterest(
     const gate = await openingAllows('visits_open');
     if (!gate.ok) return gate;
   }
-  const visitWindow = input.visitWindow === 'manha' || input.visitWindow === 'tarde' ? input.visitWindow : 'qualquer';
-  const windowLabel = visitWindow === 'manha' ? 'manhã' : visitWindow === 'tarde' ? 'tarde' : 'qualquer hora';
+  const visitWindow =
+    input.visitWindow === 'manha' || input.visitWindow === 'tarde' ? input.visitWindow : 'qualquer';
+  const windowLabel =
+    visitWindow === 'manha' ? 'manhã' : visitWindow === 'tarde' ? 'tarde' : 'qualquer hora';
   const visitNote = visitOn ? `Pedido de visita: ${visitOn} · ${windowLabel}` : null;
   const notes = [visitNote, parsed.data.notes].filter(Boolean).join('\n') || null;
 

@@ -117,7 +117,9 @@ export function PropertyReviews({ propertyId }: { propertyId: string }) {
               const done = list.filter((row) => row.status === 'completed');
               setActorId(uid);
               setContracts(done);
-              setOpenContracts(list.filter((row) => row.status !== 'completed' && row.status !== 'cancelled'));
+              setOpenContracts(
+                list.filter((row) => row.status !== 'completed' && row.status !== 'cancelled'),
+              );
               if (done[0]) setContractId(done[0].id);
             }
           }
@@ -353,7 +355,10 @@ export function PropertyReviews({ propertyId }: { propertyId: string }) {
                 >
                   {reviewsCopy.prepareContract}
                 </Link>
-                <Link href="/app/contratos" className="text-sm font-semibold text-slate-700 underline">
+                <Link
+                  href="/app/contratos"
+                  className="text-sm font-semibold text-slate-700 underline"
+                >
                   {reviewsCopy.seeContracts}
                 </Link>
               </div>
@@ -469,8 +474,12 @@ export function PropertyReviews({ propertyId }: { propertyId: string }) {
                       <span className="kuteka-detail-chip">{reviewsCopy.demoBadge}</span>
                     ) : (
                       <>
-                        <span className="kuteka-detail-chip">{reviewsCopy.reviewerVerifiedLabel}</span>
-                        <span className="kuteka-detail-chip">{reviewsCopy.contractConfirmedBadge}</span>
+                        <span className="kuteka-detail-chip">
+                          {reviewsCopy.reviewerVerifiedLabel}
+                        </span>
+                        <span className="kuteka-detail-chip">
+                          {reviewsCopy.contractConfirmedBadge}
+                        </span>
                       </>
                     )}
                   </div>

@@ -213,13 +213,25 @@ export function AdminHubClient() {
                       [
                         ['profiles', stats.profiles, '/app/admin/utilizadores'],
                         ['properties', stats.properties_active, '/app/habitacao/explorar'],
-                        ['agents', stats.roles_certified_agent, '/app/admin/utilizadores?papel=certified_agent'],
+                        [
+                          'agents',
+                          stats.roles_certified_agent,
+                          '/app/admin/utilizadores?papel=certified_agent',
+                        ],
                         ['assignments', stats.agent_assignments_active, '/app/agente'],
                         ['trust', stats.trust_pending ?? 0, '/app/confianca/revisao'],
                         ['interests', stats.interests_pending ?? 0, '/app/admin#pendentes'],
                         ['demo', stats.properties_demo ?? 0, '/app/habitacao/explorar'],
-                        ['contractsActive', stats.contracts_active ?? 0, '/app/contratos?estado=active'],
-                        ['contractsPending', stats.contracts_pending ?? 0, '/app/contratos?estado=pending_acceptance'],
+                        [
+                          'contractsActive',
+                          stats.contracts_active ?? 0,
+                          '/app/contratos?estado=active',
+                        ],
+                        [
+                          'contractsPending',
+                          stats.contracts_pending ?? 0,
+                          '/app/contratos?estado=pending_acceptance',
+                        ],
                       ] as const
                     ).map(([key, value, href]) => (
                       <li key={key}>
@@ -243,7 +255,11 @@ export function AdminHubClient() {
                 ) : null}
               </section>
 
-              <section className="mt-8 flex flex-col gap-3" id="pendentes" aria-labelledby="pending-heading">
+              <section
+                className="mt-8 flex flex-col gap-3"
+                id="pendentes"
+                aria-labelledby="pending-heading"
+              >
                 <div className="flex flex-col gap-1">
                   <h2 id="pending-heading" className="text-sm font-semibold text-slate-800">
                     {copy.pendingTitle}
@@ -277,7 +293,8 @@ export function AdminHubClient() {
                             {row.property_title ?? row.property_id}
                           </p>
                           <p className="text-sm text-slate-500">
-                            {new Date(row.created_at).toLocaleString('pt-PT')} · {interestStatus(row.status)}
+                            {new Date(row.created_at).toLocaleString('pt-PT')} ·{' '}
+                            {interestStatus(row.status)}
                           </p>
                         </div>
                         <Link

@@ -26,7 +26,8 @@ const ROUTES: Route[] = [
           ? '/app/patrimonios'
           : '/app/habitacao?vista=visitas',
     label: 'Abrir visitas',
-    reply: 'Os pedidos de visita estão em Habitação. Se for agente, o mesmo assunto está no seu cockpit.',
+    reply:
+      'Os pedidos de visita estão em Habitação. Se for agente, o mesmo assunto está no seu cockpit.',
   },
   {
     keys: ['reembolso', 'devolver', 'estorno'],
@@ -39,13 +40,15 @@ const ROUTES: Route[] = [
     href: (mode) =>
       mode === 'service_provider' ? '/app/servicos/area' : '/app/servicos/tornar-se',
     label: 'Registar prestador',
-    reply: 'Empresa, agência imobiliária, banco, condomínio, construção e ofícios da casa registam-se no mesmo pedido. Fica pendente até aprovação. Não publico a ficha daqui.',
+    reply:
+      'Empresa, agência imobiliária, banco, condomínio, construção e ofícios da casa registam-se no mesmo pedido. Fica pendente até aprovação. Não publico a ficha daqui.',
   },
   {
     keys: ['avaliar', 'avaliação', 'avaliacao', 'reputação', 'reputacao'],
     href: () => '/app/confianca',
     label: 'Abrir avaliações',
-    reply: 'A avaliação abre depois de um contrato concluído. As demonstrações não contam como reputação.',
+    reply:
+      'A avaliação abre depois de um contrato concluído. As demonstrações não contam como reputação.',
   },
   {
     keys: ['imóvel', 'imovel', 'casa', 'publicar', 'anúncio', 'anuncio'],
@@ -54,7 +57,8 @@ const ROUTES: Route[] = [
         ? '/app/patrimonios/novo'
         : '/app/habitacao/explorar',
     label: 'Ir para casas',
-    reply: 'Quem tem património regista o imóvel, mesmo que ainda não esteja livre. Quem procura, explora.',
+    reply:
+      'Quem tem património regista o imóvel, mesmo que ainda não esteja livre. Quem procura, explora.',
   },
   {
     keys: ['contrato'],
@@ -96,7 +100,8 @@ const PRIORITIES: Record<ExperienceMode, [KaiAnswer, KaiAnswer]> = {
       label: 'Abrir a primeira',
     },
     {
-      reply: 'Segunda: confirmar o que está aberto ou fechado na plataforma. A cobrança só anda se a ligar.',
+      reply:
+        'Segunda: confirmar o que está aberto ou fechado na plataforma. A cobrança só anda se a ligar.',
       href: '/app/fundador?tab=operacao',
       label: 'Abrir a segunda',
     },
@@ -216,9 +221,7 @@ function priorityAnswer(mode: ExperienceMode, text: string): KaiAnswer {
   const second = text.includes('segunda') || text.includes('2');
   const chosen = second ? pair[1] : pair[0];
   const founderNote =
-    mode === 'founder'
-      ? ' Founder e Co-Founder usam a mesma ordem. Não há uma lista à parte.'
-      : '';
+    mode === 'founder' ? ' Founder e Co-Founder usam a mesma ordem. Não há uma lista à parte.' : '';
   return {
     reply: `${pair[0].reply} ${pair[1].reply}${founderNote} Não invento uma terceira tarefa.`,
     href: chosen.href,
@@ -366,7 +369,11 @@ export function recallWorkerPerformance(): { name: string; reply: string } | nul
 
 export function rememberKaiAsk(question: string, answer: KaiAnswer): void {
   if (typeof window === 'undefined') return;
-  const payload = { question: question.trim().slice(0, 180), ...answer, at: new Date().toISOString() };
+  const payload = {
+    question: question.trim().slice(0, 180),
+    ...answer,
+    at: new Date().toISOString(),
+  };
   window.localStorage.setItem(MEMORY_KEY, JSON.stringify(payload));
 }
 
@@ -375,7 +382,12 @@ export function recallKaiAsk(): (KaiAnswer & { question: string }) | null {
   try {
     const raw = window.localStorage.getItem(MEMORY_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { question?: string; reply?: string; href?: string; label?: string };
+    const parsed = JSON.parse(raw) as {
+      question?: string;
+      reply?: string;
+      href?: string;
+      label?: string;
+    };
     if (!parsed.question || !parsed.reply || !parsed.href || !parsed.label) return null;
     return {
       question: parsed.question,

@@ -50,7 +50,11 @@ export function AdminBetaInboxPanel() {
     const q = query.trim().toLowerCase();
     if (!q) return rows;
     return rows.filter((row) =>
-      [row.body, row.page_path, row.kind, row.status].filter(Boolean).join(' ').toLowerCase().includes(q),
+      [row.body, row.page_path, row.kind, row.status]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(q),
     );
   }, [inbox, filter, query]);
 

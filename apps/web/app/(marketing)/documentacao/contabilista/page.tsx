@@ -4,7 +4,8 @@ import { readPublicDoc } from '@/modules/institutional/lib/read-public-doc';
 
 export const metadata: Metadata = {
   title: 'Pacote do contabilista · Kuteka',
-  description: 'Minuta de trabalho para o contabilista da Kuteka ler e aprovar. Não é declaração fiscal.',
+  description:
+    'Minuta de trabalho para o contabilista da Kuteka ler e aprovar. Não é declaração fiscal.',
   robots: { index: true, follow: true },
 };
 

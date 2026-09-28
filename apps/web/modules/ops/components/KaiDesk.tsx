@@ -56,7 +56,9 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
     void fetchLiveNotices()
       .then((items) => {
         if (cancelled) return;
-        const ranked = [...items].sort((a, b) => Number(b.status === 'action') - Number(a.status === 'action'));
+        const ranked = [...items].sort(
+          (a, b) => Number(b.status === 'action') - Number(a.status === 'action'),
+        );
         setSuggestions(ranked.slice(0, 2));
       })
       .catch(() => {
@@ -110,8 +112,14 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
       setBugNote('Descreva a falha em uma frase.');
       return;
     }
-    const result = await submitBetaFeedback({ kind: 'bug', body: text, pagePath: `${pathname}${search}` });
-    setBugNote(result.ok ? 'Falha enviada a partir deste sítio. Não saiu da página.' : result.message);
+    const result = await submitBetaFeedback({
+      kind: 'bug',
+      body: text,
+      pagePath: `${pathname}${search}`,
+    });
+    setBugNote(
+      result.ok ? 'Falha enviada a partir deste sítio. Não saiu da página.' : result.message,
+    );
     if (result.ok) setBug('');
   }
 
@@ -137,7 +145,10 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
                     {item.title}
                   </p>
                   {item.body ? <p className="mt-1 text-sm text-stone-700">{item.body}</p> : null}
-                  <Link href={item.href} className="mt-1 inline-block text-sm font-semibold text-slate-900 underline">
+                  <Link
+                    href={item.href}
+                    className="mt-1 inline-block text-sm font-semibold text-slate-900 underline"
+                  >
                     Tratar eu mesmo
                   </Link>
                 </li>
@@ -157,10 +168,16 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
           {readings.length > 0 ? (
             <ul className="mt-3 flex flex-col gap-2">
               {readings.map((item) => (
-                <li key={item.title} className="rounded-md border border-amber-200 bg-white px-3 py-2">
+                <li
+                  key={item.title}
+                  className="rounded-md border border-amber-200 bg-white px-3 py-2"
+                >
                   <p className="text-sm font-semibold text-slate-950">{item.title}</p>
                   <p className="mt-1 text-sm text-stone-700">{item.body}</p>
-                  <Link href={item.href} className="mt-1 inline-block text-sm font-semibold text-slate-900 underline">
+                  <Link
+                    href={item.href}
+                    className="mt-1 inline-block text-sm font-semibold text-slate-900 underline"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -168,7 +185,9 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
             </ul>
           ) : null}
           {memory ? (
-            <p className="mt-2 text-sm text-stone-700">Neste aparelho, da última vez pediu: {memory}.</p>
+            <p className="mt-2 text-sm text-stone-700">
+              Neste aparelho, da última vez pediu: {memory}.
+            </p>
           ) : null}
           <form onSubmit={ask} className="mt-3 flex flex-col gap-2">
             <label className="sr-only" htmlFor="kai-ask">
@@ -181,7 +200,10 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
               placeholder="Exemplo: qual é a minha prioridade?"
               className="min-w-0 rounded-md border border-stone-300 px-3 py-2 text-sm"
             />
-            <button type="submit" className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'w-fit')}>
+            <button
+              type="submit"
+              className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'w-fit')}
+            >
               Responder
             </button>
           </form>
@@ -196,7 +218,10 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
               </Link>
             </div>
           ) : null}
-          <form onSubmit={sendBug} className="mt-4 flex flex-col gap-2 border-t border-amber-200 pt-3">
+          <form
+            onSubmit={sendBug}
+            className="mt-4 flex flex-col gap-2 border-t border-amber-200 pt-3"
+          >
             <p className="text-sm font-semibold text-slate-900">Isto está errado neste sítio</p>
             <textarea
               value={bug}
@@ -205,7 +230,10 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
               placeholder="Diga o que não bate certo"
               className="rounded-md border border-stone-300 px-3 py-2 text-sm"
             />
-            <button type="submit" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit')}>
+            <button
+              type="submit"
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit')}
+            >
               Enviar falha
             </button>
             {bugNote ? <p className="text-sm text-stone-700">{bugNote}</p> : null}

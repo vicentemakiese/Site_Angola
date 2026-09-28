@@ -1,5 +1,8 @@
 import { createBrowserClient } from '@/lib/supabase/client';
-import { listFeatureFlags, setFeatureFlag } from '@/modules/monetization/services/monetization-client';
+import {
+  listFeatureFlags,
+  setFeatureFlag,
+} from '@/modules/monetization/services/monetization-client';
 
 export type OpeningSetting = {
   code: string;

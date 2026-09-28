@@ -5,7 +5,11 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Badge, Text, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import { PropertyCard } from '@/modules/habitacao/components/PropertyCard';
-import { readRetiredDemoCodes, rememberRetiredDemo, withDemoShowcase } from '@/modules/habitacao/lib/demo-showcase';
+import {
+  readRetiredDemoCodes,
+  rememberRetiredDemo,
+  withDemoShowcase,
+} from '@/modules/habitacao/lib/demo-showcase';
 import {
   exploreActivePropertiesPage,
   listDemoPublications,
@@ -188,7 +192,9 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
   function retireDemo(row: HousingPropertyRow) {
     rememberRetiredDemo(row.code);
     void retireDemoPublication(row.id);
-    setItems((prev) => prev.filter((item) => item.kind !== 'listing' || item.row.code !== row.code));
+    setItems((prev) =>
+      prev.filter((item) => item.kind !== 'listing' || item.row.code !== row.code),
+    );
   }
 
   if (!canExplore) {
@@ -252,7 +258,9 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
               <FeedListing
                 key={item.key}
                 item={item}
-                onRetireDemo={canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined}
+                onRetireDemo={
+                  canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined
+                }
               />
             );
           })}

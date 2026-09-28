@@ -276,28 +276,48 @@ export function PropertyFactsPanel({ row, typeLabel, purposeLabel }: PropertyFac
 
       <div className="mt-6 flex flex-wrap gap-2">
         {shown.video ? (
-          <a href={shown.video} target="_blank" rel="noreferrer" className="kuteka-detail-chip kuteka-detail-chip--accent">
+          <a
+            href={shown.video}
+            target="_blank"
+            rel="noreferrer"
+            className="kuteka-detail-chip kuteka-detail-chip--accent"
+          >
             {copy.video}
           </a>
         ) : (
           <span className="kuteka-detail-chip">{copy.videoSoon}</span>
         )}
         {shown.tour ? (
-          <a href={shown.tour} target="_blank" rel="noreferrer" className="kuteka-detail-chip kuteka-detail-chip--accent">
+          <a
+            href={shown.tour}
+            target="_blank"
+            rel="noreferrer"
+            className="kuteka-detail-chip kuteka-detail-chip--accent"
+          >
             {copy.tour}
           </a>
         ) : (
           <span className="kuteka-detail-chip">{copy.tourSoon}</span>
         )}
         {shown.plan ? (
-          <a href={shown.plan} target="_blank" rel="noreferrer" className="kuteka-detail-chip kuteka-detail-chip--accent">
+          <a
+            href={shown.plan}
+            target="_blank"
+            rel="noreferrer"
+            className="kuteka-detail-chip kuteka-detail-chip--accent"
+          >
             {copy.floorPlan}
           </a>
         ) : (
           <span className="kuteka-detail-chip">{copy.floorPlanSoon}</span>
         )}
         {shown.docs ? (
-          <a href={shown.docs} target="_blank" rel="noreferrer" className="kuteka-detail-chip kuteka-detail-chip--accent">
+          <a
+            href={shown.docs}
+            target="_blank"
+            rel="noreferrer"
+            className="kuteka-detail-chip kuteka-detail-chip--accent"
+          >
             {copy.documents}
           </a>
         ) : (
@@ -307,12 +327,36 @@ export function PropertyFactsPanel({ row, typeLabel, purposeLabel }: PropertyFac
       {canEdit ? (
         <form onSubmit={saveMedia} className="mt-4 flex flex-col gap-2">
           <p className="kuteka-detail-meta">{copy.mediaHint}</p>
-          <input value={video} onChange={(e) => setVideo(e.target.value)} placeholder={copy.video} className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm" />
-          <input value={tour} onChange={(e) => setTour(e.target.value)} placeholder={copy.tour} className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm" />
-          <input value={plan} onChange={(e) => setPlan(e.target.value)} placeholder={copy.floorPlan} className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm" />
-          <input value={docs} onChange={(e) => setDocs(e.target.value)} placeholder={copy.documents} className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm" />
+          <input
+            value={video}
+            onChange={(e) => setVideo(e.target.value)}
+            placeholder={copy.video}
+            className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm"
+          />
+          <input
+            value={tour}
+            onChange={(e) => setTour(e.target.value)}
+            placeholder={copy.tour}
+            className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm"
+          />
+          <input
+            value={plan}
+            onChange={(e) => setPlan(e.target.value)}
+            placeholder={copy.floorPlan}
+            className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm"
+          />
+          <input
+            value={docs}
+            onChange={(e) => setDocs(e.target.value)}
+            placeholder={copy.documents}
+            className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm"
+          />
           {mediaNote ? <p className="text-sm text-slate-700">{mediaNote}</p> : null}
-          <button type="submit" disabled={savingMedia} className="kuteka-detail-chip kuteka-detail-chip--accent w-fit">
+          <button
+            type="submit"
+            disabled={savingMedia}
+            className="kuteka-detail-chip kuteka-detail-chip--accent w-fit"
+          >
             {savingMedia ? copy.mediaSaving : copy.mediaSave}
           </button>
         </form>

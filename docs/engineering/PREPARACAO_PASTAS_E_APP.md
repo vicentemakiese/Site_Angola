@@ -11,15 +11,15 @@ O documento de recomendações pede, antes de qualquer mudança de pastas: estru
 
 ## 1. Estrutura actual (não alterar)
 
-| Pasta | Função real | Pode mover-se agora? |
-|---|---|---|
-| `apps/web` | Plataforma que as pessoas usam | Não. Os imports e a pré-visualização dependem deste caminho. |
-| `apps/landing` e `apps/admin` | Outras apps do monorepo | Não, até se provar que nada as importa. |
-| `packages/*` | Bibliotecas partilhadas (`ui`, `shared`, `auth`, `config`, `database`, `types`, `validation`) | Não. Mudar o nome parte o build. |
-| `supabase/migrations` | História da base, incluindo 0060, 0061 e 0062 | Não. O nome e a ordem são a história. |
-| `prebuilt/web-out` | Cópia estática que `npm run build` publica | Não apagar. O deploy não reconstrói o Next; copia esta pasta para `dist`. |
-| `legacy` | Site antigo | Não apagar neste passo. O fluxo antigo ainda conhece partes deste sítio. |
-| `docs` | Documentação | Pode receber documentos novos. Não serve para esconder código. |
+| Pasta                         | Função real                                                                                   | Pode mover-se agora?                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `apps/web`                    | Plataforma que as pessoas usam                                                                | Não. Os imports e a pré-visualização dependem deste caminho.              |
+| `apps/landing` e `apps/admin` | Outras apps do monorepo                                                                       | Não, até se provar que nada as importa.                                   |
+| `packages/*`                  | Bibliotecas partilhadas (`ui`, `shared`, `auth`, `config`, `database`, `types`, `validation`) | Não. Mudar o nome parte o build.                                          |
+| `supabase/migrations`         | História da base, incluindo 0060, 0061 e 0062                                                 | Não. O nome e a ordem são a história.                                     |
+| `prebuilt/web-out`            | Cópia estática que `npm run build` publica                                                    | Não apagar. O deploy não reconstrói o Next; copia esta pasta para `dist`. |
+| `legacy`                      | Site antigo                                                                                   | Não apagar neste passo. O fluxo antigo ainda conhece partes deste sítio.  |
+| `docs`                        | Documentação                                                                                  | Pode receber documentos novos. Não serve para esconder código.            |
 
 O comando de publicação está em `.github/workflows/deploy.yml`. Só corre em `main`. Faz `npm run build`, que executa `scripts/copy-prebuilt-dist.mjs`, e envia `dist` para o GitHub Pages com o domínio `kutekalink.com`.
 

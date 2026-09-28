@@ -69,10 +69,7 @@ export function ContinuityRiskPanel() {
 
       try {
         const client = createBrowserClient();
-        const { data, error } = await client
-          .from('property_interests')
-          .select('notes')
-          .limit(40);
+        const { data, error } = await client.from('property_interests').select('notes').limit(40);
         if (!error) {
           const waiting = (data ?? []).filter(
             (row) => visitRequestState(row.notes as string | null) === 'requested',
@@ -137,17 +134,22 @@ export function ContinuityRiskPanel() {
     <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
       <h2 className="text-sm font-semibold text-slate-900">O que evita a Kuteka parar</h2>
       <p className="text-sm text-slate-700">
-        O risco não se reduz a inventar receita. Reduz-se a não deixar o trabalho numa só pessoa e a não deixar casos sem resposta. Pagamento real, comissão nova e factura continuam fechados.
+        O risco não se reduz a inventar receita. Reduz-se a não deixar o trabalho numa só pessoa e a
+        não deixar casos sem resposta. Pagamento real, comissão nova e factura continuam fechados.
       </p>
       {loading ? <p className="text-sm text-slate-600">A ler o que está parado…</p> : null}
       {!loading && lines.length === 0 ? (
         <p className="text-sm text-slate-600">
-          Nesta conta não há tarefa vazia, escalação aberta, visita por aceitar, prestador à espera nem publicação por decidir. Isso não significa que haja receita.
+          Nesta conta não há tarefa vazia, escalação aberta, visita por aceitar, prestador à espera
+          nem publicação por decidir. Isso não significa que haja receita.
         </p>
       ) : null}
       <ul className="flex flex-col gap-2">
         {lines.map((line) => (
-          <li key={line.label} className="rounded-kuteka border border-amber-200 bg-amber-50 px-3 py-2">
+          <li
+            key={line.label}
+            className="rounded-kuteka border border-amber-200 bg-amber-50 px-3 py-2"
+          >
             <p className="text-sm font-medium text-slate-900">{line.label}</p>
             <p className="text-sm text-slate-700">{line.detail}</p>
             <Link href={line.href} className="text-sm font-semibold text-brand-800 underline">

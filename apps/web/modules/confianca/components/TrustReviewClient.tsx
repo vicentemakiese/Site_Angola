@@ -87,7 +87,7 @@ export function TrustReviewClient() {
         row.doc_type.toLowerCase().includes(q)
       );
     });
-  }, [copy.docTypes, query, rows, status]);
+  }, [copy, query, rows, status]);
 
   const statusCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -199,7 +199,10 @@ export function TrustReviewClient() {
             ) : null}
 
             {rows.length > 0 && shown.length === 0 ? (
-              <EmptyState title="Nenhum documento neste filtro" description="Mude a pesquisa ou o estado." />
+              <EmptyState
+                title="Nenhum documento neste filtro"
+                description="Mude a pesquisa ou o estado."
+              />
             ) : null}
 
             {shown.length > 0 ? (

@@ -409,7 +409,8 @@ export function MessagesInboxClient({
                   className="flex flex-col gap-2 border-t border-slate-200 pt-3"
                 >
                   <p className="text-xs text-slate-500">
-                    A escrever com o papel {EXPERIENCE_LABELS[mode]}. A caixa continua a ser da conta: ainda não há uma caixa separada por papel.
+                    A escrever com o papel {EXPERIENCE_LABELS[mode]}. A caixa continua a ser da
+                    conta: ainda não há uma caixa separada por papel.
                   </p>
                   <Textarea
                     value={composerValue}

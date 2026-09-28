@@ -54,7 +54,15 @@ export function AuditCenterPanel() {
     const q = query.trim().toLowerCase();
     if (!q) return items;
     return items.filter((row) =>
-      [row.action, row.actor_name, row.actor_id, row.entity_type, row.entity_id, row.reason, ...(row.actor_roles ?? [])]
+      [
+        row.action,
+        row.actor_name,
+        row.actor_id,
+        row.entity_type,
+        row.entity_id,
+        row.reason,
+        ...(row.actor_roles ?? []),
+      ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
@@ -69,7 +77,9 @@ export function AuditCenterPanel() {
           {copy.auditTitle}
         </h2>
         <Text className="text-sm text-slate-500">{copy.auditHint}</Text>
-        <p className="text-xs text-slate-500">Últimos 40 registos visíveis. A pesquisa não apaga o histórico.</p>
+        <p className="text-xs text-slate-500">
+          Últimos 40 registos visíveis. A pesquisa não apaga o histórico.
+        </p>
       </div>
 
       <SoftListSlot pending={loading && items.length === 0}>

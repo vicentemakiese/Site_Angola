@@ -186,7 +186,10 @@ export function InstitutionalCenterClient({ canManage }: PanelProps) {
           <li>Não liga nem desliga flags, não altera comissões e não apaga auditoria.</li>
           <li>Não movimenta dinheiro, não paga a AGT e não lê mensagens privadas.</li>
         </ul>
-        <form className="flex flex-col gap-3 sm:max-w-lg" onSubmit={(e) => void onNameAccountant(e)}>
+        <form
+          className="flex flex-col gap-3 sm:max-w-lg"
+          onSubmit={(e) => void onNameAccountant(e)}
+        >
           <label className="text-sm font-medium text-slate-800">
             Pessoa
             <select

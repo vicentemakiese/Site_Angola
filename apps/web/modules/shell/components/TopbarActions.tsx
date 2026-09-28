@@ -7,9 +7,18 @@ import { cn } from '@kuteka/shared';
 import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { MessagesTopbarButton } from '@/modules/mensagens/components/MessagesTopbarButton';
 import { getShellCopy } from '../content';
-import { noticeStatus, unreadCount, type NoticeStatus, type ShellNotification } from '../notifications';
+import {
+  noticeStatus,
+  unreadCount,
+  type NoticeStatus,
+  type ShellNotification,
+} from '../notifications';
 import { applyStoredStatus, isNoticeUuid, rememberNoticeStatus } from '../notification-state';
-import { archiveMyNotifications, fetchMyNotifications, markMyNotificationsRead } from '../services/notifications-client';
+import {
+  archiveMyNotifications,
+  fetchMyNotifications,
+  markMyNotificationsRead,
+} from '../services/notifications-client';
 import { fetchLiveNotices } from '../services/live-notices';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { isInsidePopover, ViewportPopover } from './ViewportPopover';
@@ -26,6 +35,7 @@ export function TopbarActions() {
   const [filter, setFilter] = useState<'open' | 'unread' | 'action' | 'archived'>('open');
   const items = useMemo(() => {
     const seen = new Set(dbItems.map((item) => item.id));
+    void storedTick;
     return applyStoredStatus([...dbItems, ...liveItems.filter((item) => !seen.has(item.id))]);
   }, [dbItems, liveItems, storedTick]);
   const visible = items.filter((item) => {
@@ -144,7 +154,9 @@ export function TopbarActions() {
           <div className="kuteka-account-panel__head">
             <div>
               <p className="kuteka-account-panel__title">Feedback</p>
-              <p className="kuteka-account-panel__meta">Problema, ideia ou captura. Não sai do ecrã.</p>
+              <p className="kuteka-account-panel__meta">
+                Problema, ideia ou captura. Não sai do ecrã.
+              </p>
             </div>
           </div>
           <div className="kuteka-account-panel__scroll px-4 py-3 text-sm text-slate-700">
@@ -202,11 +214,17 @@ export function TopbarActions() {
               <div className="min-w-0">
                 <p className="kuteka-account-panel__title">{shell.notificationsTitle}</p>
                 <p className="kuteka-account-panel__meta">
-                  {count > 0 ? `${count} ${shell.notificationsUnread.toLowerCase()}` : shell.notificationsEmpty}
+                  {count > 0
+                    ? `${count} ${shell.notificationsUnread.toLowerCase()}`
+                    : shell.notificationsEmpty}
                 </p>
               </div>
               {count > 0 ? (
-                <button type="button" className="text-xs font-semibold text-brand-700" onClick={markAllRead}>
+                <button
+                  type="button"
+                  className="text-xs font-semibold text-brand-700"
+                  onClick={markAllRead}
+                >
                   {shell.notificationsMarkRead}
                 </button>
               ) : null}

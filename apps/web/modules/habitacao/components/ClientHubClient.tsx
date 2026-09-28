@@ -70,14 +70,18 @@ export function ClientHubClient() {
 
   const searchSince = useMemo(() => {
     if (interests.length === 0) return null;
-    return interests.reduce((oldest, row) => (row.created_at < oldest ? row.created_at : oldest), interests[0]!.created_at);
+    return interests.reduce(
+      (oldest, row) => (row.created_at < oldest ? row.created_at : oldest),
+      interests[0]!.created_at,
+    );
   }, [interests]);
   const searchDays = searchSince
     ? Math.max(0, Math.floor((Date.now() - new Date(searchSince).getTime()) / 86_400_000))
     : null;
-  const shown = vista === 'visitas'
-    ? interests.filter((row) => visitRequestState(row.notes) !== 'none')
-    : interests;
+  const shown =
+    vista === 'visitas'
+      ? interests.filter((row) => visitRequestState(row.notes) !== 'none')
+      : interests;
   const visitDays = useMemo(() => {
     const groups = new Map<string, InterestRow[]>();
     for (const row of shown) {
@@ -124,11 +128,16 @@ export function ClientHubClient() {
         ) : null}
         {!loading && searchSince ? (
           <p className="mt-1 text-sm text-slate-700">
-            Interesse mais antigo visível: {new Date(searchSince).toLocaleDateString(LOCALE_INTL_TAG[locale])}
-            {searchDays != null ? ` · ${searchDays} dia(s).` : '.'} Não há elevação automática para assistência prioritária. Essa regra comercial ainda não está activa.
+            Interesse mais antigo visível:{' '}
+            {new Date(searchSince).toLocaleDateString(LOCALE_INTL_TAG[locale])}
+            {searchDays != null ? ` · ${searchDays} dia(s).` : '.'} Não há elevação automática para
+            assistência prioritária. Essa regra comercial ainda não está activa.
           </p>
         ) : null}
-        <Link href="/app/habitacao/explorar" className="mt-2 inline-block text-sm font-semibold text-brand-700 underline">
+        <Link
+          href="/app/habitacao/explorar"
+          className="mt-2 inline-block text-sm font-semibold text-brand-700 underline"
+        >
           Ver oportunidades
         </Link>
       </section>
@@ -186,14 +195,17 @@ export function ClientHubClient() {
                 }))}
               />
               <ul className="mt-3 flex flex-col gap-2">
-              {visitDays.map(([day, rows]) => (
-                <li key={day} className="rounded-kuteka border border-slate-200 bg-white px-3 py-2 text-sm">
-                  <p className="font-semibold text-slate-900">{day}</p>
-                  <p className="text-slate-600">
-                    {rows.map((row) => row.properties?.title ?? 'Imóvel').join(' · ')}
-                  </p>
-                </li>
-              ))}
+                {visitDays.map(([day, rows]) => (
+                  <li
+                    key={day}
+                    className="rounded-kuteka border border-slate-200 bg-white px-3 py-2 text-sm"
+                  >
+                    <p className="font-semibold text-slate-900">{day}</p>
+                    <p className="text-slate-600">
+                      {rows.map((row) => row.properties?.title ?? 'Imóvel').join(' · ')}
+                    </p>
+                  </li>
+                ))}
               </ul>
             </>
           ) : null}
@@ -233,10 +245,14 @@ export function ClientHubClient() {
                   </div>
                   {row.notes ? <p className="mt-2 text-sm text-slate-700">{row.notes}</p> : null}
                   {visitRequestState(row.notes) === 'accepted' ? (
-                    <p className="mt-1 text-xs font-medium text-emerald-800">O agente aceitou o pedido.</p>
+                    <p className="mt-1 text-xs font-medium text-emerald-800">
+                      O agente aceitou o pedido.
+                    </p>
                   ) : null}
                   {visitRequestState(row.notes) === 'cancelled' ? (
-                    <p className="mt-1 text-xs font-medium text-slate-500">Pedido cancelado por si.</p>
+                    <p className="mt-1 text-xs font-medium text-slate-500">
+                      Pedido cancelado por si.
+                    </p>
                   ) : null}
                   {vista === 'visitas' && visitRequestState(row.notes) === 'requested' ? (
                     <button

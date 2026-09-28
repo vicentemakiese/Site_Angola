@@ -216,52 +216,54 @@ export function PropertyListClient() {
                   {shown.map((row) => {
                     const completeness = propertyCompleteness(row);
                     return (
-                    <li key={row.id}>
-                      <Link
-                        href={`/app/patrimonios/detalhe?id=${row.id}`}
-                        className="flex h-full flex-col overflow-hidden rounded-kuteka border border-slate-200 bg-white transition-colors hover:border-brand-300"
-                        aria-label={row.title}
-                      >
-                        <div className="aspect-[16/10] bg-slate-100">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={row.cover_image_url || '/images/hero.jpg'}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                        <div className="flex flex-1 flex-col gap-2 p-4">
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="font-medium text-slate-900">{row.title}</p>
-                            <Badge variant={row.status === 'active' ? 'success' : 'default'}>
-                              {copy.statuses[row.status as keyof typeof copy.statuses] ??
-                                row.status}
-                            </Badge>
+                      <li key={row.id}>
+                        <Link
+                          href={`/app/patrimonios/detalhe?id=${row.id}`}
+                          className="flex h-full flex-col overflow-hidden rounded-kuteka border border-slate-200 bg-white transition-colors hover:border-brand-300"
+                          aria-label={row.title}
+                        >
+                          <div className="aspect-[16/10] bg-slate-100">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={row.cover_image_url || '/images/hero.jpg'}
+                              alt=""
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
                           </div>
-                          <p className="text-sm font-semibold text-brand-800">
-                            {formatAoa(row.price_aoa, row.purpose)}
-                          </p>
-                          <p className="text-sm text-slate-600">
-                            {copy.types[row.property_type as keyof typeof copy.types] ??
-                              row.property_type}
-                            {row.city ? ` · ${row.city}` : ''}
-                            {row.province ? `, ${row.province}` : ''}
-                          </p>
-                          <p className="font-mono text-xs text-stone-600">{row.code}</p>
-                          {row.lifecycle_status === 'libertacao_prevista' ? (
-                            <p className="text-xs font-medium text-amber-900">
-                              Ainda não disponível
-                              {row.expected_available_on ? ` · ${row.expected_available_on}` : ''}
+                          <div className="flex flex-1 flex-col gap-2 p-4">
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="font-medium text-slate-900">{row.title}</p>
+                              <Badge variant={row.status === 'active' ? 'success' : 'default'}>
+                                {copy.statuses[row.status as keyof typeof copy.statuses] ??
+                                  row.status}
+                              </Badge>
+                            </div>
+                            <p className="text-sm font-semibold text-brand-800">
+                              {formatAoa(row.price_aoa, row.purpose)}
                             </p>
-                          ) : null}
-                          <p className="text-xs font-semibold text-slate-600">
-                            {completeness.percent}% completo
-                            {completeness.missing.length > 0 ? ' · ainda há campos por preencher' : ''}
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
+                            <p className="text-sm text-slate-600">
+                              {copy.types[row.property_type as keyof typeof copy.types] ??
+                                row.property_type}
+                              {row.city ? ` · ${row.city}` : ''}
+                              {row.province ? `, ${row.province}` : ''}
+                            </p>
+                            <p className="font-mono text-xs text-stone-600">{row.code}</p>
+                            {row.lifecycle_status === 'libertacao_prevista' ? (
+                              <p className="text-xs font-medium text-amber-900">
+                                Ainda não disponível
+                                {row.expected_available_on ? ` · ${row.expected_available_on}` : ''}
+                              </p>
+                            ) : null}
+                            <p className="text-xs font-semibold text-slate-600">
+                              {completeness.percent}% completo
+                              {completeness.missing.length > 0
+                                ? ' · ainda há campos por preencher'
+                                : ''}
+                            </p>
+                          </div>
+                        </Link>
+                      </li>
                     );
                   })}
                 </ul>

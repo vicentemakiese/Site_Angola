@@ -158,7 +158,10 @@ export async function revokeOperationalTask(input: {
     });
     if (error) {
       const message = error.message?.toLowerCase() ?? '';
-      if (message.includes('founder_revoke_operational_task') || message.includes('could not find')) {
+      if (
+        message.includes('founder_revoke_operational_task') ||
+        message.includes('could not find')
+      ) {
         return {
           ok: false,
           message:
@@ -218,10 +221,14 @@ export async function setOperationalTaskEnd(input: {
     });
     if (error) {
       const message = error.message?.toLowerCase() ?? '';
-      if (message.includes('founder_set_operational_task_end') || message.includes('could not find')) {
+      if (
+        message.includes('founder_set_operational_task_end') ||
+        message.includes('could not find')
+      ) {
         return {
           ok: false,
-          message: 'A data de fim ainda não está na base. Falta aplicar a migração 0058. A tarefa não foi apagada.',
+          message:
+            'A data de fim ainda não está na base. Falta aplicar a migração 0058. A tarefa não foi apagada.',
         };
       }
       return { ok: false, message: error.message || copy.saveError };

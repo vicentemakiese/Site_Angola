@@ -81,13 +81,11 @@ export function BetaFeedbackForm({
     );
   }
 
-  const headingId = options.length === 1 && options[0] === 'reclamacao' ? 'beta-complaint' : 'beta-feedback';
+  const headingId =
+    options.length === 1 && options[0] === 'reclamacao' ? 'beta-complaint' : 'beta-feedback';
 
   return (
-    <section
-      className="kuteka-detail-panel flex flex-col gap-3 p-5"
-      aria-labelledby={headingId}
-    >
+    <section className="kuteka-detail-panel flex flex-col gap-3 p-5" aria-labelledby={headingId}>
       <div>
         <p className="kuteka-detail-eyebrow">{copy.eyebrow}</p>
         <h2 id={headingId} className="kuteka-detail-title mt-1">

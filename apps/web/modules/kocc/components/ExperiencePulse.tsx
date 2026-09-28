@@ -33,10 +33,14 @@ export function ExperiencePulse({ pagePath, context }: ExperiencePulseProps) {
   }
 
   return (
-    <section className="rounded-kuteka border border-slate-200 bg-white px-4 py-3" aria-label="Utilidade da experiência">
+    <section
+      className="rounded-kuteka border border-slate-200 bg-white px-4 py-3"
+      aria-label="Utilidade da experiência"
+    >
       {sent ? (
         <p className="text-sm text-slate-700">
-          Registado como avaliação{sent === 'sim' ? ': útil' : ': não útil'}. Não altera preço, destaque nem saldo.
+          Registado como avaliação{sent === 'sim' ? ': útil' : ': não útil'}. Não altera preço,
+          destaque nem saldo.
         </p>
       ) : (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

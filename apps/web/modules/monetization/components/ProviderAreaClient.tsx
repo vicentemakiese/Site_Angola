@@ -8,10 +8,7 @@ import { useAppSession } from '@/modules/authentication/components/app-session';
 import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { providerCategoryLabel } from '../lib/catalog';
-import {
-  fetchMarketplaceContext,
-  listProviderInbox,
-} from '../services/marketplace-client';
+import { fetchMarketplaceContext, listProviderInbox } from '../services/marketplace-client';
 import {
   listProvidersForReview,
   setProviderActive,
@@ -107,20 +104,31 @@ export function ProviderAreaClient() {
 
         <section className="grid gap-3 sm:grid-cols-2">
           {TODAY.map((item) => (
-            <Link key={item.href + item.label} href={item.href} className="kuteka-detail-panel p-4 text-sm font-medium text-slate-900">
+            <Link
+              key={item.href + item.label}
+              href={item.href}
+              className="kuteka-detail-panel p-4 text-sm font-medium text-slate-900"
+            >
               {item.label}
             </Link>
           ))}
-          <Link href="/app/servicos/publicidade" className="kuteka-detail-panel p-4 text-sm font-medium text-slate-900">
+          <Link
+            href="/app/servicos/publicidade"
+            className="kuteka-detail-panel p-4 text-sm font-medium text-slate-900"
+          >
             Publicidade e destaque
           </Link>
         </section>
 
         {message ? (
-          <p className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{message}</p>
+          <p className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+            {message}
+          </p>
         ) : null}
         {error ? (
-          <p className="rounded-kuteka border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">{error}</p>
+          <p className="rounded-kuteka border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+            {error}
+          </p>
         ) : null}
 
         {canManage ? (
@@ -128,8 +136,9 @@ export function ProviderAreaClient() {
             <section className="kuteka-detail-panel p-5">
               <h2 className="text-sm font-semibold text-slate-900">Aprovar empresas</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Pendente não é público. Administrador, Super Admin ou Founder podem activar. O Owner não é obrigatório.
-                Não há estado “rejeitado” separado: isso exigiria uma coluna nova.
+                Pendente não é público. Administrador, Super Admin ou Founder podem activar. O Owner
+                não é obrigatório. Não há estado “rejeitado” separado: isso exigiria uma coluna
+                nova.
               </p>
               {queue.length > 0 ? (
                 <input
@@ -142,7 +151,10 @@ export function ProviderAreaClient() {
               ) : null}
               <ul className="mt-3 divide-y divide-slate-200">
                 {shownQueue.map((row) => (
-                  <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                  <li
+                    key={row.id}
+                    className="flex flex-wrap items-center justify-between gap-2 py-3"
+                  >
                     <div>
                       <p className="font-medium text-slate-900">{row.business_name}</p>
                       <p className="text-sm text-slate-600">
@@ -151,19 +163,34 @@ export function ProviderAreaClient() {
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant={row.active ? 'success' : 'warning'}>{row.active ? 'Activo' : 'Pendente'}</Badge>
-                      <Button type="button" size="sm" variant="secondary" loading={busyId === row.id} onClick={() => void toggle(row)}>
+                      <Badge variant={row.active ? 'success' : 'warning'}>
+                        {row.active ? 'Activo' : 'Pendente'}
+                      </Badge>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        loading={busyId === row.id}
+                        onClick={() => void toggle(row)}
+                      >
                         {row.active ? 'Suspender' : 'Activar'}
                       </Button>
                       {row.active ? (
-                        <Link href={`/app/servicos/ficha?id=${row.id}`} className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
+                        <Link
+                          href={`/app/servicos/ficha?id=${row.id}`}
+                          className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                        >
                           Ficha
                         </Link>
                       ) : null}
                     </div>
                   </li>
                 ))}
-                {queue.length === 0 ? <li className="py-3 text-sm text-slate-600">Sem prestadores visíveis para esta conta.</li> : null}
+                {queue.length === 0 ? (
+                  <li className="py-3 text-sm text-slate-600">
+                    Sem prestadores visíveis para esta conta.
+                  </li>
+                ) : null}
                 {queue.length > 0 && shownQueue.length === 0 ? (
                   <li className="py-3 text-sm text-slate-600">Nenhum prestador neste filtro.</li>
                 ) : null}
@@ -172,7 +199,8 @@ export function ProviderAreaClient() {
           </SoftListSlot>
         ) : (
           <p className="text-sm text-slate-600">
-            A fila de aprovação só abre para quem gere o financeiro. O prestador acompanha os pedidos em Serviços.
+            A fila de aprovação só abre para quem gere o financeiro. O prestador acompanha os
+            pedidos em Serviços.
           </p>
         )}
       </div>

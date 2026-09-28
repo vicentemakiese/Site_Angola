@@ -88,7 +88,8 @@ function panelsForMode(mode: ExperienceMode, s: OpsStats | null, loading: boolea
         <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
           <h2 className="text-sm font-semibold text-slate-900">Trabalho do contabilista</h2>
           <p className="text-sm text-slate-700">
-            Leia o que já está no financeiro, prepare o fecho e aprove os documentos. Não muda o Founder, não liga dinheiro e não apaga auditoria.
+            Leia o que já está no financeiro, prepare o fecho e aprove os documentos. Não muda o
+            Founder, não liga dinheiro e não apaga auditoria.
           </p>
           <Link href="/app/contabilista" className="text-sm font-semibold text-brand-700 underline">
             Abrir cockpit

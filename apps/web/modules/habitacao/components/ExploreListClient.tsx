@@ -67,7 +67,11 @@ export function ExploreListClient() {
   const inflight = useRef(false);
 
   const fetchPage = useCallback(
-    async (nextCursor: { at: string; id: string } | null, nextFilters: Filters, replace: boolean) => {
+    async (
+      nextCursor: { at: string; id: string } | null,
+      nextFilters: Filters,
+      replace: boolean,
+    ) => {
       if (inflight.current) return;
       inflight.current = true;
       if (replace) setLoading(true);
@@ -367,7 +371,8 @@ export function ExploreListClient() {
 
               {rows.some((row) => row.is_demo) ? (
                 <p className="text-sm text-slate-600">
-                  As fichas com a marca Demo não são ofertas reais. Um administrador retira-as uma a uma.
+                  As fichas com a marca Demo não são ofertas reais. Um administrador retira-as uma a
+                  uma.
                 </p>
               ) : null}
               {rows.length > 0 ? (
@@ -377,7 +382,9 @@ export function ExploreListClient() {
                       <li key={row.id} className="kuteka-feed-item">
                         <PropertyCard
                           row={row}
-                          onRetireDemo={canRetireDemo && row.is_demo ? () => void retireDemo(row) : undefined}
+                          onRetireDemo={
+                            canRetireDemo && row.is_demo ? () => void retireDemo(row) : undefined
+                          }
                         />
                       </li>
                     ))}

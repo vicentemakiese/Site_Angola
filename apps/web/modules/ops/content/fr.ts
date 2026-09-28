@@ -11,7 +11,8 @@ export const opsCopyFr: OpsCopy = {
   client: {
     eyebrow: 'Client · Résidence',
     title: 'Centre de gestion du logement',
-    subtitle: 'Contrat, paiements et intention de départ. Les visites demandées sont dans Logement.',
+    subtitle:
+      'Contrat, paiements et intention de départ. Les visites demandées sont dans Logement.',
     daysRemaining: 'Jours restants',
     nextRent: 'Prochain loyer',
     paymentsPaid: 'Paiements effectués',
@@ -28,7 +29,8 @@ export const opsCopyFr: OpsCopy = {
     currentProperty: 'Bien actuel',
     exitLabel: 'Départ',
     calendarHint: 'Prochain paiement {due}. Ce n’est pas un calendrier de visites.',
-    empty: 'Pas encore de contrat actif. Explorez le logement. Les visites demandées sont dans Logement → Visites.',
+    empty:
+      'Pas encore de contrat actif. Explorez le logement. Les visites demandées sont dans Logement → Visites.',
   },
   partner: {
     eyebrow: 'Partenaire patrimonial',
@@ -109,7 +111,8 @@ export const opsCopyFr: OpsCopy = {
   resident: {
     eyebrow: 'Client · Résidence',
     title: 'Gestion du logement',
-    subtitle: 'Contrat actuel, paiements et intention de départ. Les visites demandées sont dans Logement.',
+    subtitle:
+      'Contrat actuel, paiements et intention de départ. Les visites demandées sont dans Logement.',
     loading: 'Chargement du cockpit…',
     noContractBody:
       'Vous n’avez pas encore de contrat actif. Explorez le logement. Les visites demandées sont dans Logement → Visites.',

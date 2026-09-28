@@ -2,7 +2,10 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { Button, Label } from '@kuteka/ui';
-import { listAuditLogs, type AuditLogRow } from '@/modules/administracao/services/governance-client';
+import {
+  listAuditLogs,
+  type AuditLogRow,
+} from '@/modules/administracao/services/governance-client';
 import {
   getIdentity,
   listDirectory,
@@ -77,7 +80,8 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
         setRows(people);
         setUserId(people[0]?.user_id ?? '');
       }
-      if (identity.ok) setCanPass(!readOnly && Boolean(identity.data.isOwner || identity.data.isFounder));
+      if (identity.ok)
+        setCanPass(!readOnly && Boolean(identity.data.isOwner || identity.data.isFounder));
       if (taskTerms.ok) {
         const next: Record<string, string> = {};
         for (const term of taskTerms.data) next[`${term.userId}:${term.role}`] = term.endsOn;
@@ -87,7 +91,7 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [readOnly]);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -106,7 +110,11 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
       const dated = await setOperationalTaskEnd({ userId, role, endsOn, reason });
       if (!dated.ok) {
         setError(dated.message);
-        setMessage(task ? `Tarefa passada: ${task.title}. A data de fim não ficou gravada.` : 'Tarefa passada. A data de fim não ficou gravada.');
+        setMessage(
+          task
+            ? `Tarefa passada: ${task.title}. A data de fim não ficou gravada.`
+            : 'Tarefa passada. A data de fim não ficou gravada.',
+        );
         return;
       }
       setTerms((prev) => ({ ...prev, [`${userId}:${role}`]: endsOn }));
@@ -161,7 +169,8 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
     <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
       <h2 className="text-sm font-semibold text-slate-900">A Kuteka não depende do Owner</h2>
       <p className="text-sm text-slate-700">
-        O Owner passa uma tarefa a uma pessoa que já tem conta. Essa pessoa continua o trabalho. O Owner não deixa de o ser, e ninguém entra na conta dele.
+        O Owner passa uma tarefa a uma pessoa que já tem conta. Essa pessoa continua o trabalho. O
+        Owner não deixa de o ser, e ninguém entra na conta dele.
       </p>
       <ul className="grid gap-2 sm:grid-cols-2">
         {TASKS.map((task) => (
@@ -212,7 +221,9 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
               onChange={(event) => setEndsOn(event.target.value)}
               className="mt-1 w-full rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-sm"
             />
-            <p className="mt-1 text-xs text-slate-600">Opcional. Chegado o dia, a tarefa não sai sozinha. O Owner retira.</p>
+            <p className="mt-1 text-xs text-slate-600">
+              Opcional. Chegado o dia, a tarefa não sai sozinha. O Owner retira.
+            </p>
           </div>
           <div>
             <Label htmlFor="delegate-reason">Motivo</Label>
@@ -241,7 +252,8 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
       <div className="overflow-x-auto">
         <h3 className="text-sm font-semibold text-slate-900">Relatório de responsabilidades</h3>
         <p className="mt-1 text-xs text-slate-600">
-          Quem já tem o cargo. O fim, quando existe, está gravado. A tarefa não desaparece nesse dia. Financeiro, Kuteka Pay e jurídico não estão nesta lista.
+          Quem já tem o cargo. O fim, quando existe, está gravado. A tarefa não desaparece nesse
+          dia. Financeiro, Kuteka Pay e jurídico não estão nesta lista.
         </p>
         <table className="mt-2 w-full text-left text-sm">
           <thead>
@@ -264,24 +276,26 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
                         {holders.map((holder) => (
                           <li key={holder.user_id} className="flex flex-col gap-1">
                             <span className="flex flex-wrap items-center gap-2">
-                            <span>{personLabel(holder)}</span>
-                            <button
-                              type="button"
-                              className="text-xs font-semibold text-slate-700 underline"
-                              onClick={() => void onOpen(`${holder.user_id}:${task.role}`)}
-                            >
-                              {openKey === `${holder.user_id}:${task.role}` ? 'Fechar' : 'Abrir'}
-                            </button>
-                            {canPass ? (
+                              <span>{personLabel(holder)}</span>
                               <button
                                 type="button"
                                 className="text-xs font-semibold text-slate-700 underline"
-                                disabled={revoking === `${holder.user_id}:${task.role}`}
-                                onClick={() => void onRevoke(holder.user_id, task.role)}
+                                onClick={() => void onOpen(`${holder.user_id}:${task.role}`)}
                               >
-                                {revoking === `${holder.user_id}:${task.role}` ? 'A retirar…' : 'Retirar'}
+                                {openKey === `${holder.user_id}:${task.role}` ? 'Fechar' : 'Abrir'}
                               </button>
-                            ) : null}
+                              {canPass ? (
+                                <button
+                                  type="button"
+                                  className="text-xs font-semibold text-slate-700 underline"
+                                  disabled={revoking === `${holder.user_id}:${task.role}`}
+                                  onClick={() => void onRevoke(holder.user_id, task.role)}
+                                >
+                                  {revoking === `${holder.user_id}:${task.role}`
+                                    ? 'A retirar…'
+                                    : 'Retirar'}
+                                </button>
+                              ) : null}
                             </span>
                             {openKey === `${holder.user_id}:${task.role}` ? (
                               <span className="text-xs text-slate-600">
@@ -295,11 +309,17 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
                                           row.metadata && typeof row.metadata === 'object'
                                             ? (row.metadata as Record<string, unknown>)
                                             : {};
-                                        const target = typeof meta.targetRole === 'string' ? meta.targetRole : '';
+                                        const target =
+                                          typeof meta.targetRole === 'string'
+                                            ? meta.targetRole
+                                            : '';
                                         return target === '' || target === task.role;
                                       })
                                       .slice(0, 3)
-                                      .map((row) => ` ${row.action}${row.reason ? `: ${row.reason}` : ''}.`)
+                                      .map(
+                                        (row) =>
+                                          ` ${row.action}${row.reason ? `: ${row.reason}` : ''}.`,
+                                      )
                                       .join('') || (auditNote ? '' : ' Sem rasto desta tarefa.')
                                   : ' A ler o rasto…'}
                               </span>
@@ -317,7 +337,8 @@ export function OwnerDelegationPanel({ readOnly = false }: { readOnly?: boolean 
                         {holders.map((holder) => {
                           const key = `${holder.user_id}:${task.role}`;
                           const end = terms[key];
-                          const overdue = end != null && end < new Date().toISOString().slice(0, 10);
+                          const overdue =
+                            end != null && end < new Date().toISOString().slice(0, 10);
                           return (
                             <li key={key}>
                               {end ? end : 'Sem fim'}

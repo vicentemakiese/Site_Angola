@@ -97,7 +97,8 @@ export function ContractsHubClient() {
       if (statusFilter && statusFilter !== 'demo' && row.status !== statusFilter) return false;
       if (!q) return true;
       const property = getContractProperty(row);
-      const hay = `${row.code} ${row.title} ${property?.title ?? ''} ${row.property_id}`.toLowerCase();
+      const hay =
+        `${row.code} ${row.title} ${property?.title ?? ''} ${row.property_id}`.toLowerCase();
       return hay.includes(q);
     });
   }, [query, rows, statusFilter]);
@@ -214,14 +215,21 @@ export function ContractsHubClient() {
                     className="kuteka-ops-input w-full"
                   />
                   {statusFilter ? (
-                    <button type="button" className="text-sm font-semibold text-brand-700 underline" onClick={() => setStatusFilter('')}>
+                    <button
+                      type="button"
+                      className="text-sm font-semibold text-brand-700 underline"
+                      onClick={() => setStatusFilter('')}
+                    >
                       Limpar filtro
                     </button>
                   ) : null}
                 </div>
               ) : null}
               {rows.length > 0 && shown.length === 0 ? (
-                <EmptyState title="Nenhum contrato neste filtro" description="Mude a pesquisa ou o estado." />
+                <EmptyState
+                  title="Nenhum contrato neste filtro"
+                  description="Mude a pesquisa ou o estado."
+                />
               ) : null}
               {shown.length > 0 ? (
                 <ul className="grid gap-4 lg:grid-cols-2">

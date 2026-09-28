@@ -25,9 +25,24 @@ export function PlatformSearch() {
     const like = `%${term}%`;
     const client = createBrowserClient();
     const [homes, contracts, people] = await Promise.all([
-      client.from('properties').select('id, title, code').is('deleted_at', null).ilike('title', like).limit(5),
-      client.from('property_contracts').select('id, code, title').is('deleted_at', null).ilike('code', like).limit(5),
-      client.from('profiles').select('id, display_name').is('deleted_at', null).ilike('display_name', like).limit(5),
+      client
+        .from('properties')
+        .select('id, title, code')
+        .is('deleted_at', null)
+        .ilike('title', like)
+        .limit(5),
+      client
+        .from('property_contracts')
+        .select('id, code, title')
+        .is('deleted_at', null)
+        .ilike('code', like)
+        .limit(5),
+      client
+        .from('profiles')
+        .select('id, display_name')
+        .is('deleted_at', null)
+        .ilike('display_name', like)
+        .limit(5),
     ]);
     const next: Hit[] = [];
     for (const row of homes.data ?? []) {
@@ -57,7 +72,11 @@ export function PlatformSearch() {
       }
     }
     setHits(next);
-    const blocked = [homes.error && 'casas', contracts.error && 'contratos', people.error && 'pessoas'].filter(Boolean);
+    const blocked = [
+      homes.error && 'casas',
+      contracts.error && 'contratos',
+      people.error && 'pessoas',
+    ].filter(Boolean);
     setNote(
       next.length === 0
         ? blocked.length
@@ -81,7 +100,10 @@ export function PlatformSearch() {
           placeholder="Procurar casa, contrato ou pessoa"
           className="min-w-0 flex-1 rounded-md border border-stone-300 px-3 py-2 text-sm"
         />
-        <button type="submit" className="w-fit rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
+        <button
+          type="submit"
+          className="w-fit rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
+        >
           {busy ? 'A procurar…' : 'Procurar'}
         </button>
       </form>

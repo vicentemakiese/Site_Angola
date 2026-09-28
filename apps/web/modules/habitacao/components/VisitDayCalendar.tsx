@@ -2,7 +2,10 @@
 
 type Mark = { day: string; titles: string[] };
 
-function monthGrid(anchor: Date, marks: Map<string, string[]>): { label: string; cells: { key: string; day: number | null; titles: string[] }[] } {
+function monthGrid(
+  anchor: Date,
+  marks: Map<string, string[]>,
+): { label: string; cells: { key: string; day: number | null; titles: string[] }[] } {
   const year = anchor.getFullYear();
   const month = anchor.getMonth();
   const first = new Date(year, month, 1);
@@ -26,7 +29,10 @@ export function VisitDayCalendar({ marks }: { marks: Mark[] }) {
   }
   if (byDay.size === 0) return null;
   const now = new Date();
-  const months = [monthGrid(new Date(now.getFullYear(), now.getMonth(), 1), byDay), monthGrid(new Date(now.getFullYear(), now.getMonth() + 1, 1), byDay)];
+  const months = [
+    monthGrid(new Date(now.getFullYear(), now.getMonth(), 1), byDay),
+    monthGrid(new Date(now.getFullYear(), now.getMonth() + 1, 1), byDay),
+  ];
   return (
     <div className="mt-3 grid gap-3 sm:grid-cols-2">
       {months.map((month) => (

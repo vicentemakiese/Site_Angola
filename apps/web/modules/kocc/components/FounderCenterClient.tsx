@@ -248,7 +248,8 @@ export function FounderCenterClient() {
                     </Link>
                   </div>
                   <p className="text-sm text-slate-600">
-                    Pontos, convites e vouchers de crescimento continuam desligados. Não há saldo promocional a confundir com dinheiro.
+                    Pontos, convites e vouchers de crescimento continuam desligados. Não há saldo
+                    promocional a confundir com dinheiro.
                   </p>
                   <OwnerDelegationPanel />
                   <OpeningSettingsPanel />

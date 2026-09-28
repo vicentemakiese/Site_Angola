@@ -294,7 +294,9 @@ export function AgentHubClient() {
                       href={step.href}
                       className="block rounded-kuteka border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:border-brand-300"
                     >
-                      <span className="text-xs uppercase tracking-wide text-slate-500">{index + 1}. {step.label}</span>
+                      <span className="text-xs uppercase tracking-wide text-slate-500">
+                        {index + 1}. {step.label}
+                      </span>
                       <span className="mt-1 block text-xl font-semibold text-slate-900">
                         {step.n == null ? '—' : step.n}
                       </span>
@@ -318,7 +320,9 @@ export function AgentHubClient() {
                     <p className="font-medium text-slate-900">
                       Rever {row.property?.title ?? row.property_id}
                     </p>
-                    <p className="text-slate-500">Acompanhamento activo · sem hora de visita marcada</p>
+                    <p className="text-slate-500">
+                      Acompanhamento activo · sem hora de visita marcada
+                    </p>
                   </li>
                 ))}
                 {!loading && assignments.length === 0 ? (
@@ -340,11 +344,18 @@ export function AgentHubClient() {
                   return day ? [{ day, titles: [lead.property?.title ?? 'Imóvel'] }] : [];
                 })}
               />
-              <h3 className="text-sm font-semibold text-slate-900">Por aceitar · {visitLeads.length}</h3>
+              <h3 className="text-sm font-semibold text-slate-900">
+                Por aceitar · {visitLeads.length}
+              </h3>
               <ul className="flex flex-col gap-2">
                 {visitLeads.map((lead) => (
-                  <li key={`visit-${lead.id}`} className="rounded-kuteka border border-slate-200 bg-white px-4 py-3 text-sm">
-                    <p className="font-medium text-slate-900">{lead.property?.title ?? lead.property_id}</p>
+                  <li
+                    key={`visit-${lead.id}`}
+                    className="rounded-kuteka border border-slate-200 bg-white px-4 py-3 text-sm"
+                  >
+                    <p className="font-medium text-slate-900">
+                      {lead.property?.title ?? lead.property_id}
+                    </p>
                     <p className="text-slate-600">
                       {visitWhen(lead.notes).day
                         ? `Dia pedido: ${visitWhen(lead.notes).day} · ${visitWhen(lead.notes).window ?? 'sem período'}`
@@ -370,7 +381,8 @@ export function AgentHubClient() {
                               row.id === lead.id
                                 ? {
                                     ...row,
-                                    notes: `${row.notes ?? ''}\nVisita aceite pelo agente. A hora exacta combina-se por mensagem.`.trim(),
+                                    notes:
+                                      `${row.notes ?? ''}\nVisita aceite pelo agente. A hora exacta combina-se por mensagem.`.trim(),
                                   }
                                 : row,
                             ),
@@ -386,11 +398,18 @@ export function AgentHubClient() {
                   <li className="text-sm text-slate-600">Nenhum pedido por aceitar.</li>
                 ) : null}
               </ul>
-              <h3 className="text-sm font-semibold text-slate-900">Aceites · {acceptedVisits.length}</h3>
+              <h3 className="text-sm font-semibold text-slate-900">
+                Aceites · {acceptedVisits.length}
+              </h3>
               <ul className="flex flex-col gap-2">
                 {acceptedVisits.map((lead) => (
-                  <li key={`ok-${lead.id}`} className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm">
-                    <p className="font-medium text-slate-900">{lead.property?.title ?? lead.property_id}</p>
+                  <li
+                    key={`ok-${lead.id}`}
+                    className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm"
+                  >
+                    <p className="font-medium text-slate-900">
+                      {lead.property?.title ?? lead.property_id}
+                    </p>
                     <p className="text-slate-600">
                       {visitWhen(lead.notes).day
                         ? `Dia pedido: ${visitWhen(lead.notes).day} · ${visitWhen(lead.notes).window ?? 'sem período'}`
@@ -402,11 +421,18 @@ export function AgentHubClient() {
                   <li className="text-sm text-slate-600">Nenhum pedido aceite.</li>
                 ) : null}
               </ul>
-              <h3 className="text-sm font-semibold text-slate-900">Cancelados · {cancelledVisits.length}</h3>
+              <h3 className="text-sm font-semibold text-slate-900">
+                Cancelados · {cancelledVisits.length}
+              </h3>
               <ul className="flex flex-col gap-2">
                 {cancelledVisits.map((lead) => (
-                  <li key={`no-${lead.id}`} className="rounded-kuteka border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                    <p className="font-medium text-slate-800">{lead.property?.title ?? lead.property_id}</p>
+                  <li
+                    key={`no-${lead.id}`}
+                    className="rounded-kuteka border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600"
+                  >
+                    <p className="font-medium text-slate-800">
+                      {lead.property?.title ?? lead.property_id}
+                    </p>
                     <p>{lead.notes}</p>
                   </li>
                 ))}
@@ -576,7 +602,8 @@ export function AgentHubClient() {
             <section id="clientes" className="kuteka-detail-panel flex flex-col gap-2 p-5">
               <Heading level={2}>Clientes</Heading>
               <Text className="text-sm text-slate-600">
-                Pessoas com interesse já atribuído. Sem nome na ficha, mostra-se o identificador real. Não há clientes inventados.
+                Pessoas com interesse já atribuído. Sem nome na ficha, mostra-se o identificador
+                real. Não há clientes inventados.
               </Text>
               {clientIds.length === 0 ? (
                 <p className="text-sm text-slate-600">Nenhum cliente atribuído visível.</p>
@@ -618,23 +645,33 @@ export function AgentHubClient() {
 
             <section id="tarefas" className="kuteka-detail-panel flex flex-col gap-2 p-5">
               <Heading level={2}>Tarefas</Heading>
-              <Text className="text-sm text-slate-600">Cada imóvel atribuído é uma tarefa. Não há tarefas inventadas.</Text>
+              <Text className="text-sm text-slate-600">
+                Cada imóvel atribuído é uma tarefa. Não há tarefas inventadas.
+              </Text>
               <ul className="flex flex-col gap-2">
                 {assignments.map((row) => (
                   <li key={`task-${row.id}`}>
-                    <Link href={`/app/agente/detalhe?id=${encodeURIComponent(row.property_id)}`} className="text-sm font-semibold text-brand-700 underline">
+                    <Link
+                      href={`/app/agente/detalhe?id=${encodeURIComponent(row.property_id)}`}
+                      className="text-sm font-semibold text-brand-700 underline"
+                    >
                       Rever {row.property?.title ?? row.property_id}
                     </Link>
                   </li>
                 ))}
-                {assignments.length === 0 ? <li className="text-sm text-slate-600">Sem tarefas. Active um acompanhamento no inventário.</li> : null}
+                {assignments.length === 0 ? (
+                  <li className="text-sm text-slate-600">
+                    Sem tarefas. Active um acompanhamento no inventário.
+                  </li>
+                ) : null}
               </ul>
             </section>
 
             <section id="followup" className="kuteka-detail-panel flex flex-col gap-2 p-5">
               <Heading level={2}>Follow-up</Heading>
               <Text className="text-sm text-slate-600">
-                Interesses já atribuídos. A visita pedida está na lista de visitas. A mensagem ao cliente continua aqui.
+                Interesses já atribuídos. A visita pedida está na lista de visitas. A mensagem ao
+                cliente continua aqui.
               </Text>
               {ownedLeads.length === 0 ? (
                 <p className="text-sm text-slate-600">Nada atribuído para follow-up.</p>

@@ -109,7 +109,14 @@ export function EscalationPanel({ propertyId, reviewId, compact }: EscalationPan
     return rows.filter((row) => {
       if (statusFilter && row.status !== statusFilter) return false;
       if (!q) return true;
-      return [row.reason, row.created_by_role, row.created_by_name, row.property_title, row.status, statusLabel(row.status)]
+      return [
+        row.reason,
+        row.created_by_role,
+        row.created_by_name,
+        row.property_title,
+        row.status,
+        statusLabel(row.status),
+      ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
@@ -188,7 +195,8 @@ export function EscalationPanel({ propertyId, reviewId, compact }: EscalationPan
           Escalações operacionais
         </Heading>
         <Text className="mt-1 text-sm text-slate-600">
-          Supervisor → Admin → Super Admin → Founder. Quem tem o cargo de destino pode aceitar ou recusar o caso. Aceitar não muda o papel da conta. Abertas: {openCount}.
+          Supervisor → Admin → Super Admin → Founder. Quem tem o cargo de destino pode aceitar ou
+          recusar o caso. Aceitar não muda o papel da conta. Abertas: {openCount}.
         </Text>
       </div>
 
@@ -268,7 +276,9 @@ export function EscalationPanel({ propertyId, reviewId, compact }: EscalationPan
       </div>
 
       <SoftListSlot pending={loading}>
-        <p className="text-xs text-slate-500">Últimas 40 escalações visíveis. O prazo é o que já está gravado.</p>
+        <p className="text-xs text-slate-500">
+          Últimas 40 escalações visíveis. O prazo é o que já está gravado.
+        </p>
         {rows.length > 0 ? (
           <div className="flex flex-col gap-2">
             <input
@@ -279,11 +289,28 @@ export function EscalationPanel({ propertyId, reviewId, compact }: EscalationPan
               className="kuteka-ops-input w-full"
             />
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setStatusFilter('')} className={statusFilter === '' ? 'rounded-kuteka border border-slate-900 bg-slate-900 px-3 py-1 text-xs font-semibold text-white' : 'rounded-kuteka border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700'}>
+              <button
+                type="button"
+                onClick={() => setStatusFilter('')}
+                className={
+                  statusFilter === ''
+                    ? 'rounded-kuteka border border-slate-900 bg-slate-900 px-3 py-1 text-xs font-semibold text-white'
+                    : 'rounded-kuteka border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700'
+                }
+              >
                 Todas · {rows.length}
               </button>
               {statusCounts.map(([code, count]) => (
-                <button key={code} type="button" onClick={() => setStatusFilter(code)} className={statusFilter === code ? 'rounded-kuteka border border-slate-900 bg-slate-900 px-3 py-1 text-xs font-semibold text-white' : 'rounded-kuteka border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700'}>
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setStatusFilter(code)}
+                  className={
+                    statusFilter === code
+                      ? 'rounded-kuteka border border-slate-900 bg-slate-900 px-3 py-1 text-xs font-semibold text-white'
+                      : 'rounded-kuteka border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700'
+                  }
+                >
                   {statusLabel(code)} · {count}
                 </button>
               ))}
@@ -335,7 +362,11 @@ export function EscalationPanel({ propertyId, reviewId, compact }: EscalationPan
                         size="sm"
                         disabled={busy}
                         onClick={() =>
-                          void onResolve(row.id, 'acknowledged', 'Cargo aceite. A pessoa escalada assume o caso.')
+                          void onResolve(
+                            row.id,
+                            'acknowledged',
+                            'Cargo aceite. A pessoa escalada assume o caso.',
+                          )
                         }
                       >
                         Aceitar o cargo

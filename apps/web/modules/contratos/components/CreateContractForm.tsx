@@ -77,7 +77,7 @@ export function CreateContractForm() {
         setProperties(result.data);
         const preset =
           typeof window !== 'undefined'
-            ? new URLSearchParams(window.location.search).get('imovel') ?? ''
+            ? (new URLSearchParams(window.location.search).get('imovel') ?? '')
             : '';
         const first = result.data.find((property) => property.id === preset) ?? result.data[0];
         if (first) {

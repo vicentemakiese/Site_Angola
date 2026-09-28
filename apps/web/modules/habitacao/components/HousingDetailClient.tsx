@@ -163,7 +163,8 @@ export function HousingDetailClient({ id }: { id: string }) {
             <>
               {availabilityLabel(row) ? (
                 <p className="rounded-kuteka border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-                  {availabilityLabel(row)}. Ainda não está livre para entrada. Pode pedir aviso quando abrir.
+                  {availabilityLabel(row)}. Ainda não está livre para entrada. Pode pedir aviso
+                  quando abrir.
                 </p>
               ) : null}
               <PropertyShowcase
@@ -215,7 +216,8 @@ export function HousingDetailClient({ id }: { id: string }) {
                       </select>
                     </label>
                     <p className="text-xs text-slate-600 sm:col-span-2">
-                      A data é um pedido, não uma marcação confirmada. O agente vê o pedido. Não há calendário separado.
+                      A data é um pedido, não uma marcação confirmada. O agente vê o pedido. Não há
+                      calendário separado.
                     </p>
                   </div>
                 ) : null}

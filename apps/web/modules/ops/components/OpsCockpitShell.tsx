@@ -37,7 +37,9 @@ export function OpsCockpitShell({
                 {loading && !stat.settled && stat.value === '…' ? '…' : stat.value}
               </p>
               <p className="kuteka-role-stat__label">{stat.label}</p>
-              {stat.href ? <p className="mt-2 text-xs font-semibold text-[#08263f]">Abrir</p> : null}
+              {stat.href ? (
+                <p className="mt-2 text-xs font-semibold text-[#08263f]">Abrir</p>
+              ) : null}
             </>
           );
           if (!stat.href) {
@@ -49,7 +51,10 @@ export function OpsCockpitShell({
           }
           return (
             <li key={stat.label}>
-              <Link href={stat.href} className="kuteka-role-stat block transition hover:border-slate-900">
+              <Link
+                href={stat.href}
+                className="kuteka-role-stat block transition hover:border-slate-900"
+              >
                 {body}
               </Link>
             </li>

@@ -27,7 +27,8 @@ export const opsCopyEs: OpsCopy = {
     currentProperty: 'Inmueble actual',
     exitLabel: 'Salida',
     calendarHint: 'Próximo pago {due}. Esto no es un calendario de visitas.',
-    empty: 'Aún sin contrato activo. Explore vivienda. Las visitas pedidas están en Vivienda → Visitas.',
+    empty:
+      'Aún sin contrato activo. Explore vivienda. Las visitas pedidas están en Vivienda → Visitas.',
   },
   partner: {
     eyebrow: 'Socio patrimonial',
@@ -107,9 +108,11 @@ export const opsCopyEs: OpsCopy = {
   resident: {
     eyebrow: 'Cliente · Residencia',
     title: 'Gestión de la vivienda',
-    subtitle: 'Contrato actual, pagos e intención de salida. Las visitas pedidas están en Vivienda.',
+    subtitle:
+      'Contrato actual, pagos e intención de salida. Las visitas pedidas están en Vivienda.',
     loading: 'Cargando cockpit…',
-    noContractBody: 'Aún no tiene un contrato activo. Explore vivienda. Las visitas pedidas están en Vivienda → Visitas.',
+    noContractBody:
+      'Aún no tiene un contrato activo. Explore vivienda. Las visitas pedidas están en Vivienda → Visitas.',
     exploreHousing: 'Explorar Vivienda',
     contractTitle: 'Contrato actual',
     statusLabel: 'Estado',

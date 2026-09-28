@@ -64,7 +64,10 @@ export function RoleReadingPanel({ compact = false }: RoleReadingPanelProps) {
         {docs.map((doc) => {
           const read = Boolean(ack[doc.id]);
           return (
-            <li key={doc.id} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <li
+              key={doc.id}
+              className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+            >
               <div>
                 <Link href={doc.href} className="text-sm font-semibold text-brand-700 underline">
                   {doc.title}
@@ -72,7 +75,9 @@ export function RoleReadingPanel({ compact = false }: RoleReadingPanelProps) {
                 {doc.note ? <p className="text-xs text-slate-500">{doc.note}</p> : null}
               </div>
               {read ? (
-                <span className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Lido</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+                  Lido
+                </span>
               ) : (
                 <button
                   type="button"
