@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@kuteka/ui';
 import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { getShellCopy } from '@/modules/shell/content';
@@ -26,6 +27,8 @@ function isStandalone(): boolean {
 export function InstallPrompt() {
   const { locale } = useLocale();
   const copy = getShellCopy(locale).pwa;
+  const pathname = usePathname();
+  const inAppShell = Boolean(pathname?.startsWith('/app'));
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [iosHint, setIosHint] = useState(false);
   const [hidden, setHidden] = useState(true);
@@ -52,7 +55,11 @@ export function InstallPrompt() {
   if (hidden) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-20 z-50 rounded-kuteka border border-[#f0a91f]/40 bg-[#08263f] p-3 text-sm text-white shadow-lg md:bottom-4 md:left-auto md:right-4 md:w-80">
+    <div
+      className={`fixed inset-x-3 z-50 rounded-kuteka border border-[#f0a91f]/40 bg-[#08263f] p-3 text-sm text-white shadow-lg md:left-auto md:right-4 md:w-80 ${
+        inAppShell ? 'bottom-20 md:bottom-4' : 'top-3 md:top-4'
+      }`}
+    >
       <p className="font-semibold">{copy.installTitle}</p>
       <p className="mt-1 text-xs text-slate-200">{iosHint ? copy.iosHint : copy.installBody}</p>
       <div className="mt-3 flex gap-2">
