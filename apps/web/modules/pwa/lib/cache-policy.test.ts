@@ -6,6 +6,7 @@ describe('PWA cache policy', () => {
     expect(shouldCacheStaticAsset('https://kutekalink.com/_next/static/chunks/app.js')).toBe(true);
     expect(shouldCacheStaticAsset('https://kutekalink.com/icons/icon-192.png')).toBe(true);
     expect(shouldCacheStaticAsset('https://kutekalink.com/manifest.webmanifest')).toBe(true);
+    expect(shouldCacheStaticAsset('https://kutekalink.com/offline.html')).toBe(true);
   });
 
   it('never caches Supabase, auth or API traffic', () => {

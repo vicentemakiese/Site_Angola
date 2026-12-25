@@ -1,6 +1,13 @@
 /* Kuteka PWA service worker — static assets only. Private data stays on the network. */
 const CACHE = 'kuteka-static-v1';
-const STATIC_PREFIXES = ['/_next/static/', '/icons/', '/docs/', '/favicon', '/kuteka-logo'];
+const STATIC_PREFIXES = [
+  '/_next/static/',
+  '/icons/',
+  '/docs/',
+  '/favicon',
+  '/kuteka-logo',
+  '/offline.html',
+];
 
 function isPrivate(url) {
   return (
@@ -20,7 +27,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png'])),
+      .then((cache) =>
+        cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png', '/offline.html']),
+      ),
   );
   self.skipWaiting();
 });

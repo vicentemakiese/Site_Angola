@@ -11,6 +11,7 @@
  *   SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASS
  *   EMAIL_FROM                     default: Kuteka <no-reply@kutekalink.com>
  *   EMAIL_WORKER_DRY_RUN=1         não envia
+ *   EMAIL_WORKER_MAX_ATTEMPTS      default 5, aplicado na 0054
  */
 import tls from 'node:tls';
 
@@ -45,21 +46,38 @@ async function rpc(name, body) {
   return text ? JSON.parse(text) : null;
 }
 
+function headerSafe(value) {
+  return String(value ?? '')
+    .replace(/[\r\n]+/g, ' ')
+    .trim();
+}
+
+function idempotencyKey(mail) {
+  return mail.idempotency_key || `kuteka-outbox-${mail.id}`;
+}
+
 async function sendResend(mail) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       'Content-Type': 'application/json',
+      'Idempotency-Key': idempotencyKey(mail),
     },
     body: JSON.stringify({
       from,
       to: [mail.to_email],
-      subject: mail.subject,
+      subject: headerSafe(mail.subject),
       text: mail.body_text,
     }),
   });
-  if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
+  const text = await res.text();
+  if (!res.ok) throw new Error(`resend ${res.status}: ${text}`);
+  try {
+    return JSON.parse(text).id || idempotencyKey(mail);
+  } catch {
+    return idempotencyKey(mail);
+  }
 }
 
 function smtpSend(mail) {
@@ -117,13 +135,13 @@ function smtpSend(mail) {
           } else if (step === 7 && code === 354) {
             socket._step = 8;
             send(
-              `From: ${from}\r\nTo: ${mail.to_email}\r\nSubject: ${mail.subject}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${mail.body_text}\r\n.`,
+              `From: ${from}\r\nTo: ${mail.to_email}\r\nSubject: ${headerSafe(mail.subject)}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${mail.body_text}\r\n.`,
             );
           } else if (step === 8 && code === 250) {
             socket._step = 9;
             send('QUIT');
             socket.end();
-            resolve();
+            resolve(idempotencyKey(mail));
           } else if (code >= 400) {
             fail(new Error(`smtp ${line}`));
           }
@@ -172,9 +190,20 @@ async function main() {
   console.log(`claimed ${batch.length} via ${mode}`);
 
   for (const mail of batch) {
+    if (mail.provider_message_id) {
+      await rpc('mark_notification_email_sent', {
+        p_id: mail.id,
+        p_provider_message_id: mail.provider_message_id,
+      });
+      console.log(`already delivered ${mail.id}`);
+      continue;
+    }
     try {
-      await deliver(mail);
-      await rpc('mark_notification_email_sent', { p_id: mail.id });
+      const providerId = await deliver(mail);
+      await rpc('mark_notification_email_sent', {
+        p_id: mail.id,
+        p_provider_message_id: providerId || idempotencyKey(mail),
+      });
       console.log(`sent ${mail.id} ${mail.template_code}`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);

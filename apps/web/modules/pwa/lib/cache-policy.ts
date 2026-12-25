@@ -1,6 +1,13 @@
 /** Cache rules for the Kuteka PWA. Private API and auth traffic stay network-only. */
 
-const STATIC_PREFIXES = ['/_next/static/', '/icons/', '/docs/', '/favicon', '/kuteka-logo'];
+const STATIC_PREFIXES = [
+  '/_next/static/',
+  '/icons/',
+  '/docs/',
+  '/favicon',
+  '/kuteka-logo',
+  '/offline.html',
+];
 
 export function isPrivateOrDynamicUrl(url: string): boolean {
   try {

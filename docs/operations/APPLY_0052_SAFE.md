@@ -2,7 +2,7 @@
 
 **Estado:** revista. **Não aplicada** neste ciclo.
 **Ficheiro:** `supabase/migrations/0052_founder_delegation_ops_completion.sql`
-**Seguinte:** `supabase/migrations/0053_email_outbox_worker.sql` (worker da fila + reparação `admin.panel`; também por aplicar)
+**Seguinte, por esta ordem:** `0053` e depois `0054`. Nenhuma foi aplicada.
 
 ## Revisão
 
@@ -44,6 +44,18 @@ Ou colar 0052 e depois 0053 no SQL editor, por esta ordem.
 4. Gateway por omissão deve permanecer `sandbox`.
 5. Configurar o worker: `node scripts/process-email-outbox.mjs` com `SUPABASE_SERVICE_ROLE_KEY` e `RESEND_API_KEY` ou SMTP.
 
+## Ordem
+
+1. Snapshot.
+2. `PREFLIGHT_0052.sql`.
+3. Aplicar `0052`.
+4. `POSTCHECK_0052.sql` — Super sem `finance.manage` e sem `payments.manage`.
+5. `PREFLIGHT_0053_0054.sql`.
+6. Aplicar `0053`, depois `0054`.
+7. `POSTCHECK_0053_0054.sql`.
+
+Se 0053 falhar a meio, a reparação RBAC pode já ter sido gravada. Não repetir DROP. Restaurar o snapshot e reaplicar a partir de 0052. 0054 recusa correr se a tabela ou o RPC da 0053 faltarem.
+
 ## Rollback
 
-0052 não tem down automático. Reversão exige restore do snapshot. Não improvisar DROP em produção.
+Não há down automático. Recuperação: restore do snapshot tirado antes de 0052. Não improvisar DROP em produção. Pay permanece sandbox.
