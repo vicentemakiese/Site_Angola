@@ -283,7 +283,10 @@ export async function activateProperty(
       year_built: v.yearBuilt ?? null,
       latitude: v.latitude ?? null,
       longitude: v.longitude ?? null,
-      location_exact: v.latitude != null && v.longitude != null,
+      location_exact:
+        v.locationExact == null
+          ? v.latitude != null && v.longitude != null
+          : Boolean(v.locationExact) && v.latitude != null && v.longitude != null,
       neighborhood: v.neighborhood || null,
       municipality: v.municipality || null,
       commune: v.commune || null,

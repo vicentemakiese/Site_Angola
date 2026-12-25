@@ -36,6 +36,7 @@ import type { LocalMediaDraft } from '../services/property-media-client';
 import { PropertyMediaEditor } from './PropertyMediaEditor';
 import { FutureAvailabilityNote } from './FutureAvailabilityNote';
 import { PropertyCompletenessChecklist } from './PropertyCompletenessChecklist';
+import { AssistedLocationPanel } from './AssistedLocationPanel';
 
 const DRAFT_STORAGE_KEY = 'kuteka.activate-property.draft';
 
@@ -81,6 +82,8 @@ type ActivatePropertyDraft = {
   streetNumber: string;
   latitude: string;
   longitude: string;
+  locationExact: boolean;
+  locationConfirmed: boolean;
   notes: string;
   priceAoa: string;
   bedrooms: string;
@@ -240,6 +243,8 @@ export function ActivatePropertyForm() {
   const [streetNumber, setStreetNumber] = useState('');
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('');
+  const [locationExact, setLocationExact] = useState(false);
+  const [locationConfirmed, setLocationConfirmed] = useState(false);
   const [notes, setNotes] = useState('');
   const [priceAoa, setPriceAoa] = useState('');
   const [bedrooms, setBedrooms] = useState('');
@@ -307,6 +312,8 @@ export function ActivatePropertyForm() {
       streetNumber,
       latitude,
       longitude,
+      locationExact,
+      locationConfirmed,
       notes,
       priceAoa,
       bedrooms,
@@ -377,6 +384,8 @@ export function ActivatePropertyForm() {
     setStreetNumber(draft.streetNumber ?? '');
     setLatitude(draft.latitude ?? '');
     setLongitude(draft.longitude ?? '');
+    setLocationExact(Boolean(draft.locationExact));
+    setLocationConfirmed(Boolean(draft.locationConfirmed));
     setNotes(draft.notes ?? '');
     setPriceAoa(draft.priceAoa ?? '');
     setBedrooms(draft.bedrooms ?? '');
@@ -492,6 +501,10 @@ export function ActivatePropertyForm() {
         return false;
       }
     }
+    if (currentStepId === 'location' && !locationConfirmed) {
+      setError('Confirme a localização antes de continuar.');
+      return false;
+    }
     setError(null);
     return true;
   }
@@ -512,6 +525,10 @@ export function ActivatePropertyForm() {
     e.preventDefault();
     if (!isLastStep) {
       goNext();
+      return;
+    }
+    if (!locationConfirmed) {
+      setError('Confirme a localização antes de guardar ou publicar.');
       return;
     }
     setError(null);
@@ -558,6 +575,7 @@ export function ActivatePropertyForm() {
         yearBuilt: parseNum(yearBuilt),
         latitude: parseNum(latitude),
         longitude: parseNum(longitude),
+        locationExact,
         hasPipedWater,
         hasElectricity,
         hasGenerator,
@@ -980,7 +998,10 @@ export function ActivatePropertyForm() {
                   id="lat"
                   inputMode="decimal"
                   value={latitude}
-                  onChange={(e) => setLatitude(e.target.value)}
+                  onChange={(e) => {
+                    setLatitude(e.target.value);
+                    setLocationConfirmed(false);
+                  }}
                   placeholder="-8.838"
                 />
               </div>
@@ -990,7 +1011,10 @@ export function ActivatePropertyForm() {
                   id="lng"
                   inputMode="decimal"
                   value={longitude}
-                  onChange={(e) => setLongitude(e.target.value)}
+                  onChange={(e) => {
+                    setLongitude(e.target.value);
+                    setLocationConfirmed(false);
+                  }}
                   placeholder="13.234"
                 />
               </div>
@@ -1004,11 +1028,36 @@ export function ActivatePropertyForm() {
                 navigator.geolocation.getCurrentPosition((pos) => {
                   setLatitude(String(pos.coords.latitude));
                   setLongitude(String(pos.coords.longitude));
+                  setLocationConfirmed(false);
                 });
               }}
             >
               {copy.fields.useCurrentLocation}
             </Button>
+            <AssistedLocationPanel
+              value={{
+                province,
+                municipality,
+                city,
+                neighborhood,
+                addressLine,
+                latitude,
+                longitude,
+                locationExact,
+                locationConfirmed,
+              }}
+              onChange={(next) => {
+                setProvince(next.province);
+                setMunicipality(next.municipality);
+                setCity(next.city);
+                setNeighborhood(next.neighborhood);
+                setAddressLine(next.addressLine);
+                setLatitude(next.latitude);
+                setLongitude(next.longitude);
+                setLocationExact(next.locationExact);
+                setLocationConfirmed(next.locationConfirmed);
+              }}
+            />
           </section>
         ) : null}
 

@@ -18,6 +18,8 @@ import {
 import { getAuthCopy } from '../content';
 import { trackBetaFeature } from '@/modules/kocc/services/kocc-client';
 import { useAppSession } from './app-session';
+import { ClientNormalAds } from '@/modules/client-area/components/ClientNormalAds';
+import { ClientServicesStrip } from '@/modules/client-area/components/ClientServicesStrip';
 
 /**
  * /app home — experience cockpit driven by the official role operating matrix.
@@ -27,7 +29,7 @@ export function AppHomeClient() {
   const { locale } = useLocale();
   const copy = getAuthCopy(locale);
   const { session, status, error } = useAppSession();
-  const { mode, effectivePermissions } = useRoleExperience();
+  const { mode, effectivePermissions, ready } = useRoleExperience();
 
   useEffect(() => {
     if (status !== 'ready' || !session) return;
@@ -132,6 +134,9 @@ export function AppHomeClient() {
       <RoleMissionPanel mode={mode} />
 
       <RoleHomeDashboard session={session} />
+
+      {ready && mode === 'client' ? <ClientServicesStrip /> : null}
+      {ready && mode === 'client' ? <ClientNormalAds /> : null}
 
       {showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
     </div>

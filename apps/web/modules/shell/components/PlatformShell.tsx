@@ -22,6 +22,7 @@ import { TopbarActions } from './TopbarActions';
 import { UserMenu } from './UserMenu';
 import { useRoleExperience } from './RoleExperienceProvider';
 import { mobilePrimaryNavItems } from '@/modules/pwa/lib/mobile-nav';
+import { ClientPremiumAds } from '@/modules/client-area/components/ClientPremiumAds';
 
 type PlatformShellProps = {
   children: ReactNode;
@@ -148,7 +149,8 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
   const drawerId = useId();
   const drawerTitleId = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { mode, effectivePermissions } = useRoleExperience();
+  const { mode, effectivePermissions, ready } = useRoleExperience();
+  const clientArea = ready && mode === 'client';
   const mobileItems = mobilePrimaryNavItems(visibleNavItems(effectivePermissions, mode));
 
   const roleLabels: Record<string, string> = {
@@ -246,11 +248,30 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           ref={scrollRef}
           className="kuteka-app-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain"
         >
-          <main className="kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6">
-            <div className="flex flex-col gap-5">
-              <PlatformSearch />
-              <RoleRouteGuard>{children}</RoleRouteGuard>
-            </div>
+          <main
+            className={
+              clientArea
+                ? 'kuteka-app-main mx-auto w-full max-w-7xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6'
+                : 'kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6'
+            }
+          >
+            {clientArea ? (
+              <div
+                className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]"
+                data-client-three-column="true"
+              >
+                <div className="flex min-w-0 flex-col gap-5">
+                  <PlatformSearch />
+                  <RoleRouteGuard>{children}</RoleRouteGuard>
+                </div>
+                <ClientPremiumAds />
+              </div>
+            ) : (
+              <div className="flex flex-col gap-5">
+                <PlatformSearch />
+                <RoleRouteGuard>{children}</RoleRouteGuard>
+              </div>
+            )}
           </main>
         </div>
       </div>

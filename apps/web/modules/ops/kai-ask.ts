@@ -51,6 +51,16 @@ const ROUTES: Route[] = [
       'A avaliação abre depois de um contrato concluído. As demonstrações não contam como reputação.',
   },
   {
+    keys: ['localizacao', 'localização', 'morada', 'mapa', 'coordenada'],
+    href: (mode) =>
+      mode === 'patrimonial_partner' || mode === 'client_partner' || mode === 'founder'
+        ? '/app/patrimonios/novo'
+        : '/app/habitacao/explorar',
+    label: 'Abrir localização',
+    reply:
+      'A localização confirma-se no formulário do património. Eu interpreto o sítio e o OpenStreetMap sugere. Não invento coordenadas.',
+  },
+  {
     keys: ['imóvel', 'imovel', 'casa', 'publicar', 'anúncio', 'anuncio'],
     href: (mode) =>
       mode === 'patrimonial_partner' || mode === 'client_partner' || mode === 'founder'

@@ -25,6 +25,7 @@ import {
 } from '../services/housing-client';
 import { PropertyCard } from './PropertyCard';
 import { PropertyMapPanel } from '@/modules/listings/components/PropertyMapPanel';
+import { ClientNormalAds } from '@/modules/client-area/components/ClientNormalAds';
 
 const PAGE_SIZE = 12;
 
@@ -43,7 +44,7 @@ export function ExploreListClient() {
   const searchParams = useSearchParams();
   const futureMode = searchParams?.get('disponibilidade') === 'futura';
   const { session, status: sessionStatus, error: sessionError } = useAppSession();
-  const { mode } = useRoleExperience();
+  const { mode, ready } = useRoleExperience();
   const canExplore =
     sessionStatus === 'ready' && !!session?.permissions.includes('housing.explore');
   const accessPending = sessionStatus === 'loading';
@@ -220,6 +221,8 @@ export function ExploreListClient() {
             </Link>
           </div>
         </header>
+
+        {ready && mode === 'client' ? <ClientNormalAds /> : null}
 
         {accessPending ? <SoftListSlot pending /> : null}
         {denied ? (

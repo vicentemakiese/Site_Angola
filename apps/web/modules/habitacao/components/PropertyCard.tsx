@@ -52,7 +52,7 @@ function PropertyCardComponent({ row, ratingAvg, ratingCount, onRetireDemo }: Pr
           <Badge variant="brand">
             {copy.purposes[row.purpose as keyof typeof copy.purposes] ?? row.purpose}
           </Badge>
-          {row.is_demo ? <Badge variant="warning">Demo</Badge> : null}
+          {row.is_demo ? <Badge variant="warning">DEMO</Badge> : null}
           {later ? <Badge variant="warning">{later}</Badge> : null}
         </div>
         <div>

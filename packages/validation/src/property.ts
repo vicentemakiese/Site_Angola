@@ -192,6 +192,7 @@ export const activatePropertySchema = z
       .max(180)
       .optional()
       .nullable(),
+    locationExact: z.boolean().optional().nullable(),
     hasPipedWater: optionalBool,
     hasElectricity: optionalBool,
     hasGenerator: optionalBool,
