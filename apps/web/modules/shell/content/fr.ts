@@ -5,6 +5,7 @@ export const shellCopyFr: ShellCopy = {
   navAria: 'Navigation de la plateforme',
   openMenu: 'Ouvrir le menu',
   closeMenu: 'Fermer le menu',
+  mobileNavAria: 'Navigation principale mobile',
   soon: 'Bientôt',
   notificationsTitle: 'Notifications',
   notificationsEmpty: 'Aucune nouvelle notification pour le moment.',
@@ -320,5 +321,12 @@ export const shellCopyFr: ShellCopy = {
     adminPanel: 'Ouvrir Administration',
     dualClient: 'Explorer en Client',
     dualPartner: 'Publier en Partenaire',
+  },
+  pwa: {
+    installTitle: 'Installer Kuteka',
+    installBody: 'Ajoutez l’application à l’écran d’accueil pour un accès plus rapide.',
+    iosHint: 'Sur iPhone : Partager → Sur l’écran d’accueil.',
+    installAction: 'Installer',
+    dismiss: 'Plus tard',
   },
 };

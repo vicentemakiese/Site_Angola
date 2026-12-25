@@ -4,6 +4,7 @@ export const shellCopyPt = {
   navAria: 'Navegação da plataforma',
   openMenu: 'Abrir menu',
   closeMenu: 'Fechar menu',
+  mobileNavAria: 'Navegação principal móvel',
   soon: 'Em breve',
   notificationsTitle: 'Notificações',
   notificationsEmpty: 'Sem notificações novas neste momento.',
@@ -316,6 +317,13 @@ export const shellCopyPt = {
     adminPanel: 'Abrir Administração',
     dualClient: 'Explorar como Cliente',
     dualPartner: 'Publicar como Parceiro',
+  },
+  pwa: {
+    installTitle: 'Instalar a Kuteka',
+    installBody: 'Adicione a aplicação ao ecrã inicial para abrir mais depressa.',
+    iosHint: 'No iPhone: Partilhar → Adicionar ao ecrã principal.',
+    installAction: 'Instalar',
+    dismiss: 'Agora não',
   },
 } as const;
 

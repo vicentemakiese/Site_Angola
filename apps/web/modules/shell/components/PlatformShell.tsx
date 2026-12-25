@@ -19,6 +19,7 @@ import { RoleRouteGuard } from './RoleRouteGuard';
 import { TopbarActions } from './TopbarActions';
 import { UserMenu } from './UserMenu';
 import { useRoleExperience } from './RoleExperienceProvider';
+import { mobilePrimaryNavItems } from '@/modules/pwa/lib/mobile-nav';
 
 type PlatformShellProps = {
   children: ReactNode;
@@ -123,7 +124,8 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
   const drawerId = useId();
   const drawerTitleId = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { mode } = useRoleExperience();
+  const { mode, effectivePermissions } = useRoleExperience();
+  const mobileItems = mobilePrimaryNavItems(visibleNavItems(effectivePermissions, mode));
 
   const roleLabels: Record<string, string> = {
     client: auth.onboarding.roles.client,
@@ -220,13 +222,53 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           ref={scrollRef}
           className="kuteka-app-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain"
         >
-          <main className="kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 sm:px-6 sm:py-6">
+          <main className="kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6">
             <div className="flex flex-col gap-5">
               <RoleRouteGuard>{children}</RoleRouteGuard>
             </div>
           </main>
         </div>
       </div>
+
+      <nav
+        className="kuteka-glass-chrome fixed inset-x-0 bottom-0 z-30 border-t border-white/10 md:hidden"
+        aria-label={shell.mobileNavAria}
+      >
+        <ul className="grid grid-cols-5 gap-1 px-1 py-1.5">
+          {mobileItems.map((item) => {
+            const active = isNavItemActive(item, pathname);
+            return (
+              <li key={item.id}>
+                <Link
+                  href={item.href!}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-kuteka px-1 text-[0.65rem] font-medium',
+                    active ? 'bg-[#f0a91f] text-[#08263f]' : 'text-slate-200',
+                  )}
+                >
+                  <NavIcon labelKey={item.labelKey} className="size-4" />
+                  <span className="max-w-full truncate">{shell.items[item.labelKey]}</span>
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <button
+              type="button"
+              className="flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-kuteka px-1 text-[0.65rem] font-medium text-slate-200"
+              aria-expanded={drawerOpen}
+              aria-controls={drawerId}
+              onClick={() => setDrawerOpen(true)}
+            >
+              <span aria-hidden className="text-base leading-none">
+                ☰
+              </span>
+              {shell.openMenu}
+            </button>
+          </li>
+        </ul>
+      </nav>
 
       {drawerOpen ? (
         <div
