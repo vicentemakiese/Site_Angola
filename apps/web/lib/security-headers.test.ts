@@ -24,6 +24,8 @@ describe('security headers (P0 baseline)', () => {
     expect(headers.get('X-Frame-Options')).toBe('DENY');
     expect(headers.get('X-Content-Type-Options')).toBe('nosniff');
     expect(headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'");
+    expect(headers.get('Content-Security-Policy')).toContain("worker-src 'self'");
+    expect(headers.get('Permissions-Policy')).toContain('geolocation=(self)');
   });
 
   it('keeps render.yaml static headers in sync with SECURITY_HEADERS', () => {

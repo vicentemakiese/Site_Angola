@@ -1,0 +1,49 @@
+# Aplicação segura da migration 0052
+
+**Estado:** revista. **Não aplicada** neste ciclo.
+**Ficheiro:** `supabase/migrations/0052_founder_delegation_ops_completion.sql`
+**Seguinte:** `supabase/migrations/0053_email_outbox_worker.sql` (worker da fila + reparação `admin.panel`; também por aplicar)
+
+## Revisão
+
+- Aditiva. Não apaga histórico, RLS de negócio nem contas.
+- Super Admin perde `finance.manage` automático e **não** recebe `payments.manage`.
+- Founder recebe `payments.manage`, `finance.manage`, `incidents.manage`, `rewards.configure`.
+- Co-Founder continua institucional e **não** herda autoridade de pagamentos.
+- Grants financeiros (`finance.manage`, `payments.manage`, `rewards.configure`) só o Owner da plataforma.
+- `kuteka_pay_set_default_gateway` recusa qualquer gateway diferente de `sandbox`.
+- Recompensas ficam `enabled = false`.
+- Fila de email só enfileira. Entrega exige 0053 + worker.
+- `review_trust_document` foi substituída; o GRANT de 0018 mantém-se. 0053 reafirma o GRANT.
+- No remoto actual, testes autenticados mostraram deriva RBAC: Super Admin sem `admin.panel`; Cliente só com `platform.access`. 0053 repõe a matriz baseline sem devolver `finance.manage` ao Super nem atribuir `payments.manage`.
+
+## Antes de aplicar
+
+1. Confirmar o projecto Supabase **actual** (`SUPABASE_PROJECT_REF`). Não usar o ref antigo por omissão.
+2. Backup / snapshot do projecto.
+3. Correr `scripts/sql/PREFLIGHT_0052.sql` (só leitura).
+4. Confirmar que `kuteka_pay` continua sandbox / desligado para dinheiro real.
+5. Não aplicar em produção sem autorização expressa do Founder.
+
+## Aplicar (quando autorizado)
+
+```bash
+# Definir o projecto actual. Não executar sem autorização.
+export SUPABASE_PROJECT_REF=...
+export SUPABASE_DB_URL=...
+bash scripts/apply-ecosystem-migrations.sh
+```
+
+Ou colar 0052 e depois 0053 no SQL editor, por esta ordem.
+
+## Depois de aplicar
+
+1. Correr `scripts/sql/POSTCHECK_0052.sql`.
+2. Super Admin deve ter `finance.read` e **não** `finance.manage`.
+3. Founder / Owner deve conseguir abrir delegações e a fila de email.
+4. Gateway por omissão deve permanecer `sandbox`.
+5. Configurar o worker: `node scripts/process-email-outbox.mjs` com `SUPABASE_SERVICE_ROLE_KEY` e `RESEND_API_KEY` ou SMTP.
+
+## Rollback
+
+0052 não tem down automático. Reversão exige restore do snapshot. Não improvisar DROP em produção.

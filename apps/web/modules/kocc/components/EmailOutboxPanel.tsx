@@ -30,7 +30,7 @@ export function EmailOutboxPanel() {
   return (
     <PanelSection
       title="Fila de emails transaccionais"
-      description="Os modelos de pagamento, KYC, contratos e incidentes ficam em fila. O envio real usa o SMTP/Resend já configurado no Auth. Sem worker de envio, os itens permanecem queued."
+      description="Os modelos de pagamento, KYC, contratos e incidentes ficam em fila. A confirmação de conta e a recuperação de password continuam no Auth + SMTP Resend. O worker scripts/process-email-outbox.mjs entrega a fila quando 0053 e as credenciais existirem."
     >
       {error ? <p className="text-sm text-amber-800">{error}</p> : null}
       <SoftListSlot pending={loading}>

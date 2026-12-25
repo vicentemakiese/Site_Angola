@@ -85,6 +85,24 @@ describe('role experience', () => {
     expect(homePathForExperience('supervisor')).toBe('/app/admin');
   });
 
+  it('does not give Super Admin payment authority from the lens alone', () => {
+    const withoutGrant = permissionsForExperience('super_administrator', [
+      'platform.access',
+      'admin.panel',
+      'finance.read',
+      'finance.manage',
+    ]);
+    expect(withoutGrant).not.toContain('payments.manage');
+    const founder = permissionsForExperience('founder', [
+      'platform.access',
+      'founder.manage',
+      'finance.manage',
+      'payments.manage',
+    ]);
+    expect(founder).toContain('payments.manage');
+    expect(founder).toContain('finance.manage');
+  });
+
   it('lets Super Admin open the command center with finance read only', () => {
     const effective = permissionsForExperience('super_administrator', [
       'platform.access',

@@ -30,4 +30,6 @@
 
 ## Apply
 
-Apply `0052` on the Supabase project after review. Do not enable live Pay adapters.
+Do not apply remotely until the Founder authorizes it. Follow `docs/operations/APPLY_0052_SAFE.md`.
+Then apply `0053` and run `node scripts/process-email-outbox.mjs` with Resend or SMTP credentials.
+Do not enable live Pay adapters.
