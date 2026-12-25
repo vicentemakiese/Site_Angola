@@ -1,0 +1,77 @@
+# Render Beta only. Do not apply this file to the production service kutekalink.
+# Production remains render.yaml on branch main and domains kutekalink.com.
+# Create a NEW static site + worker. Do not attach production domains.
+services:
+  - type: web
+    name: kuteka-beta
+    runtime: static
+    repo: https://github.com/vicentemakiese/Site_Angola
+    branch: grok/final-kuteka-completion
+    buildCommand: corepack enable && corepack prepare pnpm@10.33.3 --activate && pnpm install --frozen-lockfile && USE_PREBUILT_STATIC=0 bash scripts/build-for-render.sh
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: USE_PREBUILT_STATIC
+        value: '0'
+      - key: NEXT_PUBLIC_APP_URL
+        value: https://kuteka-beta.onrender.com
+      - key: NEXT_PUBLIC_ENABLE_DEV_TOOLS
+        value: 'false'
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://lhtcvnzstuqnawrfxxtd.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(self), payment=(), usb=()
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=63072000; includeSubDomains; preload
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self'; manifest-src 'self'; connect-src 'self' https: wss:; upgrade-insecure-requests"
+
+  - type: worker
+    name: kuteka-beta-email
+    runtime: node
+    repo: https://github.com/vicentemakiese/Site_Angola
+    branch: grok/final-kuteka-completion
+    buildCommand: echo "email worker uses repository scripts"
+    startCommand: node scripts/process-email-outbox.mjs --watch
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: SUPABASE_URL
+        value: https://lhtcvnzstuqnawrfxxtd.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: Kuteka <no-reply@kutekalink.com>
+      - key: EMAIL_WORKER_WATCH
+        value: '1'
+      - key: EMAIL_WORKER_INTERVAL_MS
+        value: '60000'
+      - key: EMAIL_WORKER_LIMIT
+        value: '20'

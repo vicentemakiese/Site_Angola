@@ -6,6 +6,9 @@ Documentos fundacionais de continuidade de negócio e recuperação técnica da 
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | [BUSINESS_CONTINUITY_PLAN_v0.9.md](./BUSINESS_CONTINUITY_PLAN_v0.9.md) (BCP) | Donos de decisão, comunicação ao utilizador, critérios de suspensão/reabertura, fornecedores críticos |
 | [DISASTER_RECOVERY_PLAN_v0.9.md](./DISASTER_RECOVERY_PLAN_v0.9.md) (DRP)     | Backups, rollback de deploy, recuperação de base de dados, indisponibilidade Supabase/gateway         |
+| [APPLY_0052_SAFE.md](./APPLY_0052_SAFE.md)                                   | Sequência 0052 → 0053 → 0054, preflight e postcheck                                                   |
+| [RENDER_BETA.md](./RENDER_BETA.md)                                           | Serviço Render Beta separado da produção                                                              |
+| [email/EMAIL_WORKER.md](./email/EMAIL_WORKER.md)                             | Worker Resend da fila transaccional                                                                   |
 
 ## Estatuto
 

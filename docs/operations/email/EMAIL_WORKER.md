@@ -17,8 +17,14 @@ Confirmação de conta e recuperação de password ficam no Supabase Auth + SMTP
 ## Comando
 
 ```bash
+node scripts/process-email-outbox.mjs --check
+node scripts/process-email-outbox.mjs --dry-run
 node scripts/process-email-outbox.mjs
+node scripts/process-email-outbox.mjs --watch
 ```
+
+`--check` só valida variáveis. Não reclama a fila e não envia.
+`--watch` corre em ciclo (`EMAIL_WORKER_INTERVAL_MS`, default 60s) para o worker Render.
 
 Requer migrations `0052`, `0053` e `0054` aplicadas.
 

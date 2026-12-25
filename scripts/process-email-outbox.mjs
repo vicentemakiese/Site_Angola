@@ -11,7 +11,11 @@
  *   SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASS
  *   EMAIL_FROM                     default: Kuteka <no-reply@kutekalink.com>
  *   EMAIL_WORKER_DRY_RUN=1         não envia
+ *   EMAIL_WORKER_WATCH=1           ciclo contínuo para Render worker
+ *   EMAIL_WORKER_INTERVAL_MS       default 60000
  *   EMAIL_WORKER_MAX_ATTEMPTS      default 5, aplicado na 0054
+ *
+ * Flags: --check (só valida env), --dry-run, --watch
  */
 import tls from 'node:tls';
 
@@ -23,6 +27,9 @@ const supabaseUrl = (
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const from = process.env.EMAIL_FROM || 'Kuteka <no-reply@kutekalink.com>';
 const dryRun = process.env.EMAIL_WORKER_DRY_RUN === '1' || process.argv.includes('--dry-run');
+const checkOnly = process.argv.includes('--check');
+const watch = process.env.EMAIL_WORKER_WATCH === '1' || process.argv.includes('--watch');
+const intervalMs = Number(process.env.EMAIL_WORKER_INTERVAL_MS || 60000);
 const limit = Number(process.env.EMAIL_WORKER_LIMIT || 20);
 
 function deliveryMode() {
@@ -158,19 +165,17 @@ async function deliver(mail) {
   throw new Error('RESEND_API_KEY or SMTP credentials required');
 }
 
-async function main() {
-  if (!supabaseUrl || !serviceKey) {
-    console.error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.');
-    process.exit(2);
+function missingConfig() {
+  const missing = [];
+  if (!supabaseUrl) missing.push('SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL');
+  if (!serviceKey) missing.push('SUPABASE_SERVICE_ROLE_KEY');
+  if (!dryRun && deliveryMode() === 'missing') {
+    missing.push('RESEND_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS');
   }
-  const mode = deliveryMode();
-  if (!dryRun && mode === 'missing') {
-    console.error(
-      'Set RESEND_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS. Auth mail stays on Supabase SMTP.',
-    );
-    process.exit(2);
-  }
+  return missing;
+}
 
+async function runOnce() {
   if (dryRun) {
     const res = await fetch(
       `${supabaseUrl}/rest/v1/notification_email_outbox?status=eq.queued&select=id,template_code,to_email&limit=${limit}`,
@@ -182,10 +187,13 @@ async function main() {
       },
     );
     const rows = res.ok ? await res.json() : [];
-    console.log(`dry-run queued ${Array.isArray(rows) ? rows.length : 0}; delivery mode ${mode}`);
+    console.log(
+      `dry-run queued ${Array.isArray(rows) ? rows.length : 0}; delivery mode ${deliveryMode()}`,
+    );
     return;
   }
 
+  const mode = deliveryMode();
   const batch = (await rpc('claim_notification_email_batch', { p_limit: limit })) || [];
   console.log(`claimed ${batch.length} via ${mode}`);
 
@@ -210,6 +218,35 @@ async function main() {
       await rpc('mark_notification_email_failed', { p_id: mail.id, p_error: message });
       console.error(`failed ${mail.id}: ${message}`);
     }
+  }
+}
+
+async function main() {
+  const missing = missingConfig();
+  if (missing.length > 0) {
+    console.error(`Missing: ${missing.join(', ')}`);
+    console.error('Auth confirmation and password recovery stay on Supabase Auth + SMTP.');
+    process.exit(2);
+  }
+
+  const mode = deliveryMode();
+  if (checkOnly) {
+    console.log(`worker ready; delivery mode ${mode}; watch ${watch ? 'on' : 'off'}`);
+    return;
+  }
+
+  if (!watch) {
+    await runOnce();
+    return;
+  }
+
+  for (;;) {
+    try {
+      await runOnce();
+    } catch (error) {
+      console.error(error);
+    }
+    await new Promise((resolve) => setTimeout(resolve, intervalMs));
   }
 }
 

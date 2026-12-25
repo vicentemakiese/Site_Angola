@@ -19,7 +19,10 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,yml,yaml}\"",
     "prepare": "husky || true",
-    "build:full": "bash scripts/build-for-render.sh"
+    "build:full": "bash scripts/build-for-render.sh",
+    "email:worker": "node scripts/process-email-outbox.mjs",
+    "email:worker:check": "node scripts/process-email-outbox.mjs --check",
+    "email:worker:watch": "node scripts/process-email-outbox.mjs --watch"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
