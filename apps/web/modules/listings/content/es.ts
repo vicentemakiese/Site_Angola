@@ -249,6 +249,7 @@ export const listingsCopyEs: ListingsCopy = {
     openStreetMap: 'OpenStreetMap',
     streetView: 'Street View',
     googleMaps: 'Google Maps',
+    appleMaps: 'Apple Maps',
     iframeTitle: 'Mapa del patrimonio',
     poisTitle: 'Puntos de interés cercanos',
     etaDisclaimer:

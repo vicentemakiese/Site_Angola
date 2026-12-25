@@ -33,6 +33,10 @@ export const habitacaoCopyPt = {
   searchPlaceholder: 'Título, cidade, código…',
   applyFilters: 'Aplicar filtros',
   clearFilters: 'Limpar',
+  viewList: 'Lista',
+  viewMap: 'Mapa',
+  mapEmpty:
+    'Nenhum resultado desta página tem coordenadas. Abra a ficha para ver o mapa quando existirem.',
   pagePrev: 'Anterior',
   pageNext: 'Seguinte',
   pageOf: 'Página',
@@ -67,6 +71,10 @@ export const habitacaoCopyPt = {
     house: 'Moradia',
     land: 'Terreno',
     commercial: 'Comercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Alojamento',
+    condominium: 'Condomínio',
   },
   purposes: {
     rent: 'Arrendamento',

@@ -133,6 +133,7 @@ export const shellCopyPt = {
     assistencia: 'Assistência 24h',
     servicos: 'Prestadores',
     planos: 'Planos Parceiro',
+    parceiro: 'Área do Parceiro',
     fundador: 'Founder Center',
     escalacoes: 'Escalações',
     contabilista: 'Contabilista',
@@ -287,6 +288,8 @@ export const shellCopyPt = {
       'Ajude a melhorar a Kuteka antes do lançamento comercial. O Super Administrador vê isto no Painel Beta.',
     kindFeedback: 'Sugestão / feedback',
     kindBug: 'Reportar bug',
+    kindAvaliacao: 'Avaliação',
+    kindReclamacao: 'Reclamação de produto',
     bodyLabel: 'Descrição',
     placeholder: 'O que correu bem, o que falhou, ou o que gostaria de ver…',
     submit: 'Enviar',
@@ -295,7 +298,7 @@ export const shellCopyPt = {
     error: 'Não conseguimos enviar. Tente novamente.',
     publicCtaTitle: 'Feedback Beta',
     publicCtaBody:
-      'Para reportar um bug ou enviar uma sugestão, inicie sessão. O contributo fica registado no Painel Beta.',
+      'Para reportar um bug, enviar uma sugestão, uma avaliação ou uma reclamação de produto, inicie sessão. O contributo fica registado no Painel Beta.',
     publicCtaButton: 'Entrar e enviar feedback',
     complaintTitle: 'Reclamação operacional',
     complaintBody:

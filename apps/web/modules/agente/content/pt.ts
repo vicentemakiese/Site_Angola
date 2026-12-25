@@ -74,6 +74,10 @@ export const agenteCopyPt = {
     house: 'Moradia',
     land: 'Terreno',
     commercial: 'Comercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Alojamento',
+    condominium: 'Condomínio',
   },
   purposes: {
     rent: 'Arrendamento',

@@ -79,6 +79,7 @@ export const patrimoniosCopyEs: PatrimoniosCopy = {
     streetNumber: 'Número',
     latitude: 'Latitud GPS',
     longitude: 'Longitud GPS',
+    useCurrentLocation: 'Usar ubicación actual',
     notes: 'Notas (opcional)',
     status: 'Estado',
     code: 'Código',
@@ -146,6 +147,10 @@ export const patrimoniosCopyEs: PatrimoniosCopy = {
     house: 'Casa',
     land: 'Terreno',
     commercial: 'Comercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Alojamiento',
+    condominium: 'Condominio',
   },
   purposes: {
     rent: 'Alquiler',

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Heading, Text, Input, Label, Textarea, buttonVariants } from '@kuteka/ui';
+import { Button, Heading, Text, Input, Label, Textarea, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import {
   COMMISSION_SETTLEMENTS,
@@ -949,6 +949,20 @@ export function ActivatePropertyForm() {
                 />
               </div>
             </div>
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-fit"
+              onClick={() => {
+                if (!navigator.geolocation) return;
+                navigator.geolocation.getCurrentPosition((pos) => {
+                  setLatitude(String(pos.coords.latitude));
+                  setLongitude(String(pos.coords.longitude));
+                });
+              }}
+            >
+              {copy.fields.useCurrentLocation}
+            </Button>
           </section>
         ) : null}
 

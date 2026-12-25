@@ -247,6 +247,7 @@ export const listingsCopyEn: ListingsCopy = {
     openStreetMap: 'OpenStreetMap',
     streetView: 'Street View',
     googleMaps: 'Google Maps',
+    appleMaps: 'Apple Maps',
     iframeTitle: 'Property map',
     poisTitle: 'Nearby points of interest',
     etaDisclaimer: 'Estimated times in normal traffic — confirm on Street View / full map.',

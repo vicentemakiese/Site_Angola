@@ -23,6 +23,11 @@ export const segurancaCopyEs: SegurancaCopy = {
   mfaLabel: '2FA',
   mfaActive: 'Activo',
   mfaPreparing: 'Preparado — activación futura',
+  mfaEnroll: 'Activar 2FA (TOTP)',
+  mfaCode: 'Código de la aplicación autenticadora',
+  mfaConfirm: 'Confirmar 2FA',
+  mfaSecretHint:
+    'Guarde el secreto en un autenticador. El 2FA solo queda activo después de confirmar el código.',
   infraReady: 'Infraestructura lista',
   phoneVerifySection: {
     title: 'Verificar teléfono (OTP SMS)',

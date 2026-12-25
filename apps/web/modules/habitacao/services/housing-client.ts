@@ -241,8 +241,12 @@ function filterByQuery(rows: HousingPropertyRow[], query?: string | null): Housi
 const PROPERTY_SELECT_CORE =
   'id, code, title, property_type, purpose, province, city, address_line, status, notes, price_aoa, bedrooms, cover_image_url, is_demo, created_at, kuteka_score, review_status, general_visible_at, premium_visible_at, lifecycle_status';
 
+const PROPERTY_SELECT_CORE_GEO = `${PROPERTY_SELECT_CORE}, latitude, longitude, location_exact, neighborhood`;
+
 const PROPERTY_SELECT_FUTURE =
   'id, code, title, property_type, purpose, province, city, address_line, status, notes, price_aoa, bedrooms, cover_image_url, is_demo, created_at, expected_available_on, availability_note, kuteka_score, review_status, general_visible_at, premium_visible_at, lifecycle_status';
+
+const PROPERTY_SELECT_FUTURE_GEO = `${PROPERTY_SELECT_FUTURE}, latitude, longitude, location_exact, neighborhood`;
 
 /**
  * Paginated explore — foundation for infinite feed at scale.
@@ -259,42 +263,48 @@ export async function exploreActivePropertiesPage(
 
   try {
     const client = createBrowserClient();
-    let query = client
-      .from('properties')
-      .select(futureOnly ? PROPERTY_SELECT_FUTURE : PROPERTY_SELECT_CORE)
-      .is('deleted_at', null);
+    const runQuery = (select: string) => {
+      let query = client.from('properties').select(select).is('deleted_at', null);
 
-    if (futureOnly) {
-      const today = new Date().toISOString().slice(0, 10);
-      query = query
-        .eq('is_demo', false)
-        .not('expected_available_on', 'is', null)
-        .gte('expected_available_on', today)
-        .order('expected_available_on', { ascending: true });
-    } else {
-      query = query
-        .eq('status', 'active')
-        .eq('is_demo', false)
-        .order('created_at', { ascending: false });
-    }
+      if (futureOnly) {
+        const today = new Date().toISOString().slice(0, 10);
+        query = query
+          .eq('is_demo', false)
+          .not('expected_available_on', 'is', null)
+          .gte('expected_available_on', today)
+          .order('expected_available_on', { ascending: true });
+      } else {
+        query = query
+          .eq('status', 'active')
+          .eq('is_demo', false)
+          .order('created_at', { ascending: false });
+      }
 
-    if (params.purpose && params.purpose !== 'both') {
-      query = query.in('purpose', [params.purpose, 'both']);
-    }
-    if (params.province?.trim()) {
-      query = query.ilike('province', `%${params.province.trim()}%`);
-    }
-    if (params.city?.trim()) {
-      query = query.ilike('city', `%${params.city.trim()}%`);
-    }
-    if (params.propertyType?.trim()) {
-      query = query.eq('property_type', params.propertyType.trim());
-    }
+      if (params.purpose && params.purpose !== 'both') {
+        query = query.in('purpose', [params.purpose, 'both']);
+      }
+      if (params.province?.trim()) {
+        query = query.ilike('province', `%${params.province.trim()}%`);
+      }
+      if (params.city?.trim()) {
+        query = query.ilike('city', `%${params.city.trim()}%`);
+      }
+      if (params.propertyType?.trim()) {
+        query = query.eq('property_type', params.propertyType.trim());
+      }
 
-    // Fetch one extra row to detect hasMore without a separate count query.
-    const from = offset;
-    const to = offset + limit; // inclusive end → limit+1 rows when available
-    const { data, error } = await query.range(from, to);
+      // Fetch one extra row to detect hasMore without a separate count query.
+      const from = offset;
+      const to = offset + limit; // inclusive end → limit+1 rows when available
+      return query.range(from, to);
+    };
+
+    const geoSelect = futureOnly ? PROPERTY_SELECT_FUTURE_GEO : PROPERTY_SELECT_CORE_GEO;
+    const coreSelect = futureOnly ? PROPERTY_SELECT_FUTURE : PROPERTY_SELECT_CORE;
+    let { data, error } = await runQuery(geoSelect);
+    if (error) {
+      ({ data, error } = await runQuery(coreSelect));
+    }
     if (error) return { ok: false, message: copy.loadError };
 
     let rows = filterByQuery((data as unknown as HousingPropertyRow[]) ?? [], params.query).filter(

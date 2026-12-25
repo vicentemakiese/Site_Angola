@@ -247,6 +247,7 @@ export const listingsCopyPt = {
     openStreetMap: 'OpenStreetMap',
     streetView: 'Street View',
     googleMaps: 'Google Maps',
+    appleMaps: 'Apple Maps',
     iframeTitle: 'Mapa do património',
     poisTitle: 'Pontos de interesse próximos',
     etaDisclaimer:

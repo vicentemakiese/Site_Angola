@@ -134,6 +134,7 @@ export const shellCopyFr: ShellCopy = {
     assistencia: 'Assistance 24h',
     servicos: 'Prestataires',
     planos: 'Plans Partenaire',
+    parceiro: 'Espace partenaire',
     fundador: 'Founder Center',
     escalacoes: 'Escalades',
     contabilista: 'Comptable',
@@ -291,6 +292,8 @@ export const shellCopyFr: ShellCopy = {
       'Aidez à améliorer Kuteka avant le lancement commercial. Le Super Admin le voit dans le Panneau Beta.',
     kindFeedback: 'Suggestion / retour',
     kindBug: 'Signaler un bug',
+    kindAvaliacao: 'Évaluation',
+    kindReclamacao: 'Réclamation produit',
     bodyLabel: 'Description',
     placeholder: 'Ce qui a bien fonctionné, ce qui a échoué, ou ce que vous aimeriez voir…',
     submit: 'Envoyer',
@@ -299,7 +302,7 @@ export const shellCopyFr: ShellCopy = {
     error: 'Envoi impossible. Réessayez.',
     publicCtaTitle: 'Retour Beta',
     publicCtaBody:
-      'Pour signaler un bug ou envoyer une suggestion, connectez-vous. Votre contribution est enregistrée dans le Panneau Beta.',
+      'Pour signaler un bug, envoyer une suggestion, une évaluation ou une réclamation produit, connectez-vous. Votre contribution est enregistrée dans le Panneau Beta.',
     publicCtaButton: 'Se connecter et envoyer un retour',
     complaintTitle: 'Réclamation opérationnelle',
     complaintBody:

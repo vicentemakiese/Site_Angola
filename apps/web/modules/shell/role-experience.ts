@@ -74,6 +74,7 @@ const MODE_LENS: Record<ExperienceMode, readonly string[]> = {
     'trust.manage',
     'contracts.manage',
     'agent.operate',
+    'incidents.manage',
   ],
   administrator: [
     'platform.access',
@@ -87,6 +88,7 @@ const MODE_LENS: Record<ExperienceMode, readonly string[]> = {
     'agent.operate',
     'reputation.manage',
     'finance.read',
+    'incidents.manage',
   ],
   super_administrator: [
     'platform.access',
@@ -102,6 +104,8 @@ const MODE_LENS: Record<ExperienceMode, readonly string[]> = {
     'reputation.manage',
     'finance.manage',
     'finance.read',
+    'payments.manage',
+    'incidents.manage',
   ],
   founder: [
     'platform.access',
@@ -118,6 +122,9 @@ const MODE_LENS: Record<ExperienceMode, readonly string[]> = {
     'reputation.manage',
     'finance.manage',
     'finance.read',
+    'payments.manage',
+    'incidents.manage',
+    'rewards.configure',
   ],
 };
 
@@ -189,14 +196,18 @@ type PathRule = {
 
 const PATH_RULES: PathRule[] = [
   { prefix: '/app/patrimonios', permissions: ['properties.manage'] },
+  { prefix: '/app/parceiro', permissions: ['properties.manage'] },
   { prefix: '/app/habitacao', permissions: ['housing.explore'] },
   { prefix: '/app/agente', permissions: ['agent.operate'] },
   { prefix: '/app/admin', permissions: ['admin.panel', 'properties.review'] },
   { prefix: '/app/confianca', permissions: ['trust.manage'] },
   { prefix: '/app/contratos', permissions: ['contracts.manage'] },
-  { prefix: '/app/super', permissions: ['finance.manage', 'founder.manage'] },
+  { prefix: '/app/super', permissions: ['finance.read', 'finance.manage', 'founder.manage'] },
   { prefix: '/app/servicos', permissions: ['services.operate', 'platform.access'] },
-  { prefix: '/app/contabilista', permissions: ['finance.read', 'finance.manage', 'founder.manage'] },
+  {
+    prefix: '/app/contabilista',
+    permissions: ['finance.read', 'finance.manage', 'founder.manage'],
+  },
   // /app/fundador is open to any signed-in account (bootstrap) — no PATH_RULE.
 ];
 

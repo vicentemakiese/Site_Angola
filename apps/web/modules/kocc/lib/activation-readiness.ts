@@ -131,7 +131,7 @@ export const FOUNDER_ACTIVATION_HOLDS: FounderHold[] = [
     label: 'Delegação completa, sucessão e Board',
     advice: 'NAO_ACTIVAR',
     readiness: 10,
-    why: 'Os papéis operacionais já existem. CEO, Chairman, Board e sucessão automática não se criam nesta Beta.',
+    why: 'A delegação granular de permissões já existe no Founder Center. CEO, Chairman, Board e sucessão automática não se criam nesta Beta.',
   },
   {
     key: 'agt',

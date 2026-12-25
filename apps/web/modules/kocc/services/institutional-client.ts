@@ -6,6 +6,37 @@ import { getFinanceCopy } from '@/modules/finance/content';
 
 type Result<T> = { ok: true; data: T } | { ok: false; message: string };
 
+export type CommissionParamRow = {
+  code: string;
+  label: string;
+  valueNumeric: number;
+  unit: string;
+  notes: string | null;
+};
+
+export async function listCommissionParams(): Promise<Result<CommissionParamRow[]>> {
+  try {
+    const client = createBrowserClient();
+    const { data, error } = await client
+      .from('platform_commission_params')
+      .select('code, label, value_numeric, unit, notes')
+      .order('code', { ascending: true });
+    if (error) return { ok: false, message: error.message };
+    return {
+      ok: true,
+      data: (data ?? []).map((row) => ({
+        code: String(row.code),
+        label: String(row.label ?? row.code),
+        valueNumeric: Number(row.value_numeric),
+        unit: String(row.unit ?? 'percent'),
+        notes: row.notes != null ? String(row.notes) : null,
+      })),
+    };
+  } catch {
+    return { ok: false, message: 'Não foi possível carregar os parâmetros de comissão.' };
+  }
+}
+
 export type FounderBootstrapStatus = {
   bootstrapOpen: boolean;
   hasOwner: boolean;

@@ -25,6 +25,7 @@ import { EscalationPanel } from './EscalationPanel';
 import { KosAnalyticsPanel } from './KosAnalyticsPanel';
 import { ModerationCenterPanel } from './ModerationCenterPanel';
 import { PublicationReviewQueue } from './PublicationReviewQueue';
+import { IncidentPanel } from './IncidentPanel';
 
 function hasAdminAccess(permissions: string[] | undefined): boolean {
   if (!permissions?.length) return false;
@@ -249,6 +250,13 @@ export function AdminHubClient() {
                   </ul>
                 ) : null}
               </section>
+
+              <IncidentPanel
+                canManage={
+                  !!session?.permissions.includes('incidents.manage') ||
+                  !!session?.permissions.includes('admin.panel')
+                }
+              />
 
               <FlowNextSteps
                 title="Próximos passos da operação"

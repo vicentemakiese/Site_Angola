@@ -16,6 +16,11 @@ import { FounderOnboardingClient } from './FounderOnboardingClient';
 import { InstitutionalCenterClient } from './InstitutionalCenterClient';
 import { CompanyVaultPanel } from './CompanyVaultPanel';
 import { KoccCenterClient } from './KoccCenterClient';
+import { DelegationPanel } from './DelegationPanel';
+import { RewardsConfigPanel } from './RewardsConfigPanel';
+import { CommissionParamsPanel } from './CommissionParamsPanel';
+import { EmailOutboxPanel } from './EmailOutboxPanel';
+import { IncidentPanel } from '@/modules/administracao/components/IncidentPanel';
 import {
   bootstrapStatus,
   getIdentity,
@@ -89,8 +94,16 @@ export function FounderCenterClient() {
   const hasFounderRole = roles.includes('founder') || roles.includes('co_founder');
   const showCenter = isFounder || hasFounderRole;
   const canManage =
-    !!session?.permissions.includes('finance.manage') ||
-    !!session?.permissions.includes('founder.manage') ||
+    !!session?.permissions.includes('founder.manage') || isFounder || Boolean(identity?.isOwner);
+  const canFinance =
+    !!session?.permissions.includes('finance.manage') || Boolean(identity?.isOwner);
+  const canPayments =
+    !!session?.permissions.includes('payments.manage') || Boolean(identity?.isOwner);
+  const canRewards =
+    !!session?.permissions.includes('rewards.configure') || Boolean(identity?.isOwner);
+  const canIncidents =
+    !!session?.permissions.includes('incidents.manage') ||
+    !!session?.permissions.includes('admin.panel') ||
     isFounder;
 
   // Bootstrap still open and not yet founder → onboarding only
@@ -203,84 +216,106 @@ export function FounderCenterClient() {
                 </>
               ) : null}
 
-              {tab === 'pessoas' ? <InstitutionalCenterClient canManage={canManage} /> : null}
+              {tab === 'pessoas' ? (
+                <>
+                  <InstitutionalCenterClient canManage={canManage} />
+                  <DelegationPanel canManage={canManage} />
+                </>
+              ) : null}
 
               {tab === 'operacao' ? (
-                <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
-                  <h2 className="text-sm font-semibold text-slate-900">Operação</h2>
-                  <p className="text-sm text-slate-700">
-                    Acompanhe a Central de Trabalho e a fila de publicação. Escalações críticas
-                    chegam aqui e ao Super.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <Link
-                      href="/app/admin"
-                      className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
-                    >
-                      Abrir Central de Trabalho
-                    </Link>
-                    <Link
-                      href="/app/admin/utilizadores"
-                      className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
-                    >
-                      Utilizadores / Agentes
-                    </Link>
-                    <Link
-                      href="/app/confianca/revisao"
-                      className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
-                    >
-                      Revisão de Confiança
-                    </Link>
-                  </div>
-                </section>
+                <>
+                  <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
+                    <h2 className="text-sm font-semibold text-slate-900">Operação</h2>
+                    <p className="text-sm text-slate-700">
+                      Acompanhe a Central de Trabalho e a fila de publicação. Escalações críticas
+                      chegam aqui e ao Super.
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Link
+                        href="/app/admin"
+                        className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
+                      >
+                        Abrir Central de Trabalho
+                      </Link>
+                      <Link
+                        href="/app/admin/utilizadores"
+                        className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                      >
+                        Utilizadores / Agentes
+                      </Link>
+                      <Link
+                        href="/app/confianca/revisao"
+                        className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                      >
+                        Revisão de Confiança
+                      </Link>
+                    </div>
+                  </section>
+                  <IncidentPanel canManage={canIncidents} />
+                </>
               ) : null}
 
               {tab === 'financeiro' ? (
-                <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
-                  <h2 className="text-sm font-semibold text-slate-900">Financeiro (superfície)</h2>
-                  <p className="text-sm text-slate-700">
-                    Métricas e motor financeiro profundo ficam no Super Command Center — sem
-                    redesenhar nesta sprint (backlog v1.1+).
-                  </p>
-                  <Link
-                    href="/app/super"
-                    className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
-                  >
-                    Abrir Super · Receitas e Pay
-                  </Link>
-                  <Link
-                    href="/app/contabilista"
-                    className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
-                  >
-                    Cockpit do contabilista
-                  </Link>
-                  <Link
-                    href="/app/servicos/rede"
-                    className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
-                  >
-                    Rede de prestadores
-                  </Link>
-                </section>
+                <>
+                  <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
+                    <h2 className="text-sm font-semibold text-slate-900">Financeiro</h2>
+                    <p className="text-sm text-slate-700">
+                      Consulta e operação financeira. Activar, desactivar ou modificar pagamentos
+                      exige autorização expressa (`payments.manage`). Co-Founder e Super Admin não
+                      recebem este poder automaticamente. Pagamentos reais permanecem desligados.
+                    </p>
+                    <p className="text-sm text-slate-700">
+                      A sua conta {canFinance ? 'pode gerir o financeiro' : 'não gere o financeiro'}
+                      . Pagamentos: {canPayments ? 'autorizados' : 'sem autorização'}.
+                    </p>
+                    <Link
+                      href="/app/super"
+                      className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
+                    >
+                      Abrir Super · Receitas e Pay
+                    </Link>
+                    <Link
+                      href="/app/contabilista"
+                      className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                    >
+                      Cockpit do contabilista
+                    </Link>
+                    <Link
+                      href="/app/servicos/rede"
+                      className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                    >
+                      Rede de prestadores
+                    </Link>
+                  </section>
+                  <CommissionParamsPanel />
+                  <RewardsConfigPanel canManage={canRewards} />
+                </>
               ) : null}
 
               {tab === 'seguranca' ? (
-                <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
-                  <h2 className="text-sm font-semibold text-slate-900">Segurança</h2>
-                  <p className="text-sm text-slate-700">
-                    Alterar email, telefone e sessões sem perder o user_id institucional.
-                  </p>
-                  <Link
-                    href="/app/centro-seguranca"
-                    className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
-                  >
-                    Abrir Centro de Segurança
-                  </Link>
-                </section>
+                <>
+                  <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
+                    <h2 className="text-sm font-semibold text-slate-900">Segurança</h2>
+                    <p className="text-sm text-slate-700">
+                      Alterar email, telefone e sessões sem perder o user_id institucional.
+                    </p>
+                    <Link
+                      href="/app/centro-seguranca"
+                      className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
+                    >
+                      Abrir Centro de Segurança
+                    </Link>
+                  </section>
+                  <EmailOutboxPanel />
+                </>
               ) : null}
 
-              {tab === 'kocc' ? <KoccCenterClient canManage={canManage} /> : null}
+              {tab === 'kocc' ? <KoccCenterClient canManage={canFinance} /> : null}
               {tab === 'auditoria' ? <AuditCenterPanel /> : null}
-              {tab === 'flags' ? <ActivationReadinessPanel canManage={canManage} /> : null}
+              {tab === 'flags' ? (
+                <ActivationReadinessPanel canManage={canFinance} canManagePayments={canPayments} />
+              ) : null}
               {tab === 'escalacoes' ? <EscalationPanel /> : null}
             </>
           )}

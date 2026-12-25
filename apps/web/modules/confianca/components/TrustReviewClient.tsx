@@ -12,6 +12,7 @@ import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate'
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { getConfiancaCopy } from '../content';
 import {
+  createTrustDocumentSignedUrl,
   listPendingTrustDocuments,
   reviewTrustDocument,
   type TrustDocumentRow,
@@ -160,6 +161,48 @@ export function TrustReviewClient() {
                           {row.notes ? (
                             <p className="mt-2 text-sm text-slate-700">{row.notes}</p>
                           ) : null}
+                          {row.front_storage_path || row.back_storage_path ? (
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              {row.front_storage_path ? (
+                                <Button
+                                  type="button"
+                                  variant="secondary"
+                                  disabled={busy}
+                                  onClick={() => {
+                                    void createTrustDocumentSignedUrl(row.front_storage_path!).then(
+                                      (result) => {
+                                        if (result.ok)
+                                          window.open(result.url, '_blank', 'noopener');
+                                        else setError(result.message);
+                                      },
+                                    );
+                                  }}
+                                >
+                                  {copy.openFront}
+                                </Button>
+                              ) : null}
+                              {row.back_storage_path ? (
+                                <Button
+                                  type="button"
+                                  variant="secondary"
+                                  disabled={busy}
+                                  onClick={() => {
+                                    void createTrustDocumentSignedUrl(row.back_storage_path!).then(
+                                      (result) => {
+                                        if (result.ok)
+                                          window.open(result.url, '_blank', 'noopener');
+                                        else setError(result.message);
+                                      },
+                                    );
+                                  }}
+                                >
+                                  {copy.openBack}
+                                </Button>
+                              ) : null}
+                            </div>
+                          ) : (
+                            <p className="mt-2 text-xs text-slate-500">{copy.noFile}</p>
+                          )}
                         </div>
                         <Badge variant="brand" className="w-fit">
                           {copy.statuses[row.status as keyof typeof copy.statuses] ?? row.status}

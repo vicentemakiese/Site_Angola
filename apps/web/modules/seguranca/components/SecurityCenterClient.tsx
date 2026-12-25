@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Badge, Button, Heading, Text, buttonVariants } from '@kuteka/ui';
@@ -21,6 +22,7 @@ import {
   revokeSecuritySession,
   verifySecurityOtp,
 } from '../services/security-client';
+import { enrollTotp, verifyTotpEnrollment } from '../services/mfa-client';
 
 function verifiedBadge(ok: boolean, copy: SegurancaCopy) {
   return ok ? (
@@ -54,6 +56,10 @@ export function SecurityCenterClient() {
   const [sandboxHint, setSandboxHint] = useState<string | null>(null);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
+  const [mfaQr, setMfaQr] = useState<string | null>(null);
+  const [mfaSecret, setMfaSecret] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -212,6 +218,84 @@ export function SecurityCenterClient() {
                   <Badge className="mt-2" variant="default">
                     {snap.flags.mfaPrepared ? copy.infraReady : '—'}
                   </Badge>
+                  {!snap.mfaEnabled ? (
+                    <div className="mt-3 flex flex-col gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        disabled={busy}
+                        onClick={() => {
+                          void (async () => {
+                            setBusy(true);
+                            const result = await enrollTotp();
+                            setBusy(false);
+                            if (!result.ok) {
+                              setActionMsg(result.message);
+                              return;
+                            }
+                            setMfaFactorId(result.data.factorId);
+                            setMfaQr(result.data.qr);
+                            setMfaSecret(result.data.secret);
+                          })();
+                        }}
+                      >
+                        {copy.mfaEnroll}
+                      </Button>
+                      {mfaQr ? (
+                        <Image
+                          src={mfaQr}
+                          alt="QR 2FA"
+                          width={160}
+                          height={160}
+                          unoptimized
+                          className="h-40 w-40 rounded border"
+                        />
+                      ) : null}
+                      {mfaSecret ? (
+                        <p className="text-xs text-slate-600">
+                          {copy.mfaSecretHint} <code>{mfaSecret}</code>
+                        </p>
+                      ) : null}
+                      {mfaFactorId ? (
+                        <>
+                          <label className="text-sm text-slate-700" htmlFor="mfa-code">
+                            {copy.mfaCode}
+                          </label>
+                          <input
+                            id="mfa-code"
+                            className="rounded-kuteka border border-slate-300 px-3 py-2 tracking-[0.35em]"
+                            value={mfaCode}
+                            onChange={(e) =>
+                              setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                            }
+                            inputMode="numeric"
+                            maxLength={6}
+                          />
+                          <Button
+                            type="button"
+                            size="sm"
+                            disabled={busy || mfaCode.length !== 6}
+                            onClick={() => {
+                              void (async () => {
+                                if (!mfaFactorId) return;
+                                setBusy(true);
+                                const result = await verifyTotpEnrollment({
+                                  factorId: mfaFactorId,
+                                  code: mfaCode,
+                                });
+                                setBusy(false);
+                                setActionMsg(result.ok ? copy.mfaActive : result.message);
+                                if (result.ok) await load();
+                              })();
+                            }}
+                          >
+                            {copy.mfaConfirm}
+                          </Button>
+                        </>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
               </section>
 

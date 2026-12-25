@@ -14,6 +14,19 @@ describe('activatePropertySchema', () => {
     expect(parsed.unfinishedIntent).toBe('none');
   });
 
+  it('accepts lodging and condominium types', () => {
+    for (const propertyType of ['hotel', 'motel', 'lodging', 'condominium'] as const) {
+      const parsed = activatePropertySchema.parse({
+        title: 'Unidade Talatona',
+        propertyType,
+        purpose: 'rent',
+        managementLevel: 'announce_only',
+        requestedServices: ['announce'],
+      });
+      expect(parsed.propertyType).toBe(propertyType);
+    }
+  });
+
   it('rejects short titles', () => {
     expect(() =>
       activatePropertySchema.parse({

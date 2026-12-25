@@ -2,6 +2,7 @@
 
 import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { getListingsCopy, type ListingsCopy } from '../content';
+import { buildMapLinks } from '../lib/map-links';
 
 type PropertyMapPanelProps = {
   latitude: number | null | undefined;
@@ -96,8 +97,10 @@ export function PropertyMapPanel({
   const bbox = `${lng - delta}%2C${lat - delta}%2C${lng + delta}%2C${lat + delta}`;
   const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
   const place = [neighborhood, city, province].filter(Boolean).join(' · ');
-  const streetView = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${latitude},${longitude}`;
-  const googleMaps = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+  const links = buildMapLinks(lat, lng, place);
+  const streetView = links.streetView;
+  const googleMaps = links.googleMaps;
+  const appleMaps = links.appleMaps;
   const pois = buildPois({ nearSchools, nearHospitals, nearMarkets, nearTransport }, copy);
 
   return (
@@ -115,12 +118,20 @@ export function PropertyMapPanel({
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
             <a
-              href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=15/${lat}/${lng}`}
+              href={links.openStreetMap}
               target="_blank"
               rel="noreferrer"
               className="kuteka-detail-chip kuteka-detail-chip--accent"
             >
               {copy.openStreetMap}
+            </a>
+            <a
+              href={appleMaps}
+              target="_blank"
+              rel="noreferrer"
+              className="kuteka-detail-chip kuteka-detail-chip--accent"
+            >
+              {copy.appleMaps}
             </a>
             <a
               href={streetView}

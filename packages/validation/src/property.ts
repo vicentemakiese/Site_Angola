@@ -1,6 +1,15 @@
 import { z } from 'zod';
 
-export const PROPERTY_TYPES = ['apartment', 'house', 'land', 'commercial'] as const;
+export const PROPERTY_TYPES = [
+  'apartment',
+  'house',
+  'land',
+  'commercial',
+  'hotel',
+  'motel',
+  'lodging',
+  'condominium',
+] as const;
 export const PROPERTY_PURPOSES = ['rent', 'sale', 'both'] as const;
 export const PROPERTY_STATUSES = ['draft', 'active', 'archived'] as const;
 

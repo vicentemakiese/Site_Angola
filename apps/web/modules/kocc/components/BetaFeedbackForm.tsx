@@ -5,10 +5,21 @@ import { Button } from '@kuteka/ui';
 import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { getShellCopy } from '@/modules/shell/content';
 import { submitBetaFeedback, trackBetaFeature } from '../services/kocc-client';
+import type { BetaFeedbackKind } from '../lib/beta-feedback-status';
 
 type BetaFeedbackFormProps = {
   pagePath?: string;
 };
+
+const KIND_OPTIONS: {
+  kind: BetaFeedbackKind;
+  labelKey: 'kindFeedback' | 'kindBug' | 'kindAvaliacao' | 'kindReclamacao';
+}[] = [
+  { kind: 'feedback', labelKey: 'kindFeedback' },
+  { kind: 'bug', labelKey: 'kindBug' },
+  { kind: 'avaliacao', labelKey: 'kindAvaliacao' },
+  { kind: 'reclamacao', labelKey: 'kindReclamacao' },
+];
 
 /**
  * Canal leve de feedback/bugs para a fase Beta — alimenta o Painel Beta no KOCC.
@@ -16,7 +27,7 @@ type BetaFeedbackFormProps = {
 export function BetaFeedbackForm({ pagePath }: BetaFeedbackFormProps) {
   const { locale } = useLocale();
   const copy = getShellCopy(locale).betaFeedback;
-  const [kind, setKind] = useState<'feedback' | 'bug'>('feedback');
+  const [kind, setKind] = useState<BetaFeedbackKind>('feedback');
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -47,10 +58,7 @@ export function BetaFeedbackForm({ pagePath }: BetaFeedbackFormProps) {
     }
     setBody('');
     setMessage(copy.success);
-    void trackBetaFeature(
-      kind === 'bug' ? 'beta.feedback.bug' : 'beta.feedback.suggestion',
-      kind === 'bug' ? 'Bug Beta' : 'Sugestão Beta',
-    );
+    void trackBetaFeature(`beta.feedback.${kind}`, kind);
   }
 
   return (
@@ -67,24 +75,17 @@ export function BetaFeedbackForm({ pagePath }: BetaFeedbackFormProps) {
       </div>
       <form onSubmit={(e) => void onSubmit(e)} className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-3">
-          <label className="flex items-center gap-2 text-sm text-slate-800">
-            <input
-              type="radio"
-              name="beta-kind"
-              checked={kind === 'feedback'}
-              onChange={() => setKind('feedback')}
-            />
-            {copy.kindFeedback}
-          </label>
-          <label className="flex items-center gap-2 text-sm text-slate-800">
-            <input
-              type="radio"
-              name="beta-kind"
-              checked={kind === 'bug'}
-              onChange={() => setKind('bug')}
-            />
-            {copy.kindBug}
-          </label>
+          {KIND_OPTIONS.map((option) => (
+            <label key={option.kind} className="flex items-center gap-2 text-sm text-slate-800">
+              <input
+                type="radio"
+                name="beta-kind"
+                checked={kind === option.kind}
+                onChange={() => setKind(option.kind)}
+              />
+              {copy[option.labelKey]}
+            </label>
+          ))}
         </div>
         <label className="flex flex-col gap-1 text-sm text-slate-800">
           <span>{copy.bodyLabel}</span>

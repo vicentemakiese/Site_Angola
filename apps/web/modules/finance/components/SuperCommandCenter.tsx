@@ -79,10 +79,13 @@ export function SuperCommandCenter() {
   const copy = getFinanceCopy(locale);
   const { session, status: sessionStatus, error: sessionError } = useAppSession();
   const canManage = sessionStatus === 'ready' && !!session?.permissions.includes('finance.manage');
+  const canManagePayments =
+    sessionStatus === 'ready' && !!session?.permissions.includes('payments.manage');
   const canRead =
     sessionStatus === 'ready' &&
     (!!session?.permissions.includes('finance.read') ||
-      !!session?.permissions.includes('finance.manage'));
+      !!session?.permissions.includes('finance.manage') ||
+      !!session?.permissions.includes('founder.manage'));
   const accessPending = sessionStatus === 'loading';
   const denied = sessionStatus === 'ready' && !canRead;
 
@@ -131,8 +134,8 @@ export function SuperCommandCenter() {
     crm: <CrmPanel canManage={canManage} />,
     exports: <ExportPanel canManage={canManage} />,
     invoices: <InvoicesPanel canManage={canManage} />,
-    payengine: <PayEnginePanel canManage={canManage} />,
-    gateways: <GatewaysPanel canManage={canManage} />,
+    payengine: <PayEnginePanel canManage={canManagePayments} />,
+    gateways: <GatewaysPanel canManage={canManagePayments} />,
     flags: <FeatureFlagsPanel canManage={canManage} />,
     campaigns: <CampaignsPanel canManage={canManage} />,
     kocc: <KoccCenterClient canManage={canManage} />,

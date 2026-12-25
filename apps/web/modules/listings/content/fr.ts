@@ -250,6 +250,7 @@ export const listingsCopyFr: ListingsCopy = {
     openStreetMap: 'OpenStreetMap',
     streetView: 'Street View',
     googleMaps: 'Google Maps',
+    appleMaps: 'Apple Maps',
     iframeTitle: 'Carte du patrimoine',
     poisTitle: 'Points d’intérêt à proximité',
     etaDisclaimer:

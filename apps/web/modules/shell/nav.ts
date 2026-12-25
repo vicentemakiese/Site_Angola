@@ -36,6 +36,7 @@ export type ShellNavLabelKey =
   | 'assistencia'
   | 'servicos'
   | 'planos'
+  | 'parceiro'
   | 'fundador'
   | 'escalacoes'
   | 'contabilista';
@@ -136,6 +137,15 @@ export const SHELL_NAV_ITEMS: readonly ShellNavItem[] = [
     group: 'cliente',
   },
   // ── Parceiro ─────────────────────────────────────────────────────────────
+  {
+    id: 'parceiroHub',
+    labelKey: 'parceiro',
+    href: '/app/parceiro',
+    status: 'active',
+    requiresPermission: 'properties.manage',
+    experiences: ['patrimonial_partner', 'client_partner'],
+    group: 'parceiro',
+  },
   {
     id: 'patrimonios',
     labelKey: 'patrimonios',
@@ -426,8 +436,8 @@ export function isNavItemVisible(
 export function isNavItemActive(item: ShellNavItem, pathname: string): boolean {
   if (item.status !== 'active' || !item.href) return false;
   const hrefPath = item.href.split('?')[0]!;
-  if (hrefPath === '/app') {
-    return pathname === '/app' || pathname === '/app/';
+  if (hrefPath === '/app' || hrefPath === '/app/parceiro') {
+    return pathname === hrefPath || pathname === `${hrefPath}/`;
   }
   return pathname === hrefPath || pathname.startsWith(`${hrefPath}/`);
 }

@@ -18,3 +18,11 @@
 | `contracts.manage`  | ✓      | ✓                   | ✓               | ✓             |
 
 Novos papéis / permissões = novos rows + seed/migration — sem alterar o modelo RBAC.
+
+## Actualização 0052 — delegação e pagamentos
+
+- `get_user_permission_codes` / `user_has_permission` incluem grants activos em `user_permission_grants`.
+- `super_administrator` mantém `finance.read` e **não** recebe `finance.manage` automaticamente.
+- `payments.manage` fica no papel `founder`. Co-Founder e Super Admin só o recebem por grant do Owner.
+- Grants financeiros (`finance.manage`, `payments.manage`, `rewards.configure`) só o platform Owner atribui ou retira.
+- Kuteka Pay real e custódia continuam bloqueados (sandbox / `custody_mode = none`).

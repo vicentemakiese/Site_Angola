@@ -330,6 +330,7 @@ const ICONS: Record<ShellNavLabelKey, (props: IconProps) => ReactElement> = {
   assistencia: IconTools,
   servicos: IconTools,
   planos: IconPlan,
+  parceiro: IconBuilding,
   fundador: IconSuper,
   escalacoes: IconAdmin,
   contabilista: IconFinance,

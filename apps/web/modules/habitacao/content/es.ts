@@ -36,6 +36,10 @@ export const habitacaoCopyEs: HabitacaoCopy = {
   searchPlaceholder: 'Título, ciudad, código…',
   applyFilters: 'Aplicar filtros',
   clearFilters: 'Borrar',
+  viewList: 'Lista',
+  viewMap: 'Mapa',
+  mapEmpty:
+    'Ningún resultado de esta página tiene coordenadas. Abra la ficha para ver el mapa cuando existan.',
   pagePrev: 'Anterior',
   pageNext: 'Siguiente',
   pageOf: 'Página',
@@ -70,6 +74,10 @@ export const habitacaoCopyEs: HabitacaoCopy = {
     house: 'Casa',
     land: 'Terreno',
     commercial: 'Comercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Alojamiento',
+    condominium: 'Condominio',
   },
   purposes: {
     rent: 'Alquiler',

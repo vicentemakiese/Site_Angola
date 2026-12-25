@@ -20,6 +20,7 @@ import {
   type HousingPropertyRow,
 } from '../services/housing-client';
 import { PropertyCard } from './PropertyCard';
+import { PropertyMapPanel } from '@/modules/listings/components/PropertyMapPanel';
 
 const PAGE_SIZE = 12;
 
@@ -56,6 +57,7 @@ export function ExploreListClient() {
   const [city, setCity] = useState('');
   const [propertyType, setPropertyType] = useState('');
   const [query, setQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
 
   const sentinelRef = useRef<HTMLDivElement>(null);
   const inflight = useRef(false);
@@ -289,6 +291,22 @@ export function ExploreListClient() {
                   {rows.length}
                   {hasMore ? '+' : ''} {copy.results}
                 </Text>
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant={viewMode === 'list' ? 'primary' : 'secondary'}
+                    onClick={() => setViewMode('list')}
+                  >
+                    {copy.viewList}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={viewMode === 'map' ? 'primary' : 'secondary'}
+                    onClick={() => setViewMode('map')}
+                  >
+                    {copy.viewMap}
+                  </Button>
+                </div>
               </div>
             </form>
 
@@ -335,13 +353,43 @@ export function ExploreListClient() {
 
               {rows.length > 0 ? (
                 <>
-                  <ul className="grid gap-4 sm:grid-cols-2">
-                    {rows.map((row) => (
-                      <li key={row.id} className="kuteka-feed-item">
-                        <PropertyCard row={row} />
-                      </li>
-                    ))}
-                  </ul>
+                  {viewMode === 'map' ? (
+                    <div className="flex flex-col gap-4">
+                      {rows.filter((row) => row.latitude != null && row.longitude != null)
+                        .length === 0 ? (
+                        <Text className="text-sm text-slate-600">{copy.mapEmpty}</Text>
+                      ) : (
+                        rows
+                          .filter((row) => row.latitude != null && row.longitude != null)
+                          .map((row) => (
+                            <div key={row.id} className="flex flex-col gap-2">
+                              <Link
+                                href={`/app/habitacao/detalhe?id=${encodeURIComponent(row.id)}`}
+                                className="text-sm font-medium text-slate-900 underline-offset-2 hover:underline"
+                              >
+                                {row.title}
+                              </Link>
+                              <PropertyMapPanel
+                                latitude={row.latitude}
+                                longitude={row.longitude}
+                                locationExact={row.location_exact}
+                                neighborhood={row.neighborhood}
+                                city={row.city}
+                                province={row.province}
+                              />
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  ) : (
+                    <ul className="grid gap-4 sm:grid-cols-2">
+                      {rows.map((row) => (
+                        <li key={row.id} className="kuteka-feed-item">
+                          <PropertyCard row={row} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div ref={sentinelRef} className="h-8 w-full" aria-hidden />
                   {loadingMore ? (
                     <p className="py-2 text-center text-xs text-slate-500">{copy.loadingMore}</p>
