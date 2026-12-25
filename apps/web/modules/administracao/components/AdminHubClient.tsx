@@ -26,6 +26,8 @@ import { KosAnalyticsPanel } from './KosAnalyticsPanel';
 import { ModerationCenterPanel } from './ModerationCenterPanel';
 import { PublicationReviewQueue } from './PublicationReviewQueue';
 import { IncidentPanel } from './IncidentPanel';
+import { ContinuityRiskPanel } from '@/modules/kocc/components/ContinuityRiskPanel';
+import { OpeningSettingsPanel } from '@/modules/kocc/components/OpeningSettingsPanel';
 
 function hasAdminAccess(permissions: string[] | undefined): boolean {
   if (!permissions?.length) return false;
@@ -251,6 +253,8 @@ export function AdminHubClient() {
                 ) : null}
               </section>
 
+              <OpeningSettingsPanel />
+              <ContinuityRiskPanel />
               <IncidentPanel
                 canManage={
                   !!session?.permissions.includes('incidents.manage') ||

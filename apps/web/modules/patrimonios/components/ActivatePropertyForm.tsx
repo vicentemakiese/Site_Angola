@@ -34,6 +34,7 @@ import { getPatrimoniosCopy } from '../content';
 import { activateProperty } from '../services/properties-client';
 import type { LocalMediaDraft } from '../services/property-media-client';
 import { PropertyMediaEditor } from './PropertyMediaEditor';
+import { FutureAvailabilityNote } from './FutureAvailabilityNote';
 import { PropertyCompletenessChecklist } from './PropertyCompletenessChecklist';
 
 const DRAFT_STORAGE_KEY = 'kuteka.activate-property.draft';
@@ -111,6 +112,9 @@ type ActivatePropertyDraft = {
   nearMarkets: boolean | null;
   nearTransport: boolean | null;
   commissionSettlement: (typeof COMMISSION_SETTLEMENTS)[number] | '';
+  notYetAvailable: boolean;
+  expectedAvailableOn: string;
+  availabilityNote: string;
   media: MediaDraftMeta[];
   savedAt: string;
 };
@@ -269,6 +273,9 @@ export function ActivatePropertyForm() {
   const [commissionSettlement, setCommissionSettlement] = useState<
     (typeof COMMISSION_SETTLEMENTS)[number] | ''
   >('');
+  const [notYetAvailable, setNotYetAvailable] = useState(false);
+  const [expectedAvailableOn, setExpectedAvailableOn] = useState('');
+  const [availabilityNote, setAvailabilityNote] = useState('');
   const [media, setMedia] = useState<LocalMediaDraft[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
@@ -331,6 +338,9 @@ export function ActivatePropertyForm() {
       nearMarkets,
       nearTransport,
       commissionSettlement,
+      notYetAvailable,
+      expectedAvailableOn,
+      availabilityNote,
       media: mediaToMeta(media),
       savedAt: new Date().toISOString(),
     };
@@ -405,6 +415,9 @@ export function ActivatePropertyForm() {
     ) {
       setCommissionSettlement(draft.commissionSettlement ?? '');
     }
+    setNotYetAvailable(Boolean(draft.notYetAvailable));
+    setExpectedAvailableOn(draft.expectedAvailableOn ?? '');
+    setAvailabilityNote(draft.availabilityNote ?? '');
     setMedia(metaToMedia(Array.isArray(draft.media) ? draft.media : []));
     const restoredStep =
       typeof draft.step === 'number' && draft.step >= 0 && draft.step < totalSteps ? draft.step : 0;
@@ -556,6 +569,9 @@ export function ActivatePropertyForm() {
         nearMarkets,
         nearTransport,
         commissionSettlement: commissionSettlement || null,
+        notYetAvailable,
+        expectedAvailableOn: notYetAvailable ? expectedAvailableOn : '',
+        availabilityNote: notYetAvailable ? availabilityNote : '',
       },
       media,
     );
@@ -741,6 +757,36 @@ export function ActivatePropertyForm() {
                 ))}
               </select>
             </div>
+            <label className="flex items-start gap-2 text-sm text-slate-800">
+              <input
+                type="checkbox"
+                checked={notYetAvailable}
+                onChange={(event) => setNotYetAvailable(event.target.checked)}
+              />
+              Ainda não está disponível
+            </label>
+            {notYetAvailable ? (
+              <div className="flex flex-col gap-3">
+                <FutureAvailabilityNote />
+                <div className="flex flex-col gap-2">
+                  <FieldLabel htmlFor="expectedAvailableOn">Disponível a partir de</FieldLabel>
+                  <Input
+                    id="expectedAvailableOn"
+                    type="date"
+                    value={expectedAvailableOn}
+                    onChange={(event) => setExpectedAvailableOn(event.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <FieldLabel htmlFor="availabilityNote">Nota de disponibilidade</FieldLabel>
+                  <Input
+                    id="availabilityNote"
+                    value={availabilityNote}
+                    onChange={(event) => setAvailabilityNote(event.target.value)}
+                  />
+                </div>
+              </div>
+            ) : null}
           </section>
         ) : null}
 

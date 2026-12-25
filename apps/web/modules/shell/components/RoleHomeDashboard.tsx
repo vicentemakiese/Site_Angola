@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AppSessionData } from '@/modules/authentication/components/app-session';
 import { getIdentidadeCopy } from '@/modules/identidade/content';
 import { buildKisKaiSuggestions } from '@/modules/identidade/lib/trust-center';
@@ -25,6 +26,7 @@ import { createBrowserClient } from '@/lib/supabase/client';
 import { getShellCopy } from '../content';
 import type { ExperienceMode } from '../role-experience';
 import { FlowNextSteps, type FlowStep } from './FlowNextSteps';
+import { RoleReadingPanel } from './RoleReadingPanel';
 import { useRoleExperience } from './RoleExperienceProvider';
 import { operatingProfileFor, ROLE_HOME_CTA_LABELS_PT } from '../role-operating-matrix';
 
@@ -81,6 +83,25 @@ function panelsForMode(mode: ExperienceMode, s: OpsStats | null, loading: boolea
       return <AdminOpsCockpit s={s} loading={loading} executive />;
     case 'founder':
       return <FounderOpsCockpit s={s} loading={loading} />;
+    case 'accountant':
+      return (
+        <section className="kuteka-detail-panel flex flex-col gap-3 p-5">
+          <h2 className="text-sm font-semibold text-slate-900">Trabalho do contabilista</h2>
+          <p className="text-sm text-slate-700">
+            Leia o que já está no financeiro, prepare o fecho e aprove os documentos. Não muda o
+            Founder, não liga dinheiro e não apaga auditoria.
+          </p>
+          <Link href="/app/contabilista" className="text-sm font-semibold text-brand-700 underline">
+            Abrir cockpit
+          </Link>
+          <Link href="/app/aprovacoes" className="text-sm font-semibold text-brand-700 underline">
+            Documentos para o contabilista e o jurista
+          </Link>
+          <Link href="/app/financeiro" className="text-sm font-semibold text-brand-700 underline">
+            Facturas e pagamentos de teste
+          </Link>
+        </section>
+      );
     default:
       return <ClientOpsCockpit s={s} loading={loading} />;
   }
@@ -95,11 +116,13 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
   const [stats, setStats] = useState<OpsStats | null>(null);
   const [kisInsights, setKisInsights] = useState<KaiInsight[]>([]);
   const [loading, setLoading] = useState(true);
+  const loadedOnce = useRef(false);
+  const rolesKey = session.roles.join(',');
 
   useEffect(() => {
     let cancelled = false;
     async function run() {
-      setLoading(true);
+      if (!loadedOnce.current) setLoading(true);
       const client = createBrowserClient();
       const {
         data: { user },
@@ -115,6 +138,7 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
       const [data, identity] = await Promise.all([loadOpsStats(user.id), loadMyIdentity()]);
       if (!cancelled) {
         setStats(data);
+        loadedOnce.current = true;
         setKisInsights(
           identity.ok ? buildKisKaiSuggestions(identity.data, getIdentidadeCopy(locale)) : [],
         );
@@ -125,7 +149,7 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
     return () => {
       cancelled = true;
     };
-  }, [session.roles, mode, locale]);
+  }, [rolesKey, mode, locale]);
 
   const insights = useMemo(() => {
     const ops = stats ? buildKaiInsights(mode, stats) : [];
@@ -147,6 +171,7 @@ export function RoleHomeDashboard({ session }: RoleHomeDashboardProps) {
         kaiHint={shell.firstActions.kaiHint}
         steps={firstSteps}
       />
+      <RoleReadingPanel compact />
       <KaiInsightCards insights={insights} />
       {panelsForMode(mode, stats, loading)}
     </div>

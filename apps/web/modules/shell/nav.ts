@@ -39,7 +39,11 @@ export type ShellNavLabelKey =
   | 'parceiro'
   | 'fundador'
   | 'escalacoes'
-  | 'contabilista';
+  | 'contabilista'
+  | 'aprovacoes'
+  | 'juridico'
+  | 'processos'
+  | 'serPrestador';
 
 export type ShellNavItem = {
   id: string;
@@ -286,7 +290,7 @@ export const SHELL_NAV_ITEMS: readonly ShellNavItem[] = [
     href: '/app/contabilista',
     status: 'active',
     requiresAnyPermission: ['finance.read', 'finance.manage', 'founder.manage'],
-    experiences: ['administrator', 'super_administrator', 'founder'],
+    experiences: ['administrator', 'super_administrator', 'founder', 'accountant'],
     group: 'admin',
   },
   {
@@ -304,6 +308,7 @@ export const SHELL_NAV_ITEMS: readonly ShellNavItem[] = [
       'supervisor',
       'service_provider',
       'founder',
+      'accountant',
     ],
     group: 'geral',
   },
@@ -382,6 +387,23 @@ export const SHELL_NAV_ITEMS: readonly ShellNavItem[] = [
     group: 'prestador',
   },
   {
+    id: 'juridico',
+    labelKey: 'juridico',
+    href: '/app/juridico',
+    status: 'active',
+    experiences: ['founder', 'administrator', 'super_administrator', 'accountant'],
+    group: 'admin',
+  },
+  {
+    id: 'aprovacoes',
+    labelKey: 'aprovacoes',
+    href: '/app/aprovacoes',
+    status: 'active',
+    requiresAnyPermission: ['finance.read', 'finance.manage', 'founder.manage'],
+    experiences: ['founder', 'accountant', 'administrator', 'super_administrator'],
+    group: 'admin',
+  },
+  {
     id: 'fundador',
     labelKey: 'fundador',
     href: '/app/fundador',
@@ -397,6 +419,30 @@ export const SHELL_NAV_ITEMS: readonly ShellNavItem[] = [
     requiresAnyPermission: ['admin.panel', 'properties.review'],
     experiences: ['supervisor', 'administrator', 'super_administrator', 'founder'],
     group: 'admin',
+  },
+  {
+    id: 'processos',
+    labelKey: 'processos',
+    href: '/app/processos',
+    status: 'active',
+    group: 'geral',
+  },
+  {
+    id: 'serPrestador',
+    labelKey: 'serPrestador',
+    href: '/app/servicos/tornar-se',
+    status: 'active',
+    experiences: [
+      'client',
+      'client_partner',
+      'patrimonial_partner',
+      'certified_agent',
+      'founder',
+      'administrator',
+      'super_administrator',
+      'supervisor',
+    ],
+    group: 'geral',
   },
   {
     id: 'conta',

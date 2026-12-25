@@ -9,6 +9,9 @@ import type { BetaFeedbackKind } from '../lib/beta-feedback-status';
 
 type BetaFeedbackFormProps = {
   pagePath?: string;
+  kinds?: readonly BetaFeedbackKind[];
+  title?: string;
+  subtitle?: string;
 };
 
 const KIND_OPTIONS: {
@@ -24,10 +27,13 @@ const KIND_OPTIONS: {
 /**
  * Canal leve de feedback/bugs para a fase Beta — alimenta o Painel Beta no KOCC.
  */
-export function BetaFeedbackForm({ pagePath }: BetaFeedbackFormProps) {
+export function BetaFeedbackForm({ pagePath, kinds, title, subtitle }: BetaFeedbackFormProps) {
   const { locale } = useLocale();
   const copy = getShellCopy(locale).betaFeedback;
-  const [kind, setKind] = useState<BetaFeedbackKind>('feedback');
+  const options = kinds?.length
+    ? KIND_OPTIONS.filter((option) => kinds.includes(option.kind))
+    : KIND_OPTIONS;
+  const [kind, setKind] = useState<BetaFeedbackKind>(options[0]?.kind ?? 'feedback');
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -69,17 +75,17 @@ export function BetaFeedbackForm({ pagePath }: BetaFeedbackFormProps) {
       <div>
         <p className="kuteka-detail-eyebrow">{copy.eyebrow}</p>
         <h2 id="beta-feedback" className="kuteka-detail-title mt-1">
-          {copy.title}
+          {title ?? copy.title}
         </h2>
-        <p className="kuteka-detail-body mt-1">{copy.subtitle}</p>
+        <p className="kuteka-detail-body mt-1">{subtitle ?? copy.subtitle}</p>
       </div>
       <form onSubmit={(e) => void onSubmit(e)} className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-3">
-          {KIND_OPTIONS.map((option) => (
+          {options.map((option) => (
             <label key={option.kind} className="flex items-center gap-2 text-sm text-slate-800">
               <input
                 type="radio"
-                name="beta-kind"
+                name={`beta-kind-${pagePath ?? 'default'}-${options.map((item) => item.kind).join('-')}`}
                 checked={kind === option.kind}
                 onChange={() => setKind(option.kind)}
               />

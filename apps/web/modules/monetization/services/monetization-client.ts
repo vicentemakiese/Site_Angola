@@ -204,18 +204,34 @@ export async function registerServiceProvider(input: {
     const { data: authData, error: authError } = await client.auth.getUser();
     const userId = authData.user?.id;
     if (authError || !userId) return { ok: false, message: copy().actionError };
-    const { error } = await client.from('service_providers').insert({
-      user_id: userId,
-      business_name: input.businessName.trim(),
-      category: input.category,
-      description: input.description.trim(),
-      phone: input.phone.trim(),
-      province: input.province.trim(),
-      municipality: input.municipality.trim(),
-      active: false,
-      is_demo: false,
-      created_by: userId,
-    });
+    const extraKinds = new Set(['agency', 'bank', 'condo', 'construction']);
+    const kindLabel: Record<string, string> = {
+      agency: 'Agência imobiliária',
+      bank: 'Banco e crédito à habitação',
+      condo: 'Administração de condomínio',
+      construction: 'Construção',
+    };
+    let category = input.category;
+    let description = input.description.trim();
+    const insert = () =>
+      client.from('service_providers').insert({
+        user_id: userId,
+        business_name: input.businessName.trim(),
+        category,
+        description,
+        phone: input.phone.trim(),
+        province: input.province.trim(),
+        municipality: input.municipality.trim(),
+        active: false,
+        is_demo: false,
+        created_by: userId,
+      });
+    let { error } = await insert();
+    if (error && extraKinds.has(category)) {
+      description = `Tipo: ${kindLabel[category] ?? category}\n${description}`.trim();
+      category = 'other';
+      ({ error } = await insert());
+    }
     if (error) return { ok: false, message: error.message || copy().actionError };
     return { ok: true };
   } catch {
@@ -229,8 +245,14 @@ export async function setProviderActive(
 ): Promise<{ ok: true } | { ok: false; message: string }> {
   try {
     const client = createBrowserClient();
-    const { error } = await client.from('service_providers').update({ active }).eq('id', id);
-    if (error) return { ok: false, message: error.message || copy().actionError };
+    const { error } = await client.rpc('activate_service_provider', {
+      p_id: id,
+      p_active: active,
+    });
+    if (!error) return { ok: true };
+    const fallback = await client.from('service_providers').update({ active }).eq('id', id);
+    if (fallback.error)
+      return { ok: false, message: error.message || fallback.error.message || copy().actionError };
     return { ok: true };
   } catch {
     return { ok: false, message: copy().actionError };

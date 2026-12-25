@@ -17,6 +17,9 @@ import { InstitutionalCenterClient } from './InstitutionalCenterClient';
 import { CompanyVaultPanel } from './CompanyVaultPanel';
 import { KoccCenterClient } from './KoccCenterClient';
 import { DelegationPanel } from './DelegationPanel';
+import { OwnerDelegationPanel } from './OwnerDelegationPanel';
+import { OpeningSettingsPanel } from './OpeningSettingsPanel';
+import { ContinuityRiskPanel } from './ContinuityRiskPanel';
 import { RewardsConfigPanel } from './RewardsConfigPanel';
 import { CommissionParamsPanel } from './CommissionParamsPanel';
 import { EmailOutboxPanel } from './EmailOutboxPanel';
@@ -220,6 +223,7 @@ export function FounderCenterClient() {
                 <>
                   <InstitutionalCenterClient canManage={canManage} />
                   <DelegationPanel canManage={canManage} />
+                  <OwnerDelegationPanel />
                 </>
               ) : null}
 
@@ -250,8 +254,16 @@ export function FounderCenterClient() {
                       >
                         Revisão de Confiança
                       </Link>
+                      <Link
+                        href="/app/processos"
+                        className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                      >
+                        Processos e continuidade
+                      </Link>
                     </div>
                   </section>
+                  <OpeningSettingsPanel />
+                  <ContinuityRiskPanel />
                   <IncidentPanel canManage={canIncidents} />
                 </>
               ) : null}
@@ -280,6 +292,18 @@ export function FounderCenterClient() {
                       className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
                     >
                       Cockpit do contabilista
+                    </Link>
+                    <Link
+                      href="/app/aprovacoes"
+                      className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                    >
+                      Documentos para o contabilista e o jurista
+                    </Link>
+                    <Link
+                      href="/app/juridico"
+                      className={cn(buttonVariants({ variant: 'secondary' }), 'w-fit')}
+                    >
+                      Mesa do jurista
                     </Link>
                     <Link
                       href="/app/servicos/rede"

@@ -31,6 +31,17 @@ export const listingsCopyPt = {
     contractConfirmedBadge: 'Contrato confirmado',
     emptyEncourage:
       'Seja o primeiro a partilhar a sua experiência e ajude a construir confiança nesta comunidade.',
+    demoBadge: 'Demo',
+    demoNote:
+      'Estas avaliações são demonstração. Não entram na média. Só avalia quem teve um contrato concluído neste imóvel.',
+    pathLead: 'O formulário abre quando o seu contrato neste imóvel estiver concluído.',
+    prepareContract: 'Preparar contrato neste imóvel',
+    seeContracts: 'Ver os meus contratos',
+    acceptContract: 'Aceitar contrato',
+    completeContract: 'Marcar concluído e avaliar',
+    statusDraft: 'Rascunho',
+    statusPending: 'Por aceitar',
+    statusActive: 'Activo',
   },
   social: {
     title: 'Interacção do imóvel',
@@ -209,6 +220,11 @@ export const listingsCopyPt = {
     documentsOnRequest: 'Documentos · sob pedido',
     parkingTemplate: '{n} lugar(es)',
     areaM2Template: '{n} m²',
+    mediaHint: 'Cole o endereço. Só entra o que existir. Não fica “em breve”.',
+    mediaSave: 'Guardar endereços',
+    mediaSaving: 'A guardar…',
+    mediaSaved: 'Endereços guardados.',
+    mediaInvalid: 'Use um endereço http ou https, ou deixe vazio.',
   },
   passport: {
     eyebrow: 'Passaporte Digital KTK',

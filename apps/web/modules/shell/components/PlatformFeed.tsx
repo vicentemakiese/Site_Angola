@@ -5,8 +5,20 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Badge, Text, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import { PropertyCard } from '@/modules/habitacao/components/PropertyCard';
-import { exploreActivePropertiesPage } from '@/modules/habitacao/services/housing-client';
+import {
+  readRetiredDemoCodes,
+  rememberRetiredDemo,
+  withDemoShowcase,
+} from '@/modules/habitacao/lib/demo-showcase';
+import {
+  exploreActivePropertiesPage,
+  listDemoPublications,
+  retireDemoPublication,
+  type HousingPropertyRow,
+} from '@/modules/habitacao/services/housing-client';
+import { useAppSession } from '@/modules/authentication/components/app-session';
 import { useLocale } from '@/modules/i18n/LocaleProvider';
+import { useRoleExperience } from './RoleExperienceProvider';
 import { getShellCopy } from '../content';
 import { appendFeedPage, type FeedStreamItem } from '../feed/feed-stream';
 import { SoftListSlot } from './SoftListSlot';
@@ -64,12 +76,14 @@ const FeedLinkCard = memo(function FeedLinkCard({
 
 const FeedListing = memo(function FeedListing({
   item,
+  onRetireDemo,
 }: {
   item: Extract<FeedStreamItem, { kind: 'listing' }>;
+  onRetireDemo?: () => void;
 }) {
   return (
     <div className="kuteka-feed-item">
-      <PropertyCard row={item.row} />
+      <PropertyCard row={item.row} onRetireDemo={onRetireDemo} />
     </div>
   );
 });
@@ -80,10 +94,12 @@ const FeedListing = memo(function FeedListing({
  */
 export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
   const { locale } = useLocale();
+  const { session } = useAppSession();
+  const { mode } = useRoleExperience();
   const shell = getShellCopy(locale);
   const feed = shell.feed;
   const [items, setItems] = useState<FeedStreamItem[]>([]);
-  const [offset, setOffset] = useState(0);
+  const [cursor, setCursor] = useState<{ at: string; id: string } | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [hydrated, setHydrated] = useState(false);
@@ -93,13 +109,13 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
   const inflight = useRef(false);
 
   const loadPage = useCallback(
-    async (nextOffset: number, nextPageIndex: number) => {
+    async (nextCursor: { at: string; id: string } | null, nextPageIndex: number) => {
       if (!canExplore || inflight.current) return;
       inflight.current = true;
-      if (nextOffset > 0) setLoadingMore(true);
+      if (nextCursor) setLoadingMore(true);
 
       const result = await exploreActivePropertiesPage({
-        offset: nextOffset,
+        cursor: nextCursor,
         limit: PAGE_SIZE,
       });
 
@@ -112,9 +128,15 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
         return;
       }
 
+      let rows = result.data.rows;
+      if (nextPageIndex === 0) {
+        const demos = await listDemoPublications();
+        rows = withDemoShowcase(rows, demos, readRetiredDemoCodes());
+      }
+
       setError(null);
-      setItems((prev) => appendFeedPage(prev, result.data.rows, nextPageIndex, locale));
-      setOffset(result.data.nextOffset);
+      setItems((prev) => appendFeedPage(prev, rows, nextPageIndex, locale));
+      setCursor(result.data.nextCursor);
       setPageIndex(nextPageIndex + 1);
       setHasMore(result.data.hasMore);
       setHydrated(true);
@@ -132,11 +154,11 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
       return;
     }
     setItems([]);
-    setOffset(0);
+    setCursor(null);
     setPageIndex(0);
     setHasMore(true);
     setHydrated(false);
-    void loadPage(0, 0);
+    void loadPage(null, 0);
   }, [canExplore, loadPage]);
 
   useEffect(() => {
@@ -152,14 +174,28 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          void loadPage(offset, pageIndex);
+          void loadPage(cursor, pageIndex);
         }
       },
       { root: scrollRoot, rootMargin: '640px 0px', threshold: 0 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [canExplore, hydrated, hasMore, offset, pageIndex, loadPage]);
+  }, [canExplore, hydrated, hasMore, cursor, pageIndex, loadPage]);
+
+  const canRetireDemo =
+    mode === 'founder' ||
+    mode === 'administrator' ||
+    mode === 'super_administrator' ||
+    !!session?.permissions.includes('admin.panel');
+
+  function retireDemo(row: HousingPropertyRow) {
+    rememberRetiredDemo(row.code);
+    void retireDemoPublication(row.id);
+    setItems((prev) =>
+      prev.filter((item) => item.kind !== 'listing' || item.row.code !== row.code),
+    );
+  }
 
   if (!canExplore) {
     return (
@@ -218,7 +254,15 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
                 />
               );
             }
-            return <FeedListing key={item.key} item={item} />;
+            return (
+              <FeedListing
+                key={item.key}
+                item={item}
+                onRetireDemo={
+                  canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined
+                }
+              />
+            );
           })}
 
           <div ref={sentinelRef} className="h-8 w-full" aria-hidden />

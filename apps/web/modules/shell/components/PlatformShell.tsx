@@ -14,6 +14,8 @@ import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { getShellCopy } from '../content';
 import { groupNavItems, isNavItemActive, visibleNavItems } from '../nav';
 import { NavIcon } from '../nav-icons';
+import { KaiDesk } from '@/modules/ops/components/KaiDesk';
+import { PlatformSearch } from './PlatformSearch';
 import { AtmosphereBackground } from './AtmosphereBackground';
 import { RoleRouteGuard } from './RoleRouteGuard';
 import { TopbarActions } from './TopbarActions';
@@ -34,6 +36,16 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
   const items = visibleNavItems(effectivePermissions, mode);
   const groups = groupNavItems(items);
   const showGroupHeaders = mode === 'client_partner' || groups.length > 2;
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const filteredGroups = groups
+    .map(({ group, items: groupItems }) => ({
+      group,
+      items: groupItems.filter(
+        (item) => !q || shell.items[item.labelKey].toLowerCase().includes(q),
+      ),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <div className="flex flex-col gap-3 p-3">
@@ -44,7 +56,19 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
         <p className="mt-0.5 text-sm font-bold text-white">{modeBadgeLabel(mode, locale)}</p>
       </div>
 
-      {groups.map(({ group, items: groupItems }) => (
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Procurar destino"
+        aria-label="Procurar no menu"
+        className="w-full rounded-kuteka border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-300"
+      />
+
+      {filteredGroups.length === 0 ? (
+        <p className="px-3 text-sm text-slate-300">Nenhum destino neste menu.</p>
+      ) : null}
+
+      {filteredGroups.map(({ group, items: groupItems }) => (
         <div key={group}>
           {showGroupHeaders && group !== 'geral' ? (
             <p className="mb-1 px-3 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-slate-400">
@@ -224,6 +248,7 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
         >
           <main className="kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6">
             <div className="flex flex-col gap-5">
+              <PlatformSearch />
               <RoleRouteGuard>{children}</RoleRouteGuard>
             </div>
           </main>
@@ -312,6 +337,7 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           </aside>
         </div>
       ) : null}
+      <KaiDesk mode={mode} />
     </div>
   );
 }

@@ -28,6 +28,8 @@ import { FeatureFlagsPanel } from './super/FeatureFlagsPanel';
 import { CampaignsPanel } from './super/CampaignsPanel';
 import { KoccCenterClient } from '@/modules/kocc/components/KoccCenterClient';
 import { InstitutionalCenterClient } from '@/modules/kocc/components/InstitutionalCenterClient';
+import { ContinuityRiskPanel } from '@/modules/kocc/components/ContinuityRiskPanel';
+import { OpeningSettingsPanel } from '@/modules/kocc/components/OpeningSettingsPanel';
 
 type TabKey =
   | 'revenue'
@@ -136,7 +138,13 @@ export function SuperCommandCenter() {
     invoices: <InvoicesPanel canManage={canManage} />,
     payengine: <PayEnginePanel canManage={canManagePayments} />,
     gateways: <GatewaysPanel canManage={canManagePayments} />,
-    flags: <FeatureFlagsPanel canManage={canManage} />,
+    flags: (
+      <>
+        <FeatureFlagsPanel canManage={canManage} />
+        <OpeningSettingsPanel />
+        <ContinuityRiskPanel />
+      </>
+    ),
     campaigns: <CampaignsPanel canManage={canManage} />,
     kocc: <KoccCenterClient canManage={canManage} />,
     institutional: <InstitutionalCenterClient canManage={canManage} />,

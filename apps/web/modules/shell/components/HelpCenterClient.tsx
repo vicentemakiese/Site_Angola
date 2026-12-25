@@ -10,7 +10,14 @@ import { BetaFeedbackForm } from '@/modules/kocc/components/BetaFeedbackForm';
 import { trackBetaFeature } from '@/modules/kocc/services/kocc-client';
 import { parseMarkdownDocument, type MdBlock } from '@/modules/institutional/lib/parse-markdown';
 import type { HelpDocs } from '@/modules/institutional/lib/help-docs';
+import {
+  HELP_ROLE_SLUGS,
+  helpFocusForRole,
+  isHelpRoleSlug,
+  type HelpRoleSlug,
+} from '@/modules/institutional/lib/help-role';
 import { getShellCopy } from '../content';
+import { RoleReadingPanel } from './RoleReadingPanel';
 import { isHelpSectionId, type HelpSectionId } from '../lib/help-sections';
 
 export type HelpCenterProps = {
@@ -23,6 +30,8 @@ export type HelpCenterProps = {
    * Center, in-app quick actions) and shows a note inviting sign-in.
    */
   publicMode?: boolean;
+  /** Optional role focus from `/app/ajuda/[papel]`. */
+  roleFocus?: HelpRoleSlug | null;
 };
 
 type SectionId = HelpSectionId;
@@ -153,12 +162,34 @@ function BlockView({ block }: { block: MdBlock }) {
       return <hr className="my-6 border-slate-200" />;
     case 'image':
       return <ManualImage alt={block.alt} src={block.src} />;
+    case 'pre':
+      return (
+        <pre className="mt-3 overflow-x-auto rounded-kuteka border border-slate-200 bg-slate-950 px-3 py-3 font-mono text-[11px] leading-4 text-slate-100 sm:text-xs sm:leading-5">
+          {block.text}
+        </pre>
+      );
     default:
       return null;
   }
 }
 
-function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: HelpCenterProps) {
+const ROLE_LABEL_KEYS: Record<HelpRoleSlug, keyof ReturnType<typeof getShellCopy>['helpPage']> = {
+  cliente: 'roleCliente',
+  parceiro: 'roleParceiro',
+  agente: 'roleAgente',
+  prestador: 'rolePrestador',
+  supervisor: 'roleSupervisor',
+  admin: 'roleAdmin',
+  super: 'roleSuper',
+  founder: 'roleFounder',
+};
+
+function HelpCenterInner({
+  docs,
+  basePath = '/app/ajuda',
+  publicMode = false,
+  roleFocus = null,
+}: HelpCenterProps) {
   const { locale } = useLocale();
   const shell = getShellCopy(locale);
   const h = shell.helpPage;
@@ -168,10 +199,21 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
   }, []);
   const searchParams = useSearchParams();
   const requestedSection = searchParams?.get('sec');
-  const section: SectionId = isSectionId(requestedSection) ? requestedSection : 'manual';
+  const requestedRole = searchParams?.get('papel');
+  const roleFromQuery = isHelpRoleSlug(requestedRole) ? requestedRole : null;
+  const activeRole = roleFocus ?? roleFromQuery;
+  const focus = activeRole ? helpFocusForRole(activeRole) : null;
+  const section: SectionId = isSectionId(requestedSection)
+    ? requestedSection
+    : focus
+      ? focus.section
+      : 'manual';
 
   const markdownBySection: Record<SectionId, string> = {
     manual: docs.manual,
+    manualUtilizador: docs.manualUtilizador,
+    manualOperacional: docs.manualOperacional,
+    matrizGovernanca: docs.matrizGovernanca,
     faq: docs.faq,
     glossario: docs.glossario,
     novidades: docs.novidades,
@@ -181,6 +223,9 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
 
   const sectionCards: { id: SectionId; label: string }[] = [
     { id: 'manual', label: h.manual },
+    { id: 'manualUtilizador', label: h.manualUtilizador },
+    { id: 'manualOperacional', label: h.manualOperacional },
+    { id: 'matrizGovernanca', label: h.matrizGovernanca },
     { id: 'faq', label: h.faq },
     { id: 'glossario', label: h.glossario },
     { id: 'novidades', label: h.novidades },
@@ -203,7 +248,11 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
     { label: shell.helpExtra.contactSupport, href: '/contacto' },
     ...(publicMode
       ? []
-      : [{ label: shell.helpExtra.securityCenter, href: '/app/centro-seguranca' }]),
+      : [
+          { label: shell.helpExtra.securityCenter, href: '/app/centro-seguranca' },
+          { label: 'Contabilista e jurista', href: '/app/aprovacoes' },
+          { label: 'Processos e continuidade', href: '/app/processos' },
+        ]),
   ];
 
   return (
@@ -215,6 +264,11 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
         {publicMode ? (
           <p className="kuteka-detail-meta mt-3 w-fit rounded-kuteka border border-amber-200 bg-amber-50/70 px-3 py-2 text-sm text-slate-700">
             {h.publicNotice}
+          </p>
+        ) : null}
+        {activeRole ? (
+          <p className="mt-3 text-sm text-slate-700">
+            {h.roleGuide}: <strong>{String(h[ROLE_LABEL_KEYS[activeRole]])}</strong>
           </p>
         ) : null}
         <div className="mt-4 flex flex-wrap gap-2">
@@ -232,17 +286,71 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
           >
             {shell.helpExtra.downloadManualWord}
           </a>
+          <a
+            href="/docs/MANUAL_UTILIZADOR_COMPLETO_v2.pdf"
+            download
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+          >
+            {h.manualUtilizador} (PDF)
+          </a>
+          <a
+            href="/docs/MANUAL_OPERACIONAL_ADMINISTRATIVO_v2.pdf"
+            download
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+          >
+            {h.manualOperacional} (PDF)
+          </a>
+          <a
+            href="/docs/MATRIZ_PAPEIS_PERMISSOES_GOVERNANCA_v2.pdf"
+            download
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+          >
+            {h.matrizGovernanca} (PDF)
+          </a>
         </div>
       </header>
+
+      {!publicMode ? <RoleReadingPanel /> : null}
+
+      <section className="kuteka-detail-panel p-5" aria-label={h.byRole}>
+        <h2 className="text-sm font-semibold text-slate-900">{h.byRole}</h2>
+        <p className="mt-1 text-sm text-slate-600">{h.byRoleHint}</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {HELP_ROLE_SLUGS.map((slug) => {
+            const active = activeRole === slug;
+            const roleFocusTarget = helpFocusForRole(slug);
+            const href = basePath.startsWith('/app/ajuda')
+              ? `/app/ajuda/${slug}`
+              : `${basePath}?sec=${roleFocusTarget.section}&papel=${slug}#${roleFocusTarget.headingHint}`;
+            return (
+              <li key={slug}>
+                <Link
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'kuteka-detail-fact block p-3 text-sm transition hover:bg-amber-50/60',
+                    active && 'border-amber-400 bg-amber-50/80',
+                  )}
+                >
+                  <p className="font-bold text-slate-900">{String(h[ROLE_LABEL_KEYS[slug]])}</p>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section className="kuteka-detail-panel p-5" aria-label="Secções do Centro de Documentação">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sectionCards.map((card) => {
             const active = card.id === section;
+            const href = activeRole
+              ? `${basePath}?sec=${card.id}&papel=${activeRole}`
+              : `${basePath}?sec=${card.id}`;
             return (
               <li key={card.id}>
                 <Link
-                  href={`${basePath}?sec=${card.id}`}
+                  href={href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'kuteka-detail-fact block p-4 transition hover:bg-amber-50/60',
@@ -287,6 +395,14 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
       </section>
 
       <section className="kuteka-detail-panel p-5" id="conteudo">
+        {focus ? (
+          <p className="mb-2 text-xs text-slate-500">
+            {h.jumpHint}{' '}
+            <a className="font-medium text-brand-700 underline" href={`#${focus.headingHint}`}>
+              #{focus.headingHint}
+            </a>
+          </p>
+        ) : null}
         <article>
           {blocks.map((block, i) => (
             <BlockView key={i} block={block} />
@@ -297,12 +413,13 @@ function HelpCenterInner({ docs, basePath = '/app/ajuda', publicMode = false }: 
       {!publicMode ? (
         <>
           <BetaFeedbackForm pagePath={`${basePath}?sec=${section}`} />
-          <section
-            className="kuteka-detail-panel flex flex-col gap-3 p-5"
-            id="reclamacao-operacional"
-          >
-            <h2 className="kuteka-detail-title">{shell.betaFeedback.complaintTitle}</h2>
-            <p className="kuteka-detail-body">{shell.betaFeedback.complaintBody}</p>
+          <section className="flex flex-col gap-3" id="reclamacao-operacional">
+            <BetaFeedbackForm
+              pagePath={`${basePath}?sec=${section}`}
+              kinds={['reclamacao']}
+              title={shell.betaFeedback.complaintTitle}
+              subtitle={shell.betaFeedback.complaintBody}
+            />
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contacto"

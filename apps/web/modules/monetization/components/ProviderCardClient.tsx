@@ -13,7 +13,14 @@ import { providerCategoryLabel } from '../lib/catalog';
 import { getServiceProvider, type ServiceProviderRow } from '../services/monetization-client';
 import { ProviderNetworkNav } from './ProviderNetworkNav';
 
-const ACTIONS = ['Gostar', 'Favoritar', 'Comentários', 'Perguntar', 'Avaliar', 'Partilhar'] as const;
+const ACTIONS = [
+  'Gostar',
+  'Favoritar',
+  'Comentários',
+  'Perguntar',
+  'Avaliar',
+  'Partilhar',
+] as const;
 
 export function ProviderCardClient() {
   const params = useSearchParams();
@@ -56,7 +63,10 @@ export function ProviderCardClient() {
         title="Ficha sem prestador"
         description="Escolha um prestador na lista para abrir a ficha."
         action={
-          <Link href="/app/servicos/encontrar" className={cn(buttonVariants({ variant: 'primary' }))}>
+          <Link
+            href="/app/servicos/encontrar"
+            className={cn(buttonVariants({ variant: 'primary' }))}
+          >
             Encontrar prestador
           </Link>
         }
@@ -79,14 +89,20 @@ export function ProviderCardClient() {
               title="Ficha indisponível"
               description="Este prestador ainda não está activo, ou o endereço não existe."
               action={
-                <Link href="/app/servicos/encontrar" className={cn(buttonVariants({ variant: 'secondary' }))}>
+                <Link
+                  href="/app/servicos/encontrar"
+                  className={cn(buttonVariants({ variant: 'secondary' }))}
+                >
                   Voltar à lista
                 </Link>
               }
             />
           ) : (
             <article className="kuteka-detail-panel p-5">
-              <p className="kuteka-detail-eyebrow">{providerCategoryLabel(row.category)}</p>
+              <p className="kuteka-detail-eyebrow">
+                {row.description?.match(/^Tipo: (.+)$/m)?.[1] ??
+                  providerCategoryLabel(row.category)}
+              </p>
               <Heading level={1}>{row.business_name}</Heading>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Badge variant="success">{row.active ? 'Prestador activo' : 'Pendente'}</Badge>
@@ -94,23 +110,33 @@ export function ProviderCardClient() {
                   {row.rating ? `${Number(row.rating).toFixed(1)} ★` : 'Sem avaliações ainda'}
                 </Badge>
                 {row.municipality || row.province ? (
-                  <Badge variant="default">{[row.municipality, row.province].filter(Boolean).join(', ')}</Badge>
+                  <Badge variant="default">
+                    {[row.municipality, row.province].filter(Boolean).join(', ')}
+                  </Badge>
                 ) : null}
               </div>
               <Text className="mt-3 whitespace-pre-wrap text-slate-700">
                 {row.description || 'O prestador ainda não escreveu a apresentação.'}
               </Text>
               <p className="mt-3 text-sm text-slate-600">
-                Preço: solicitar orçamento. A comissão da Kuteka segue a regra da categoria, não um valor fixo nesta ficha.
+                Preço: solicitar orçamento. A comissão da Kuteka segue a regra da categoria, não um
+                valor fixo nesta ficha.
               </p>
-              {row.phone ? <p className="mt-1 text-sm text-slate-800">Telefone: {row.phone}</p> : null}
+              {row.phone ? (
+                <p className="mt-1 text-sm text-slate-800">Telefone: {row.phone}</p>
+              ) : null}
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {ACTIONS.map((action) => (
                   <button
                     key={action}
                     type="button"
-                    className={cn(buttonVariants({ variant: open === action ? 'primary' : 'secondary', size: 'sm' }))}
+                    className={cn(
+                      buttonVariants({
+                        variant: open === action ? 'primary' : 'secondary',
+                        size: 'sm',
+                      }),
+                    )}
                     onClick={() => {
                       if (action === 'Partilhar') {
                         void share();
@@ -123,11 +149,17 @@ export function ProviderCardClient() {
                     {action}
                   </button>
                 ))}
-                <Link href="/app/servicos" className={cn(buttonVariants({ variant: 'primary', size: 'sm' }))}>
+                <Link
+                  href="/app/servicos"
+                  className={cn(buttonVariants({ variant: 'primary', size: 'sm' }))}
+                >
                   Solicitar serviço
                 </Link>
                 {row.phone ? (
-                  <a href={`tel:${row.phone}`} className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}>
+                  <a
+                    href={`tel:${row.phone}`}
+                    className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                  >
                     Contactar
                   </a>
                 ) : null}
@@ -143,7 +175,11 @@ export function ProviderCardClient() {
                       Abrir mensagens
                     </Link>
                   ) : null}
-                  {open === 'Partilhar' ? (copied ? 'Ligação copiada.' : 'Não foi possível copiar a ligação.') : null}
+                  {open === 'Partilhar'
+                    ? copied
+                      ? 'Ligação copiada.'
+                      : 'Não foi possível copiar a ligação.'
+                    : null}
                   {open === 'Gostar' || open === 'Favoritar' || open === 'Comentários'
                     ? 'O painel está aqui, como nas fichas dos imóveis. Ainda não grava gosto, favorito ou comentário numa tabela nova: isso seria uma segunda rede social. A conversa real é nas Mensagens.'
                     : null}

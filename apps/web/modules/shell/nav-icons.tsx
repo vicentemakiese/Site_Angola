@@ -329,11 +329,15 @@ const ICONS: Record<ShellNavLabelKey, (props: IconProps) => ReactElement> = {
   garantia: IconShield,
   assistencia: IconTools,
   servicos: IconTools,
+  serPrestador: IconTools,
   planos: IconPlan,
   parceiro: IconBuilding,
   fundador: IconSuper,
   escalacoes: IconAdmin,
   contabilista: IconFinance,
+  aprovacoes: IconContract,
+  juridico: IconShield,
+  processos: IconContract,
 };
 
 export function NavIcon({

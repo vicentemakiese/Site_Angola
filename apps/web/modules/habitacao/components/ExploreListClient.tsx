@@ -14,9 +14,13 @@ import { ForbiddenPanel } from '@/modules/shell/components/ForbiddenPanel';
 import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { getHabitacaoCopy } from '../content';
+import { useRoleExperience } from '@/modules/shell/components/RoleExperienceProvider';
+import { readRetiredDemoCodes, rememberRetiredDemo, withDemoShowcase } from '../lib/demo-showcase';
 import {
   exploreActivePropertiesPage,
   getClientPreferences,
+  listDemoPublications,
+  retireDemoPublication,
   type HousingPropertyRow,
 } from '../services/housing-client';
 import { PropertyCard } from './PropertyCard';
@@ -39,6 +43,7 @@ export function ExploreListClient() {
   const searchParams = useSearchParams();
   const futureMode = searchParams?.get('disponibilidade') === 'futura';
   const { session, status: sessionStatus, error: sessionError } = useAppSession();
+  const { mode } = useRoleExperience();
   const canExplore =
     sessionStatus === 'ready' && !!session?.permissions.includes('housing.explore');
   const accessPending = sessionStatus === 'loading';
@@ -85,8 +90,21 @@ export function ExploreListClient() {
         if (replace) setRows([]);
         setHasMore(false);
       } else {
+        const openFeed =
+          replace &&
+          !nextFilters.futureAvailability &&
+          !nextFilters.query &&
+          !nextFilters.purpose &&
+          !nextFilters.province &&
+          !nextFilters.city &&
+          !nextFilters.propertyType;
+        let nextRows = result.data.rows;
+        if (openFeed) {
+          const demos = await listDemoPublications();
+          nextRows = withDemoShowcase(nextRows, demos, readRetiredDemoCodes());
+        }
         setError(null);
-        setRows((prev) => (replace ? result.data.rows : [...prev, ...result.data.rows]));
+        setRows((prev) => (replace ? nextRows : [...prev, ...result.data.rows]));
         setOffset(result.data.nextOffset);
         setHasMore(result.data.hasMore);
       }
@@ -97,6 +115,18 @@ export function ExploreListClient() {
     },
     [],
   );
+
+  const canRetireDemo =
+    mode === 'founder' ||
+    mode === 'administrator' ||
+    mode === 'super_administrator' ||
+    !!session?.permissions.includes('admin.panel');
+
+  async function retireDemo(row: HousingPropertyRow) {
+    rememberRetiredDemo(row.code);
+    await retireDemoPublication(row.id);
+    setRows((prev) => prev.filter((item) => item.code !== row.code));
+  }
 
   function applyFilters(next: Filters) {
     setFilters(next);
@@ -385,7 +415,12 @@ export function ExploreListClient() {
                     <ul className="grid gap-4 sm:grid-cols-2">
                       {rows.map((row) => (
                         <li key={row.id} className="kuteka-feed-item">
-                          <PropertyCard row={row} />
+                          <PropertyCard
+                            row={row}
+                            onRetireDemo={
+                              row.is_demo && canRetireDemo ? () => void retireDemo(row) : undefined
+                            }
+                          />
                         </li>
                       ))}
                     </ul>

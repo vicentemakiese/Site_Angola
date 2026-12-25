@@ -22,7 +22,10 @@ export function ProviderNetworkNav({ current }: { current: string }) {
           key={door.href}
           href={door.href}
           className={cn(
-            buttonVariants({ variant: door.href === current ? 'primary' : 'secondary', size: 'sm' }),
+            buttonVariants({
+              variant: door.href === current ? 'primary' : 'secondary',
+              size: 'sm',
+            }),
           )}
         >
           {door.label}
