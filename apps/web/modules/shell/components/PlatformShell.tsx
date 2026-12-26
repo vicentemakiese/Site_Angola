@@ -257,10 +257,10 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           >
             {clientArea ? (
               <div
-                className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]"
+                className="flex flex-col gap-5 xl:flex-row xl:items-start"
                 data-client-three-column="true"
               >
-                <div className="flex min-w-0 flex-col gap-5">
+                <div className="flex min-w-0 flex-1 flex-col gap-5">
                   <PlatformSearch />
                   <RoleRouteGuard>{children}</RoleRouteGuard>
                 </div>

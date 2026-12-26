@@ -93,6 +93,13 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
     if (last) setMemory(last.question);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.kaiOpen = open ? 'true' : 'false';
+    return () => {
+      delete document.documentElement.dataset.kaiOpen;
+    };
+  }, [open]);
+
   function ask(event: FormEvent) {
     event.preventDefault();
     const next = answerKai(question, mode);
@@ -124,7 +131,11 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-20 right-4 z-[80] flex flex-col items-end gap-2 md:bottom-4">
+    <div
+      className="pointer-events-none fixed bottom-20 right-4 z-[80] flex flex-col items-end gap-2 md:bottom-4"
+      data-kai-root="true"
+      data-kai-open={open ? 'true' : 'false'}
+    >
       {open ? (
         <section
           id="kai-desk"
