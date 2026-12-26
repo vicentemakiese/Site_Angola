@@ -14,7 +14,13 @@ export function ClientAdCard({ ad, compact = false }: { ad: ClientAd; compact?: 
     >
       <div className={compact ? 'aspect-[16/9] bg-slate-100' : 'aspect-[16/10] bg-slate-100'}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={ad.image} alt={ad.company} className="h-full w-full object-cover" />
+        <img
+          src={ad.image}
+          alt={ad.company}
+          className="h-full w-full object-cover"
+          loading="eager"
+          decoding="async"
+        />
       </div>
       <div className="flex flex-col gap-2 p-4">
         <div className="flex flex-wrap gap-2">
