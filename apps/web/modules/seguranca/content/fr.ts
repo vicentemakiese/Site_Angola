@@ -73,6 +73,8 @@ export const segurancaCopyFr: SegurancaCopy = {
   actions: {
     sandboxHint: 'Sandbox : utilisez le code {code}',
     codeSent: 'Code envoyé. Saisissez les 6 chiffres ci-dessous.',
+    codeGeneratedSandbox:
+      'Code de test généré. Aucun SMS réel n’a été envoyé. Saisissez les 6 chiffres ci-dessous.',
     phoneVerified: 'Téléphone vérifié avec succès.',
     sessionRevoked: 'Session marquée comme terminée.',
   },

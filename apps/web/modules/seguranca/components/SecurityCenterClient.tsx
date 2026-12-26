@@ -95,10 +95,11 @@ export function SecurityCenterClient() {
       return;
     }
     setChallengeId(result.data.challengeId);
+    const sandboxIssued = Boolean(result.data.sandboxCode) || result.data.provider === 'sandbox';
     if (result.data.sandboxCode) {
       setSandboxHint(copy.actions.sandboxHint.replace('{code}', result.data.sandboxCode));
     }
-    setActionMsg(copy.actions.codeSent);
+    setActionMsg(sandboxIssued ? copy.actions.codeGeneratedSandbox : copy.actions.codeSent);
   }
 
   async function onVerifyPhoneOtp() {

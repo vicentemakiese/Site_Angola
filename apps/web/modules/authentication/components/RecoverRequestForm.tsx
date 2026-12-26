@@ -52,7 +52,7 @@ export function RecoverRequestForm() {
       redirectTo,
     });
 
-    if (!result.ok && (result.code === 'network' || result.code === 'rate_limited')) {
+    if (!result.ok) {
       setError(result.message);
       setSubmitState('error');
       return;
