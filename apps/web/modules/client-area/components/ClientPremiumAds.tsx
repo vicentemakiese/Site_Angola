@@ -66,9 +66,10 @@ export function ClientPremiumAds() {
 
   return (
     <aside
-      className="flex w-full flex-col gap-3 pb-36 xl:sticky xl:top-4 xl:z-10 xl:max-h-[calc(100dvh-7.5rem)] xl:w-72 xl:shrink-0 xl:self-start xl:overflow-y-auto xl:pb-20"
+      className="flex w-full flex-col gap-3 xl:sticky xl:top-4 xl:z-10 xl:max-h-[calc(100dvh-8rem)] xl:w-72 xl:shrink-0 xl:self-start xl:overflow-y-auto"
       aria-label="Publicidade"
       data-client-premium-ads="true"
+      data-client-kai-safe="true"
     >
       <div className="kuteka-detail-panel px-4 py-3">
         <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Publicidade</p>

@@ -22,7 +22,12 @@ export function ClientNormalAds() {
   if (ads.length === 0) return null;
 
   return (
-    <section className="flex flex-col gap-3" aria-label="Publicidade" data-client-normal-ads="true">
+    <section
+      className="flex flex-col gap-3"
+      aria-label="Publicidade"
+      data-client-normal-ads="true"
+      data-client-kai-safe="true"
+    >
       <div className="kuteka-detail-panel px-4 py-3">
         <p className="text-sm font-semibold text-slate-900">Publicidade</p>
         <p className="mt-1 text-sm text-slate-600">
