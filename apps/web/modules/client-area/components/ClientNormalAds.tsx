@@ -1,19 +1,36 @@
 'use client';
 
-import { DEMO_NORMAL_ADS } from '../lib/ads';
+import { useEffect, useState } from 'react';
+import type { ClientAd } from '../lib/ads';
+import { loadClientAds } from '../lib/ads-client';
 import { ClientAdCard } from './ClientAdCard';
 
 export function ClientNormalAds() {
+  const [ads, setAds] = useState<ClientAd[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadClientAds('normal').then((result) => {
+      if (cancelled) return;
+      setAds(result.ok ? result.data : []);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (ads.length === 0) return null;
+
   return (
     <section className="flex flex-col gap-3" aria-label="Publicidade" data-client-normal-ads="true">
       <div className="kuteka-detail-panel px-4 py-3">
         <p className="text-sm font-semibold text-slate-900">Publicidade</p>
         <p className="mt-1 text-sm text-slate-600">
-          Anúncios normais de empresas. Nesta Beta são demonstrações marcadas e não geram pagamento.
+          Anúncios de empresas com página pública. Sem campanha válida, esta faixa fica vazia.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {DEMO_NORMAL_ADS.map((ad) => (
+        {ads.map((ad) => (
           <ClientAdCard key={ad.id} ad={ad} compact />
         ))}
       </div>
