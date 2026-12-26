@@ -71,6 +71,8 @@ export const segurancaCopyPt = {
   actions: {
     sandboxHint: 'Sandbox: use o código {code}',
     codeSent: 'Código enviado. Introduza os 6 dígitos abaixo.',
+    codeGeneratedSandbox:
+      'Código de teste gerado. Nenhum SMS real foi enviado. Introduza os 6 dígitos abaixo.',
     phoneVerified: 'Telefone verificado com sucesso.',
     sessionRevoked: 'Sessão marcada como terminada.',
   },

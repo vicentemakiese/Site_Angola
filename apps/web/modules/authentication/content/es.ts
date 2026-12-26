@@ -18,6 +18,7 @@ export const authCopyEs: AuthCopy = {
     sessionInvalid: 'Sesión inválida. Entre de nuevo para continuar.',
     mailDeliveryFailed:
       'No fue posible enviar el email de confirmación en este momento. Es posible que la cuenta no se haya creado — inténtelo más tarde o use otro email.',
+    mailRecoveryFailed: 'No fue posible enviar el email de recuperación en este momento.',
     showPassword: 'Mostrar',
     hidePassword: 'Ocultar',
   },
@@ -76,7 +77,7 @@ export const authCopyEs: AuthCopy = {
     title: 'Verifique su email',
     subtitle:
       'Confirme con el código de 6 dígitos o abra el enlace del email de Kuteka. Ambos métodos son válidos.',
-    sentTo: 'Enviado a',
+    sentTo: 'Confirmación pedida para',
     dualHint:
       'Prefiera introducir el código OTP abajo si el enlace no abre en su dispositivo o cliente de correo.',
     otpLabel: 'Código de 6 dígitos',
