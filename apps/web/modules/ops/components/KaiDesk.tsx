@@ -89,16 +89,16 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
   }, [pathname]);
 
   useEffect(() => {
-    const last = recallKaiAsk();
-    if (last) setMemory(last.question);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.dataset.kaiOpen = open ? 'true' : 'false';
     return () => {
       delete document.documentElement.dataset.kaiOpen;
     };
   }, [open]);
+
+  useEffect(() => {
+    const last = recallKaiAsk();
+    if (last) setMemory(last.question);
+  }, []);
 
   function ask(event: FormEvent) {
     event.preventDefault();

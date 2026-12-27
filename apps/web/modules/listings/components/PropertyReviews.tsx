@@ -47,7 +47,13 @@ const SELECT_CORE =
 /**
  * Reputação Airbnb-style — estrelas, média, histórico e respostas.
  */
-export function PropertyReviews({ propertyId }: { propertyId: string }) {
+export function PropertyReviews({
+  propertyId,
+  isDemo = false,
+}: {
+  propertyId: string;
+  isDemo?: boolean;
+}) {
   const { locale } = useLocale();
   const copy = getListingsCopy(locale);
   const reviewsCopy = copy.reviews;
@@ -348,20 +354,27 @@ export function PropertyReviews({ propertyId }: { propertyId: string }) {
                   </div>
                 );
               })}
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href={`/app/contratos/novo?imovel=${encodeURIComponent(propertyId)}`}
-                  className="text-sm font-semibold text-brand-800 underline"
-                >
-                  {reviewsCopy.prepareContract}
-                </Link>
-                <Link
-                  href="/app/contratos"
-                  className="text-sm font-semibold text-slate-700 underline"
-                >
-                  {reviewsCopy.seeContracts}
-                </Link>
-              </div>
+              {isDemo ? (
+                <p className="text-sm text-amber-950">
+                  Demonstração Kuteka. Não é uma oferta real. Não permite reserva, contrato nem
+                  contacto comercial.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={`/app/contratos/novo?imovel=${encodeURIComponent(propertyId)}`}
+                    className="text-sm font-semibold text-brand-800 underline"
+                  >
+                    {reviewsCopy.prepareContract}
+                  </Link>
+                  <Link
+                    href="/app/contratos"
+                    className="text-sm font-semibold text-slate-700 underline"
+                  >
+                    {reviewsCopy.seeContracts}
+                  </Link>
+                </div>
+              )}
               {formError ? (
                 <p className="text-sm text-amber-900" role="alert">
                   {formError}

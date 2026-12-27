@@ -9,6 +9,7 @@ describe('activatePropertySchema', () => {
       purpose: 'rent',
       managementLevel: 'announce_only',
       requestedServices: ['announce'],
+      locationConfirmed: true,
     });
     expect(parsed.requestedServices).toEqual(['announce']);
     expect(parsed.unfinishedIntent).toBe('none');
@@ -22,6 +23,7 @@ describe('activatePropertySchema', () => {
         purpose: 'rent',
         managementLevel: 'announce_only',
         requestedServices: ['announce'],
+        locationConfirmed: true,
       });
       expect(parsed.propertyType).toBe(propertyType);
     }
@@ -35,6 +37,7 @@ describe('activatePropertySchema', () => {
         purpose: 'sale',
         managementLevel: 'announce_only',
         requestedServices: ['announce'],
+        locationConfirmed: true,
       }),
     ).toThrow();
   });
@@ -48,6 +51,18 @@ describe('activatePropertySchema', () => {
       requestedServices: ['construction_finish'],
       constructionStatus: 'partial',
       unfinishedIntent: 'none',
+      locationConfirmed: true,
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it('requires the partner to confirm location before save', () => {
+    const result = activatePropertySchema.safeParse({
+      title: 'Residência Maianga',
+      propertyType: 'apartment',
+      purpose: 'rent',
+      managementLevel: 'announce_only',
+      requestedServices: ['announce'],
     });
     expect(result.success).toBe(false);
   });
@@ -59,6 +74,7 @@ describe('activatePropertySchema', () => {
       purpose: 'rent',
       managementLevel: 'announce_only',
       requestedServices: ['announce'],
+      locationConfirmed: true,
       suites: 2,
       parkingSpaces: 1,
       furnished: true,

@@ -576,6 +576,7 @@ export function ActivatePropertyForm() {
         latitude: parseNum(latitude),
         longitude: parseNum(longitude),
         locationExact,
+        locationConfirmed,
         hasPipedWater,
         hasElectricity,
         hasGenerator,

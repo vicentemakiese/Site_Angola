@@ -142,6 +142,7 @@ html[data-kai-open='true'] [data-client-kai-safe='true'] {
 html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
   right: auto;
   left: 1rem;
+  z-index: 40;
 }
 
 @media (min-width: 768px) {
@@ -161,6 +162,33 @@ html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
     padding-right: 0;
     padding-bottom: 1.5rem;
     scroll-padding-bottom: 1.5rem;
+  }
+}
+
+/* On small screens the open KAI desk must not cover client ads. */
+@media (max-width: 1279px) {
+  html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+    bottom: 5.75rem;
+  }
+
+  [data-client-premium-ads='true'] {
+    padding-bottom: 7.5rem;
+  }
+
+  html[data-kai-open='true']:has([data-client-premium-ads='true']) [data-kai-root='true'] #kai-desk {
+    max-height: min(28vh, 12rem);
+    overflow-y: auto;
+  }
+
+  html[data-kai-open='true']:has([data-client-premium-ads='true']) [data-client-premium-ads='true'] {
+    padding-bottom: 1rem;
+    scroll-margin-top: 16rem;
+  }
+
+  html[data-kai-open='true']:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+    top: 4.75rem;
+    bottom: auto;
+    z-index: 45;
   }
 }
 

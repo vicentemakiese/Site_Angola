@@ -375,7 +375,7 @@ export async function listDemoPublications(): Promise<HousingPropertyRow[]> {
       .eq('status', 'active')
       .is('deleted_at', null)
       .order('code', { ascending: true })
-      .limit(8);
+      .limit(5);
     if (error || !data) return [];
     return data as unknown as HousingPropertyRow[];
   } catch {

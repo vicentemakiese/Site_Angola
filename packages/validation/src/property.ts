@@ -193,6 +193,7 @@ export const activatePropertySchema = z
       .optional()
       .nullable(),
     locationExact: z.boolean().optional().nullable(),
+    locationConfirmed: z.boolean().optional(),
     hasPipedWater: optionalBool,
     hasElectricity: optionalBool,
     hasGenerator: optionalBool,
@@ -223,6 +224,13 @@ export const activatePropertySchema = z
         code: z.ZodIssueCode.custom,
         message: 'Indique a intenção para o imóvel inacabado.',
         path: ['unfinishedIntent'],
+      });
+    }
+    if (data.locationConfirmed !== true) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Confirme a localização antes de guardar ou publicar.',
+        path: ['locationConfirmed'],
       });
     }
   });

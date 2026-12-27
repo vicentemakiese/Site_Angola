@@ -222,6 +222,9 @@ export async function activateProperty(
   if (!parsed.success) {
     return { ok: false, message: parsed.error.issues[0]?.message ?? copy.saveError };
   }
+  if (parsed.data.locationConfirmed !== true) {
+    return { ok: false, message: 'Confirme a localização antes de guardar ou publicar.' };
+  }
   const gate = await openingAllows('publications_open');
   if (!gate.ok) return gate;
 

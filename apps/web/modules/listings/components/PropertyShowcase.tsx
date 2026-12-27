@@ -63,8 +63,8 @@ export function PropertyShowcase({
         gallery={gallery}
         onSelect={onSelectMedia}
       />
-      <PropertySocialPanel propertyId={row.id} propertyTitle={row.title} />
-      <PropertyReviews propertyId={row.id} />
+      <PropertySocialPanel propertyId={row.id} propertyTitle={row.title} isDemo={row.is_demo} />
+      <PropertyReviews propertyId={row.id} isDemo={row.is_demo} />
       <PropertyPublicationActions
         propertyId={row.id}
         ownerId={row.owner_id}
