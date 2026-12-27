@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   PREMIUM_AD_ROTATION_MS_DEFAULT,
+  fillAdSlots,
   nextSlotIndex,
   readPremiumRotationMs,
   type ClientAd,
@@ -30,7 +31,7 @@ export function ClientPremiumAds() {
     let cancelled = false;
     void loadClientAds('premium').then((result) => {
       if (cancelled) return;
-      setAds(result.ok ? result.data : []);
+      setAds(fillAdSlots(result.ok ? result.data : [], 2));
       setSlotA(0);
       setSlotB(1);
       setReady(true);
@@ -41,7 +42,7 @@ export function ClientPremiumAds() {
   }, []);
 
   useEffect(() => {
-    if (ads.length < 2) return;
+    if (ads.length <= 2) return;
     const timer = window.setInterval(() => {
       setSlotA((current) => nextSlotIndex(current, ads.length, slotBRef.current % ads.length));
     }, rotationMs);
@@ -49,24 +50,38 @@ export function ClientPremiumAds() {
   }, [ads.length, rotationMs]);
 
   useEffect(() => {
-    if (ads.length < 2) return;
+    if (ads.length <= 2) return;
     const timer = window.setInterval(() => {
       setSlotB((current) => nextSlotIndex(current, ads.length, slotARef.current % ads.length));
     }, rotationMs + 1_000);
     return () => window.clearInterval(timer);
   }, [ads.length, rotationMs]);
 
-  if (!ready || ads.length === 0) return null;
+  const visibleAds = fillAdSlots(ads, 2);
+  if (!ready) {
+    return (
+      <aside
+        className="flex w-full flex-col gap-3 xl:sticky xl:top-4 xl:z-10 xl:w-72 xl:shrink-0 xl:self-start"
+        aria-label="Publicidade"
+        data-client-premium-ads="true"
+        data-client-kai-safe="true"
+      >
+        <div className="kuteka-detail-panel px-4 py-3">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Publicidade</p>
+        </div>
+      </aside>
+    );
+  }
 
-  const first = ads[slotA % ads.length] ?? ads[0];
-  let second = ads.length > 1 ? (ads[slotB % ads.length] ?? ads[1] ?? null) : null;
-  if (first && second && first.id === second.id && ads.length > 1) {
-    second = ads[(slotA + 1) % ads.length] ?? null;
+  const first = visibleAds[slotA % visibleAds.length] ?? visibleAds[0];
+  let second = visibleAds.length > 1 ? (visibleAds[slotB % visibleAds.length] ?? visibleAds[1] ?? null) : null;
+  if (first && second && first.id === second.id && visibleAds.length > 1) {
+    second = visibleAds[(slotA + 1) % visibleAds.length] ?? null;
   }
 
   return (
     <aside
-      className="flex w-full flex-col gap-3 xl:sticky xl:top-4 xl:z-10 xl:max-h-[calc(100dvh-8rem)] xl:w-72 xl:shrink-0 xl:self-start xl:overflow-y-auto"
+      className="flex w-full flex-col gap-3 xl:sticky xl:top-4 xl:z-10 xl:max-h-[calc(100dvh-6.5rem)] xl:w-72 xl:shrink-0 xl:self-start xl:overflow-y-auto"
       aria-label="Publicidade"
       data-client-premium-ads="true"
       data-client-kai-safe="true"
@@ -74,7 +89,8 @@ export function ClientPremiumAds() {
       <div className="kuteka-detail-panel px-4 py-3">
         <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Publicidade</p>
         <p className="mt-1 text-xs text-slate-600">
-          Campanhas activas de empresas. Cada anúncio abre a página pública da empresa.
+          Dois espaços visíveis. Campanhas reais abrem a página da empresa. Sem campanhas
+          suficientes, a Kuteka mostra publicidade institucional.
         </p>
       </div>
       <div className="flex flex-col gap-3" data-client-ad-slots="true">

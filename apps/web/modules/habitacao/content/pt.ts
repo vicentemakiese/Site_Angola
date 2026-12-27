@@ -46,6 +46,8 @@ export const habitacaoCopyPt = {
   photoAriaTemplate: 'Fotografia: {title}',
   detail: {
     inactiveHint: 'Este anúncio pode já não estar activo.',
+    demoNotice:
+      'Demonstração Kuteka. Não é uma oferta real. Não permite reserva, contrato nem contacto comercial.',
     prepareContract: 'Preparar contrato',
     nextTitle: 'Continuar o percurso',
     stepAgent: 'Agente acompanha',

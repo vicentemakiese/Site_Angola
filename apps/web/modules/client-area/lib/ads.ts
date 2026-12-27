@@ -44,6 +44,39 @@ export const COMPANY_PUBLIC_PATH = '/app/servicos/ficha';
 export const DEFAULT_AD_IMAGE = '/images/hero.jpg';
 export const DEFAULT_CAMPAIGN_PRIORITY = 100;
 
+/** Institutional Kuteka ads used only to fill empty slots. No invented companies. */
+export const KUTEKA_INSTITUTIONAL_ADS: ClientAd[] = [
+  {
+    id: 'kuteka-institutional-ajuda',
+    kind: 'institutional',
+    company: 'Kuteka',
+    companyId: '',
+    message:
+      'Património, confiança e habitação. A Kuteka acompanha o processo, sem cobrança real nesta Beta.',
+    href: '/app/ajuda',
+    image: DEFAULT_AD_IMAGE,
+    demo: false,
+    priority: 900,
+    active: true,
+    startsAt: null,
+    endsAt: null,
+  },
+  {
+    id: 'kuteka-institutional-servicos',
+    kind: 'institutional',
+    company: 'Kuteka',
+    companyId: '',
+    message: 'O centro mostra anúncios, património e serviços da Kuteka.',
+    href: '/app/servicos',
+    image: DEFAULT_AD_IMAGE,
+    demo: false,
+    priority: 910,
+    active: true,
+    startsAt: null,
+    endsAt: null,
+  },
+];
+
 const COMPANY_ID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -191,8 +224,19 @@ export function adsFromCampaigns(
   });
 }
 
+export function fillAdSlots(campaignAds: ClientAd[], minimum = 2): ClientAd[] {
+  const filled = [...campaignAds];
+  for (const institutional of KUTEKA_INSTITUTIONAL_ADS) {
+    if (filled.length >= minimum) break;
+    if (filled.some((ad) => ad.id === institutional.id)) continue;
+    filled.push(institutional);
+  }
+  return filled;
+}
+
 export function visiblePremiumSlots(ads: ClientAd[]): [ClientAd | null, ClientAd | null] {
-  return [ads[0] ?? null, ads[1] ?? null];
+  const filled = fillAdSlots(ads, 2);
+  return [filled[0] ?? null, filled[1] ?? null];
 }
 
 export function nextSlotIndex(current: number, count: number, blocked: number | null): number {

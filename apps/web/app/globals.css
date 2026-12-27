@@ -131,85 +131,36 @@ body {
 
 /* Client ads stay clear of the KAI bubble, open desk, and mobile nav. */
 [data-client-kai-safe='true'] {
-  padding-right: 5.75rem;
-  padding-bottom: 8.5rem;
+  padding-bottom: 6.5rem;
 }
 
 html[data-kai-open='true'] [data-client-kai-safe='true'] {
-  padding-bottom: min(36rem, 78dvh);
+  padding-bottom: 8.5rem;
 }
 
-@media (max-width: 1279px) {
-  html[data-kai-open='true']:has([data-client-premium-ads='true']) .kuteka-app-scroll {
-    scroll-padding-top: 0.5rem;
-    scroll-padding-bottom: 14.5rem;
-  }
+/* Keep KAI off the client ads column. Other roles keep the default corner. */
+html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+  right: auto;
+  left: 1rem;
+}
 
-  html[data-kai-open='true']:has([data-client-premium-ads='true']) #kai-desk {
-    max-height: 7.25rem;
-    overflow-y: auto;
+@media (min-width: 768px) {
+  html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+    left: 17.5rem;
   }
+}
 
-  html[data-kai-open='true'] [data-client-premium-ads='true'] {
-    position: fixed;
-    top: 6.25rem;
-    left: 1rem;
-    right: 1rem;
-    z-index: 25;
-    max-height: calc(100dvh - 22.5rem);
-    overflow-y: auto;
-    padding-bottom: 0.5rem;
-  }
-
-  html[data-kai-open='true'] [data-client-premium-ads='true'] article {
-    background: #ffffff;
-  }
-
-  html[data-kai-open='true'] [data-client-premium-ads='true'] > div:first-child {
-    display: none;
-  }
-
-  html[data-kai-open='true'] [data-client-ad-slot] {
-    scroll-margin-bottom: 14.5rem;
-  }
-
-  html[data-kai-open='true'] [data-client-ad-slot] article > div:first-child {
-    aspect-ratio: auto;
-    height: 3.5rem;
-  }
-
-  html[data-kai-open='true'] [data-client-ad-slot] article > div:last-child {
-    gap: 0.25rem;
-    padding: 0.65rem 0.85rem;
-  }
-
-  html[data-kai-open='true'] [data-client-premium-ads='true'] [data-client-ad-slots='true'] {
-    gap: 0.5rem;
-  }
-
-  html[data-kai-open='true'] [data-client-kai-safe='true'] {
-    padding-bottom: 14.5rem;
+@media (min-width: 1024px) {
+  html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+    left: 19.5rem;
   }
 }
 
 @media (min-width: 1280px) {
-  [data-client-three-column='true']:has([data-client-premium-ads='true']) {
-    padding-right: 6.5rem;
-  }
-
-  html[data-kai-open='true']
-    [data-client-three-column='true']:has([data-client-premium-ads='true']) {
-    padding-right: 24rem;
-  }
-
   [data-client-premium-ads='true'] {
     padding-right: 0;
     padding-bottom: 1.5rem;
     scroll-padding-bottom: 1.5rem;
-  }
-
-  html[data-kai-open='true'] [data-client-premium-ads='true'] {
-    padding-bottom: 1.5rem;
   }
 }
 

@@ -1019,6 +1019,10 @@ export function ActivatePropertyForm() {
                 />
               </div>
             </div>
+            <p className="text-sm text-slate-600">
+              A localização do aparelho só é usada se autorizar no browser. A Kuteka não inventa
+              moradas nem coordenadas. Confirme os campos antes de guardar.
+            </p>
             <Button
               type="button"
               variant="secondary"

@@ -3,6 +3,7 @@
 import { createBrowserClient } from '@/lib/supabase/client';
 import {
   adsFromCampaigns,
+  fillAdSlots,
   type ClientAd,
   type ClientAdCampaignSource,
   type ClientAdCompanySource,
@@ -32,10 +33,10 @@ export async function loadClientAds(
     ]);
 
     if (campaignsRes.error) {
-      return { ok: false, message: campaignsRes.error.message };
+      return { ok: true, data: fillAdSlots([], placement === 'premium' ? 2 : 1) };
     }
     if (providersRes.error) {
-      return { ok: false, message: providersRes.error.message };
+      return { ok: true, data: fillAdSlots([], placement === 'premium' ? 2 : 1) };
     }
 
     const campaigns: ClientAdCampaignSource[] = (campaignsRes.data ?? []).map((row) => ({
@@ -52,16 +53,14 @@ export async function loadClientAds(
 
     return {
       ok: true,
-      data: adsFromCampaigns(
-        campaigns,
-        (providersRes.data ?? []) as ClientAdCompanySource[],
-        { placement },
+      data: fillAdSlots(
+        adsFromCampaigns(campaigns, (providersRes.data ?? []) as ClientAdCompanySource[], {
+          placement,
+        }),
+        placement === 'premium' ? 2 : 1,
       ),
     };
-  } catch (error) {
-    return {
-      ok: false,
-      message: error instanceof Error ? error.message : 'Não foi possível carregar a publicidade.',
-    };
+  } catch {
+    return { ok: true, data: fillAdSlots([], placement === 'premium' ? 2 : 1) };
   }
 }

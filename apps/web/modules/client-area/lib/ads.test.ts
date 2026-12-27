@@ -4,7 +4,9 @@ import {
   campaignCompanyId,
   clampPremiumRotationMs,
   companyPublicHref,
+  fillAdSlots,
   isCampaignCurrentlyValid,
+  KUTEKA_INSTITUTIONAL_ADS,
   nextSlotIndex,
   visiblePremiumSlots,
   type ClientAdCampaignSource,
@@ -146,8 +148,12 @@ describe('client ads', () => {
 
     expect(ads.map((ad) => ad.id)).toEqual(['high', 'low']);
     expect(visiblePremiumSlots(ads)).toEqual([ads[0], ads[1]]);
-    expect(visiblePremiumSlots(ads.slice(0, 1))).toEqual([ads[0], null]);
-    expect(visiblePremiumSlots([])).toEqual([null, null]);
+    expect(visiblePremiumSlots(ads.slice(0, 1))).toEqual([ads[0], KUTEKA_INSTITUTIONAL_ADS[0]]);
+    expect(visiblePremiumSlots([])).toEqual([
+      KUTEKA_INSTITUTIONAL_ADS[0],
+      KUTEKA_INSTITUTIONAL_ADS[1],
+    ]);
+    expect(fillAdSlots(ads, 2)).toEqual(ads);
   });
 
   it('rotates a slot without inventing a second campaign', () => {

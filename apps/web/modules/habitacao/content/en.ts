@@ -49,6 +49,8 @@ export const habitacaoCopyEn: HabitacaoCopy = {
   photoAriaTemplate: 'Photo: {title}',
   detail: {
     inactiveHint: 'This listing may no longer be active.',
+    demoNotice:
+      'Kuteka demonstration. This is not a real offer. Reservation, contract and commercial contact are disabled.',
     prepareContract: 'Prepare contract',
     nextTitle: 'Continue the journey',
     stepAgent: 'Agent follows up',

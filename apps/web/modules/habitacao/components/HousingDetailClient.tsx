@@ -184,6 +184,11 @@ export function HousingDetailClient({ id }: { id: string }) {
                 }
               />
 
+              {row.is_demo ? (
+                <div className="rounded-kuteka border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                  {copy.detail.demoNotice}
+                </div>
+              ) : null}
               {message ? (
                 <div className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
                   {message}
@@ -242,7 +247,7 @@ export function HousingDetailClient({ id }: { id: string }) {
                   >
                     {copy.goTrust}
                   </Link>
-                  {canContracts ? (
+                  {canContracts && !row.is_demo ? (
                     <Link
                       href="/app/contratos"
                       className={cn(buttonVariants({ variant: 'secondary' }))}
@@ -262,11 +267,13 @@ export function HousingDetailClient({ id }: { id: string }) {
                 {canExplore && row && shouldOfferAvailabilityNotify(row) ? (
                   <NotifyAvailabilityButton propertyId={id} />
                 ) : null}
-                <MessagePropertyOwnerButton
-                  propertyId={id}
-                  ownerId={row.owner_id}
-                  propertyTitle={row.title}
-                />
+                {!row.is_demo ? (
+                  <MessagePropertyOwnerButton
+                    propertyId={id}
+                    ownerId={row.owner_id}
+                    propertyTitle={row.title}
+                  />
+                ) : null}
               </div>
 
               <ExperiencePulse pagePath="/app/habitacao/detalhe" context={{ propertyId: id }} />
@@ -276,7 +283,7 @@ export function HousingDetailClient({ id }: { id: string }) {
                   ...(canAgent
                     ? [{ href: '/app/agente', label: copy.detail.stepAgent, primary: true }]
                     : []),
-                  ...(canContracts
+                  ...(canContracts && !row.is_demo
                     ? [{ href: '/app/contratos', label: copy.detail.stepContract }]
                     : []),
                   { href: '/app/confianca', label: copy.detail.stepTrust },

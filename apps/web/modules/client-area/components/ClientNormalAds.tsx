@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { ClientAd } from '../lib/ads';
+import { fillAdSlots, type ClientAd } from '../lib/ads';
 import { loadClientAds } from '../lib/ads-client';
 import { ClientAdCard } from './ClientAdCard';
 
@@ -12,7 +12,7 @@ export function ClientNormalAds() {
     let cancelled = false;
     void loadClientAds('normal').then((result) => {
       if (cancelled) return;
-      setAds(result.ok ? result.data : []);
+      setAds(fillAdSlots(result.ok ? result.data : [], 1));
     });
     return () => {
       cancelled = true;
@@ -31,7 +31,8 @@ export function ClientNormalAds() {
       <div className="kuteka-detail-panel px-4 py-3">
         <p className="text-sm font-semibold text-slate-900">Publicidade</p>
         <p className="mt-1 text-sm text-slate-600">
-          Anúncios de empresas com página pública. Sem campanha válida, esta faixa fica vazia.
+          Anúncios de empresas com página pública. Sem campanha válida, a Kuteka mostra publicidade
+          institucional.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
