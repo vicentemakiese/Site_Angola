@@ -1,5 +1,5 @@
 /* Kuteka PWA service worker — static assets only. Private data stays on the network. */
-const CACHE = 'kuteka-static-v2';
+const CACHE = 'kuteka-static-v3';
 const STATIC_PREFIXES = [
   '/_next/static/',
   '/icons/',
