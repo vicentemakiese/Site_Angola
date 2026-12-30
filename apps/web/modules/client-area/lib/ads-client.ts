@@ -34,7 +34,9 @@ export async function loadClientAds(
         .eq('is_demo', false),
     ]);
 
-    const campaigns: ClientAdCampaignSource[] = (campaignsRes.error ? [] : campaignsRes.data ?? []).map((row) => ({
+    const campaigns: ClientAdCampaignSource[] = (
+      campaignsRes.error ? [] : (campaignsRes.data ?? [])
+    ).map((row) => ({
       id: String(row.id),
       code: (row.code as string | null) ?? null,
       name: String(row.name ?? ''),
@@ -46,7 +48,9 @@ export async function loadClientAds(
       metadata: asMetadata(row.metadata),
     }));
 
-    const companies = (providersRes.error ? [] : providersRes.data ?? []) as ClientAdCompanySource[];
+    const companies = (
+      providersRes.error ? [] : (providersRes.data ?? [])
+    ) as ClientAdCompanySource[];
     const campaignAds = adsFromCampaigns(campaigns, companies, { placement });
     const providerAds =
       placement === 'premium'

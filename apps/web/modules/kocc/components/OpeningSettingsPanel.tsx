@@ -8,9 +8,9 @@ export function OpeningSettingsPanel() {
   const { session } = useAppSession();
   const canRegulate = Boolean(
     session?.permissions.includes('finance.manage') ||
-      session?.permissions.includes('founder.manage') ||
-      session?.permissions.includes('admin.panel') ||
-      session?.roles.includes('accountant'),
+    session?.permissions.includes('founder.manage') ||
+    session?.permissions.includes('admin.panel') ||
+    session?.roles.includes('accountant'),
   );
   const canOpenPayments = Boolean(session?.permissions.includes('payments.manage'));
   const [rows, setRows] = useState<OpeningRow[]>([]);

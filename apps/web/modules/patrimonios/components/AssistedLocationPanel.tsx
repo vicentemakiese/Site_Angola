@@ -78,7 +78,10 @@ export function AssistedLocationPanel({ value, onChange }: AssistedLocationPanel
   }
 
   return (
-    <section className="flex flex-col gap-4 rounded-kuteka border border-amber-200 bg-amber-50/60 p-4" data-assisted-location="true">
+    <section
+      className="flex flex-col gap-4 rounded-kuteka border border-amber-200 bg-amber-50/60 p-4"
+      data-assisted-location="true"
+    >
       <div>
         <h4 className="text-sm font-semibold text-slate-900">Localização assistida</h4>
         <p className="mt-1 text-sm text-slate-700">
@@ -97,11 +100,20 @@ export function AssistedLocationPanel({ value, onChange }: AssistedLocationPanel
           placeholder="Exemplo: Talatona, Belas"
         />
       </div>
-      <Button type="button" variant="secondary" className="w-fit" disabled={busy} onClick={() => void askMap()}>
+      <Button
+        type="button"
+        variant="secondary"
+        className="w-fit"
+        disabled={busy}
+        onClick={() => void askMap()}
+      >
         {busy ? 'A consultar o mapa…' : 'Pedir ajuda à KAI e ao mapa'}
       </Button>
       {kaiReply ? (
-        <p className="rounded-md border border-amber-200 bg-white px-3 py-2 text-sm text-slate-800" data-kai-location-reply="true">
+        <p
+          className="rounded-md border border-amber-200 bg-white px-3 py-2 text-sm text-slate-800"
+          data-kai-location-reply="true"
+        >
           KAI: {kaiReply}
         </p>
       ) : null}

@@ -13,7 +13,11 @@ const LINKS = [
 
 export function ClientServicesStrip() {
   return (
-    <section className="kuteka-detail-panel p-4" aria-label="Serviços e imóveis" data-client-services="true">
+    <section
+      className="kuteka-detail-panel p-4"
+      aria-label="Serviços e imóveis"
+      data-client-services="true"
+    >
       <p className="text-sm font-semibold text-slate-900">Imóveis e serviços</p>
       <p className="mt-1 text-sm text-slate-600">
         O centro mostra anúncios, património e serviços da Kuteka.

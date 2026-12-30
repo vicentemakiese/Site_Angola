@@ -77,8 +77,7 @@ export const KUTEKA_INSTITUTIONAL_ADS: ClientAd[] = [
   },
 ];
 
-const COMPANY_ID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const COMPANY_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const COMPANY_ID_KEYS = [
   'provider_id',
@@ -161,7 +160,10 @@ export function isCampaignCurrentlyValid(
   return true;
 }
 
-function shortDescription(campaign: ClientAdCampaignSource, company: ClientAdCompanySource): string {
+function shortDescription(
+  campaign: ClientAdCampaignSource,
+  company: ClientAdCompanySource,
+): string {
   const fromCampaign = campaign.description?.trim();
   if (fromCampaign) return fromCampaign;
   const fromCompany = company.description?.trim();

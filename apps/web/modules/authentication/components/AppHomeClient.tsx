@@ -129,7 +129,10 @@ export function AppHomeClient() {
             <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
             <Link
               href="/app/ajuda"
-              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3 inline-flex')}
+              className={cn(
+                buttonVariants({ variant: 'secondary', size: 'sm' }),
+                'mt-3 inline-flex',
+              )}
             >
               {copy.app.betaWelcomeCta}
             </Link>
