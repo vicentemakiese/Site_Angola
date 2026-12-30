@@ -23,9 +23,7 @@ export function inFeedAdAfterOrganicCount(organicListingCount: number): boolean 
   return (organicListingCount - IN_FEED_AD_FIRST_AFTER) % IN_FEED_AD_THEN_EVERY === 0;
 }
 
-export function inFeedAdPlacement(args: {
-  organicListingCount: number;
-}): InFeedAdPlacement | null {
+export function inFeedAdPlacement(args: { organicListingCount: number }): InFeedAdPlacement | null {
   return inFeedAdAfterOrganicCount(args.organicListingCount) ? 'cadence' : null;
 }
 
@@ -38,11 +36,7 @@ export function inFeedAdOrganicPositions(listingCount: number): number[] {
 }
 
 /** Round-robin across active campaigns. A single campaign may repeat. */
-export function adIndexForFeedSlot(
-  slotIndex: number,
-  adCount: number,
-  rotationSlot = 0,
-): number {
+export function adIndexForFeedSlot(slotIndex: number, adCount: number, rotationSlot = 0): number {
   if (adCount <= 0) return 0;
   if (adCount === 1) return 0;
   const safeSlot = Number.isFinite(slotIndex) ? Math.max(0, Math.floor(slotIndex)) : 0;
