@@ -14,6 +14,7 @@ type ClientPremiumAdsValue = {
   ready: boolean;
   current: ClientAd | null;
   ads: ClientAd[];
+  slot: number;
 };
 
 const ClientPremiumAdsContext = createContext<ClientPremiumAdsValue | null>(null);
@@ -56,6 +57,7 @@ export function ClientPremiumAdsProvider({ children }: { children: ReactNode }) 
       ready,
       current,
       ads: visibleAds,
+      slot,
     };
   }, [ads, ready, slot]);
 
@@ -70,6 +72,7 @@ export function useClientPremiumAd(): ClientPremiumAdsValue {
       ready: false,
       current: null,
       ads: [],
+      slot: 0,
     }
   );
 }

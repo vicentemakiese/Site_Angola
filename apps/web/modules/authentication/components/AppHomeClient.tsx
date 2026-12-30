@@ -19,7 +19,6 @@ import { getAuthCopy } from '../content';
 import { trackBetaFeature } from '@/modules/kocc/services/kocc-client';
 import { useAppSession } from './app-session';
 import { ClientHomeQuickActions } from '@/modules/client-area/components/ClientHomeQuickActions';
-import { ClientPremiumAds } from '@/modules/client-area/components/ClientPremiumAds';
 
 /**
  * /app home — experience cockpit driven by the official role operating matrix.
@@ -124,14 +123,7 @@ export function AppHomeClient() {
         )}
       </header>
 
-      {clientHome && showFeed ? (
-        <>
-          <div className="xl:hidden" data-client-premium-phone="true">
-            <ClientPremiumAds compact />
-          </div>
-          <PlatformFeed canExplore={canHousing} />
-        </>
-      ) : null}
+      {clientHome && showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
 
       {clientHome ? null : (
         <>

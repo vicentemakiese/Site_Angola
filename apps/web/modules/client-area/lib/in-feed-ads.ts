@@ -1,32 +1,51 @@
 /**
- * UX placement of the existing rotating Premium slot inside the Client feed.
- * This is not a commercial frequency. Duration, charging, and rotation stay
- * on the current Premium rules; the Founder still owns any official spacing.
+ * UX placement of the existing Premium slot inside the Client feed.
+ * This is not a commercial frequency, campaign duration, or impression billing.
+ * Duration, charging, and the 90-second display rotation stay on the current
+ * Premium rules; the Founder still owns any official commercial spacing.
  *
- * Landmarks already used by the feed:
- * - after the existing mid-page marker (listing index 5 when a page has more than 7)
- * - last listing of a short first page, so a short inventory still shows the slot
- * - first listing of later pages
+ * Mobile / below the desktop rail:
+ * - first ad after 2 organic listings
+ * - then an ad after every 4 further organic listings
+ * - short inventories get one intermediate ad, never an extra card only at the end
  *
- * The first sponsored card on phones sits above the feed; desktop keeps the
- * existing right-rail card. Both reuse the same rotation.
+ * Desktop keeps the reserved right rail and does not repeat the ad in the inventory.
  */
-export type InFeedAdPlacement = 'mid' | 'page';
+export type InFeedAdPlacement = 'cadence';
+
+export const IN_FEED_AD_FIRST_AFTER = 2;
+export const IN_FEED_AD_THEN_EVERY = 4;
+
+export function inFeedAdAfterOrganicCount(organicListingCount: number): boolean {
+  if (!Number.isFinite(organicListingCount) || organicListingCount < IN_FEED_AD_FIRST_AFTER) {
+    return false;
+  }
+  return (organicListingCount - IN_FEED_AD_FIRST_AFTER) % IN_FEED_AD_THEN_EVERY === 0;
+}
 
 export function inFeedAdPlacement(args: {
-  pageIndex: number;
-  listingIndex: number;
-  listingsInPage: number;
+  organicListingCount: number;
 }): InFeedAdPlacement | null {
-  if (args.listingIndex === 5 && args.listingsInPage > 7) return 'mid';
-  if (
-    args.pageIndex === 0 &&
-    args.listingsInPage > 0 &&
-    args.listingsInPage <= 7 &&
-    args.listingIndex === args.listingsInPage - 1
-  ) {
-    return 'page';
+  return inFeedAdAfterOrganicCount(args.organicListingCount) ? 'cadence' : null;
+}
+
+export function inFeedAdOrganicPositions(listingCount: number): number[] {
+  const positions: number[] = [];
+  for (let count = 1; count <= listingCount; count += 1) {
+    if (inFeedAdAfterOrganicCount(count)) positions.push(count);
   }
-  if (args.pageIndex > 0 && args.listingIndex === 0) return 'page';
-  return null;
+  return positions;
+}
+
+/** Round-robin across active campaigns. A single campaign may repeat. */
+export function adIndexForFeedSlot(
+  slotIndex: number,
+  adCount: number,
+  rotationSlot = 0,
+): number {
+  if (adCount <= 0) return 0;
+  if (adCount === 1) return 0;
+  const safeSlot = Number.isFinite(slotIndex) ? Math.max(0, Math.floor(slotIndex)) : 0;
+  const safeRotation = Number.isFinite(rotationSlot) ? Math.max(0, Math.floor(rotationSlot)) : 0;
+  return (safeRotation + safeSlot) % adCount;
 }

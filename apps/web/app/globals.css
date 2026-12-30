@@ -223,12 +223,10 @@ html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
     padding-right: 3.75rem;
   }
 
-  html:has([data-client-home='true']) [data-client-premium-phone='true'] article,
   html:has([data-client-home='true']) [data-client-in-feed-ad] article {
     padding-right: 0;
   }
 
-  html:has([data-client-home='true']) [data-client-premium-phone='true'] .p-4,
   html:has([data-client-home='true']) [data-client-in-feed-ad] .p-4 {
     padding-right: 4.25rem;
   }

@@ -234,48 +234,50 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
 
       {items.length ? (
         <div className="flex flex-col gap-4" role="feed" aria-busy={loadingMore || undefined}>
-          {items.map((item) => {
-            if (item.kind === 'marker') {
+          {(() => {
+            let organicListingCount = 0;
+            let inFeedSlotCount = 0;
+            return items.map((item) => {
+              if (item.kind === 'marker') {
+                return (
+                  <FeedMarker
+                    key={item.key}
+                    title={item.theme.title}
+                    hint={item.theme.hint}
+                    badge={item.theme.badge}
+                  />
+                );
+              }
+              if (item.kind === 'link-card') {
+                return (
+                  <FeedLinkCard
+                    key={item.key}
+                    title={item.title}
+                    hint={item.hint}
+                    href={item.href}
+                    cta={item.cta}
+                  />
+                );
+              }
+              organicListingCount += 1;
+              const placement =
+                mode === 'client' ? inFeedAdPlacement({ organicListingCount }) : null;
+              const slotIndex = placement ? inFeedSlotCount++ : 0;
               return (
-                <FeedMarker
-                  key={item.key}
-                  title={item.theme.title}
-                  hint={item.theme.hint}
-                  badge={item.theme.badge}
-                />
+                <Fragment key={item.key}>
+                  <FeedListing
+                    item={item}
+                    onRetireDemo={
+                      canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined
+                    }
+                  />
+                  {placement ? (
+                    <ClientInFeedAd placement={placement} slotIndex={slotIndex} />
+                  ) : null}
+                </Fragment>
               );
-            }
-            if (item.kind === 'link-card') {
-              return (
-                <FeedLinkCard
-                  key={item.key}
-                  title={item.title}
-                  hint={item.hint}
-                  href={item.href}
-                  cta={item.cta}
-                />
-              );
-            }
-            const placement =
-              mode === 'client'
-                ? inFeedAdPlacement({
-                    pageIndex: item.pageIndex,
-                    listingIndex: item.listingIndex,
-                    listingsInPage: item.listingsInPage,
-                  })
-                : null;
-            return (
-              <Fragment key={item.key}>
-                <FeedListing
-                  item={item}
-                  onRetireDemo={
-                    canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined
-                  }
-                />
-                {placement ? <ClientInFeedAd placement={placement} /> : null}
-              </Fragment>
-            );
-          })}
+            });
+          })()}
 
           <div ref={sentinelRef} className="h-8 w-full" aria-hidden />
 
