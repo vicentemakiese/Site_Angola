@@ -18,9 +18,8 @@ import {
 import { getAuthCopy } from '../content';
 import { trackBetaFeature } from '@/modules/kocc/services/kocc-client';
 import { useAppSession } from './app-session';
-import { ClientNormalAds } from '@/modules/client-area/components/ClientNormalAds';
-import { ClientServicesStrip } from '@/modules/client-area/components/ClientServicesStrip';
-import { ClosedHomePanel } from '@/modules/shell/components/ClosedHomePanel';
+import { ClientHomeQuickActions } from '@/modules/client-area/components/ClientHomeQuickActions';
+import { ClientPremiumAds } from '@/modules/client-area/components/ClientPremiumAds';
 
 /**
  * /app home — experience cockpit driven by the official role operating matrix.
@@ -93,7 +92,9 @@ export function AppHomeClient() {
   const clientHome = ready && mode === 'client';
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" data-client-home={clientHome ? 'true' : undefined}>
+      {clientHome ? <ClientHomeQuickActions /> : null}
+
       <header className="kuteka-detail-panel flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="kuteka-detail-eyebrow">{modeBadgeLabel(mode, locale)}</p>
@@ -102,55 +103,37 @@ export function AppHomeClient() {
           </h1>
           {clientHome ? null : <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {profile.homeCtas.map((cta) => (
-            <Link
-              key={`${cta.href}-${cta.labelKey}`}
-              href={cta.href}
-              className={cn(
-                buttonVariants({
-                  variant: cta.primary ? 'primary' : 'secondary',
-                  size: 'sm',
-                }),
-                'w-fit',
-              )}
-            >
-              {ROLE_HOME_CTA_LABELS_PT[cta.labelKey]}
-            </Link>
-          ))}
-        </div>
+        {clientHome ? null : (
+          <div className="flex flex-wrap gap-2">
+            {profile.homeCtas.map((cta) => (
+              <Link
+                key={`${cta.href}-${cta.labelKey}`}
+                href={cta.href}
+                className={cn(
+                  buttonVariants({
+                    variant: cta.primary ? 'primary' : 'secondary',
+                    size: 'sm',
+                  }),
+                  'w-fit',
+                )}
+              >
+                {ROLE_HOME_CTA_LABELS_PT[cta.labelKey]}
+              </Link>
+            ))}
+          </div>
+        )}
       </header>
 
-      {clientHome && showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
-
-      {clientHome ? (
+      {clientHome && showFeed ? (
         <>
-          <ClosedHomePanel title={copy.app.betaWelcomeTitle}>
-            <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
-            <Link
-              href="/app/ajuda"
-              className={cn(
-                buttonVariants({ variant: 'secondary', size: 'sm' }),
-                'mt-3 inline-flex',
-              )}
-            >
-              {copy.app.betaWelcomeCta}
-            </Link>
-          </ClosedHomePanel>
-          <ClosedHomePanel title="Missão operacional">
-            <RoleMissionPanel mode={mode} />
-          </ClosedHomePanel>
-          <ClosedHomePanel title="Painel do Cliente">
-            <RoleHomeDashboard session={session} />
-          </ClosedHomePanel>
-          <ClosedHomePanel title="Imóveis e serviços">
-            <ClientServicesStrip />
-          </ClosedHomePanel>
-          <ClosedHomePanel title="Publicidade no fluxo">
-            <ClientNormalAds />
-          </ClosedHomePanel>
+          <div className="xl:hidden" data-client-premium-phone="true">
+            <ClientPremiumAds compact />
+          </div>
+          <PlatformFeed canExplore={canHousing} />
         </>
-      ) : (
+      ) : null}
+
+      {clientHome ? null : (
         <>
           <aside className="kuteka-detail-panel flex flex-col gap-2 border border-brand-200/70 bg-brand-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div>

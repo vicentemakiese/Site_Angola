@@ -23,6 +23,8 @@ import { UserMenu } from './UserMenu';
 import { useRoleExperience } from './RoleExperienceProvider';
 import { mobilePrimaryNavItems } from '@/modules/pwa/lib/mobile-nav';
 import { ClientPremiumAds } from '@/modules/client-area/components/ClientPremiumAds';
+import { ClientPremiumAdsProvider } from '@/modules/client-area/components/ClientPremiumAdsProvider';
+import { ClientInstitutionalMenu } from '@/modules/client-area/components/ClientInstitutionalMenu';
 
 type PlatformShellProps = {
   children: ReactNode;
@@ -30,7 +32,15 @@ type PlatformShellProps = {
   sessionStatus: 'loading' | 'ready' | 'error';
 };
 
-function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+function NavList({
+  pathname,
+  onNavigate,
+  session,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+  session: AppSessionData | null;
+}) {
   const { locale } = useLocale();
   const shell = getShellCopy(locale);
   const { mode, effectivePermissions } = useRoleExperience();
@@ -120,6 +130,8 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
           </ul>
         </div>
       ))}
+
+      <ClientInstitutionalMenu session={session} onNavigate={onNavigate} />
     </div>
   );
 }
@@ -192,10 +204,10 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
       >
         <ShellBrand />
         <nav
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
           aria-label={shell.navAria}
         >
-          <NavList pathname={pathname} />
+          <NavList pathname={pathname} session={session} />
         </nav>
       </aside>
 
@@ -256,24 +268,23 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
             }
           >
             {clientArea ? (
-              <div
-                className="flex flex-col gap-5 xl:flex-row xl:items-stretch"
-                data-client-three-column="true"
-              >
-                <div className="flex min-w-0 flex-1 flex-col gap-5">
-                  <PlatformSearch />
-                  <RoleRouteGuard>{children}</RoleRouteGuard>
-                  <div className="xl:hidden" data-client-premium-phone="true">
-                    <ClientPremiumAds compact />
+              <ClientPremiumAdsProvider>
+                <div
+                  className="flex flex-col gap-5 xl:flex-row xl:items-stretch"
+                  data-client-three-column="true"
+                >
+                  <div className="flex min-w-0 flex-1 flex-col gap-5">
+                    <PlatformSearch />
+                    <RoleRouteGuard>{children}</RoleRouteGuard>
+                  </div>
+                  <div
+                    className="relative hidden xl:flex xl:w-72 xl:shrink-0 xl:flex-col"
+                    data-client-premium-desktop="true"
+                  >
+                    <ClientPremiumAds />
                   </div>
                 </div>
-                <div
-                  className="relative hidden xl:flex xl:w-72 xl:shrink-0 xl:flex-col"
-                  data-client-premium-desktop="true"
-                >
-                  <ClientPremiumAds />
-                </div>
-              </div>
+              </ClientPremiumAdsProvider>
             ) : (
               <div className="flex flex-col gap-5">
                 <PlatformSearch />
@@ -326,7 +337,7 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
 
       {drawerOpen ? (
         <div
-          className="fixed inset-0 z-40 md:hidden"
+          className="fixed inset-0 z-[90] md:hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby={drawerTitleId}
@@ -360,8 +371,15 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
                 {shell.closeMenu}
               </button>
             </div>
-            <nav className="min-h-0 flex-1 overflow-y-auto" aria-label={shell.navAria}>
-              <NavList pathname={pathname} onNavigate={() => setDrawerOpen(false)} />
+            <nav
+              className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
+              aria-label={shell.navAria}
+            >
+              <NavList
+                pathname={pathname}
+                session={session}
+                onNavigate={() => setDrawerOpen(false)}
+              />
             </nav>
           </aside>
         </div>

@@ -87,7 +87,7 @@ function PropertyCardComponent({ row, ratingAvg, ratingCount, onRetireDemo }: Pr
             </p>
           ) : null}
         </div>
-        <div className="mt-auto flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-wrap gap-2" data-listing-actions="true">
           <Link
             href={href}
             className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit')}

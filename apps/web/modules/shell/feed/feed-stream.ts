@@ -45,6 +45,9 @@ export type FeedStreamItem =
       key: string;
       row: HousingPropertyRow;
       accent?: string;
+      pageIndex: number;
+      listingIndex: number;
+      listingsInPage: number;
     }
   | {
       kind: 'link-card';
@@ -82,6 +85,9 @@ export function appendFeedPage(
       key: `listing-${row.id}-p${pageIndex}-${index}`,
       row,
       accent: theme.badge,
+      pageIndex,
+      listingIndex: index,
+      listingsInPage: rows.length,
     });
 
     // Mid-page secondary cue keeps the stream feeling alive.

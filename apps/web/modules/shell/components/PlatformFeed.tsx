@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Badge, Text, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import { PropertyCard } from '@/modules/habitacao/components/PropertyCard';
@@ -22,6 +22,8 @@ import { useRoleExperience } from './RoleExperienceProvider';
 import { getShellCopy } from '../content';
 import { appendFeedPage, type FeedStreamItem } from '../feed/feed-stream';
 import { SoftListSlot } from './SoftListSlot';
+import { ClientInFeedAd } from '@/modules/client-area/components/ClientInFeedAd';
+import { inFeedAdPlacement } from '@/modules/client-area/lib/in-feed-ads';
 
 const PAGE_SIZE = 12;
 
@@ -254,14 +256,24 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
                 />
               );
             }
+            const placement =
+              mode === 'client'
+                ? inFeedAdPlacement({
+                    pageIndex: item.pageIndex,
+                    listingIndex: item.listingIndex,
+                    listingsInPage: item.listingsInPage,
+                  })
+                : null;
             return (
-              <FeedListing
-                key={item.key}
-                item={item}
-                onRetireDemo={
-                  canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined
-                }
-              />
+              <Fragment key={item.key}>
+                <FeedListing
+                  item={item}
+                  onRetireDemo={
+                    canRetireDemo && item.row.is_demo ? () => retireDemo(item.row) : undefined
+                  }
+                />
+                {placement ? <ClientInFeedAd placement={placement} /> : null}
+              </Fragment>
             );
           })}
 

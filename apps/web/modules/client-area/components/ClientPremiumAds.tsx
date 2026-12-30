@@ -1,49 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import {
-  PREMIUM_AD_ROTATION_MS_DEFAULT,
-  fillAdSlots,
-  nextSlotIndex,
-  readPremiumRotationMs,
-  type ClientAd,
-} from '../lib/ads';
-import { loadClientAds } from '../lib/ads-client';
 import { ClientAdCard } from './ClientAdCard';
+import { useClientPremiumAd } from './ClientPremiumAdsProvider';
 
 export function ClientPremiumAds({ compact = false }: { compact?: boolean }) {
-  const [ads, setAds] = useState<ClientAd[]>([]);
-  const [ready, setReady] = useState(false);
-  const [rotationMs, setRotationMs] = useState(PREMIUM_AD_ROTATION_MS_DEFAULT);
-  const [slot, setSlot] = useState(0);
-
-  useEffect(() => {
-    setRotationMs(readPremiumRotationMs());
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    void loadClientAds('premium').then((result) => {
-      if (cancelled) return;
-      setAds(fillAdSlots(result.ok ? result.data : [], 1));
-      setSlot(0);
-      setReady(true);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (ads.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setSlot((current) => nextSlotIndex(current, ads.length, null));
-    }, rotationMs);
-    return () => window.clearInterval(timer);
-  }, [ads.length, rotationMs]);
-
-  const visibleAds = fillAdSlots(ads, 1);
-  const current = visibleAds[slot % Math.max(visibleAds.length, 1)] ?? visibleAds[0] ?? null;
+  const { ready, current } = useClientPremiumAd();
 
   return (
     <aside

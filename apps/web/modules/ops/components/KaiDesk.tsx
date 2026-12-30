@@ -253,7 +253,7 @@ export function KaiDesk({ mode = 'client' }: { mode?: ExperienceMode }) {
       ) : null}
       <button
         type="button"
-        className="pointer-events-auto relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber-200 bg-amber-500 text-sm font-bold text-slate-950 shadow-lg"
+        className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-amber-200 bg-amber-500 text-sm font-bold text-slate-950 shadow-lg md:h-16 md:w-16"
         style={open ? undefined : { animation: 'kai-float 2.8s ease-in-out infinite' }}
         aria-expanded={open}
         aria-controls="kai-desk"

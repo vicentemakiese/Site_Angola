@@ -25,6 +25,7 @@ export function ClientAdCard({ ad, compact = false }: { ad: ClientAd; compact?: 
       <div className="flex flex-col gap-2 p-4">
         <div className="flex flex-wrap gap-2">
           <Badge variant="warning">Patrocinada</Badge>
+          {ad.kind === 'premium' ? <Badge variant="brand">Premium</Badge> : null}
           {ad.kind === 'institutional' ? <Badge variant="default">Kuteka</Badge> : null}
           {ad.demo ? <Badge variant="default">DEMO</Badge> : null}
         </div>

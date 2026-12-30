@@ -129,12 +129,12 @@ body {
   overscroll-behavior-y: contain;
 }
 
-/* Client ads stay clear of the KAI bubble, open desk, and mobile nav. */
-[data-client-kai-safe='true'] {
+/* Desktop rail ads stay clear of the KAI bubble and open desk. */
+[data-client-premium-desktop='true'] [data-client-kai-safe='true'] {
   padding-bottom: 6.5rem;
 }
 
-html[data-kai-open='true'] [data-client-kai-safe='true'] {
+html[data-kai-open='true'] [data-client-premium-desktop='true'] [data-client-kai-safe='true'] {
   padding-bottom: 8.5rem;
 }
 
@@ -197,14 +197,6 @@ html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
     bottom: 5.75rem;
   }
 
-  html:has([data-client-premium-phone='true']) .kuteka-app-main {
-    padding-right: 5.25rem;
-  }
-
-  [data-client-premium-phone='true'] {
-    padding-bottom: 6.5rem;
-  }
-
   html[data-kai-open='true']:has([data-client-premium-ads='true'])
     [data-kai-root='true']
     #kai-desk {
@@ -212,11 +204,46 @@ html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
     max-height: min(28vh, 12rem);
     overflow-y: auto;
   }
+}
 
-  html[data-kai-open='true']:has([data-client-premium-phone='true'])
-    [data-client-premium-phone='true'] {
-    padding-bottom: 14rem;
-    scroll-margin-bottom: 14rem;
+/* Institutional menu panels stay inside the drawer / sidebar. */
+[data-client-institutional-menu='true'] .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-client-institutional-menu='true'] .kuteka-detail-panel,
+[data-client-institutional-menu='true'] article {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Client home: KAI floats over the page. Cards keep nearly the full width. */
+@media (max-width: 1279px) {
+  html:has([data-client-home='true']) [data-listing-actions='true'] {
+    padding-right: 3.75rem;
+  }
+
+  html:has([data-client-home='true']) [data-client-premium-phone='true'] article,
+  html:has([data-client-home='true']) [data-client-in-feed-ad] article {
+    padding-right: 0;
+  }
+
+  html:has([data-client-home='true']) [data-client-premium-phone='true'] .p-4,
+  html:has([data-client-home='true']) [data-client-in-feed-ad] .p-4 {
+    padding-right: 4.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  html:has([data-client-home='true']) .kuteka-app-main {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-bottom: 7.5rem;
+  }
+
+  html:has([data-client-home='true']) [data-kai-root='true'] {
+    right: 0.65rem;
+    bottom: 5.5rem;
   }
 }
 
