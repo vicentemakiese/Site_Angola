@@ -3,7 +3,9 @@
 import { createBrowserClient } from '@/lib/supabase/client';
 import {
   adsFromCampaigns,
+  adsFromProviders,
   fillAdSlots,
+  mergeCampaignAndProviderAds,
   type ClientAd,
   type ClientAdCampaignSource,
   type ClientAdCompanySource,
@@ -32,14 +34,7 @@ export async function loadClientAds(
         .eq('is_demo', false),
     ]);
 
-    if (campaignsRes.error) {
-      return { ok: true, data: fillAdSlots([], placement === 'premium' ? 2 : 1) };
-    }
-    if (providersRes.error) {
-      return { ok: true, data: fillAdSlots([], placement === 'premium' ? 2 : 1) };
-    }
-
-    const campaigns: ClientAdCampaignSource[] = (campaignsRes.data ?? []).map((row) => ({
+    const campaigns: ClientAdCampaignSource[] = (campaignsRes.error ? [] : campaignsRes.data ?? []).map((row) => ({
       id: String(row.id),
       code: (row.code as string | null) ?? null,
       name: String(row.name ?? ''),
@@ -51,16 +46,20 @@ export async function loadClientAds(
       metadata: asMetadata(row.metadata),
     }));
 
+    const companies = (providersRes.error ? [] : providersRes.data ?? []) as ClientAdCompanySource[];
+    const campaignAds = adsFromCampaigns(campaigns, companies, { placement });
+    const providerAds =
+      placement === 'premium'
+        ? adsFromProviders(companies).filter(
+            (ad) => !campaignAds.some((campaignAd) => campaignAd.companyId === ad.companyId),
+          )
+        : [];
+
     return {
       ok: true,
-      data: fillAdSlots(
-        adsFromCampaigns(campaigns, (providersRes.data ?? []) as ClientAdCompanySource[], {
-          placement,
-        }),
-        placement === 'premium' ? 2 : 1,
-      ),
+      data: fillAdSlots(mergeCampaignAndProviderAds(campaignAds, providerAds), 1),
     };
   } catch {
-    return { ok: true, data: fillAdSlots([], placement === 'premium' ? 2 : 1) };
+    return { ok: true, data: fillAdSlots([], 1) };
   }
 }

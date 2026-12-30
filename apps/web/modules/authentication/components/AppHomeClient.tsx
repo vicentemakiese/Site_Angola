@@ -20,6 +20,7 @@ import { trackBetaFeature } from '@/modules/kocc/services/kocc-client';
 import { useAppSession } from './app-session';
 import { ClientNormalAds } from '@/modules/client-area/components/ClientNormalAds';
 import { ClientServicesStrip } from '@/modules/client-area/components/ClientServicesStrip';
+import { ClosedHomePanel } from '@/modules/shell/components/ClosedHomePanel';
 
 /**
  * /app home — experience cockpit driven by the official role operating matrix.
@@ -89,6 +90,8 @@ export function AppHomeClient() {
     mode === 'certified_agent' ||
     (mode === 'patrimonial_partner' && canHousing);
 
+  const clientHome = ready && mode === 'client';
+
   return (
     <div className="flex flex-col gap-4">
       <header className="kuteka-detail-panel flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -97,7 +100,7 @@ export function AppHomeClient() {
           <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
             {greetingName ? `${copy.app.welcome}, ${greetingName}` : copy.app.welcomeAnonymous}
           </h1>
-          <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>
+          {clientHome ? null : <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           {profile.homeCtas.map((cta) => (
@@ -118,27 +121,54 @@ export function AppHomeClient() {
         </div>
       </header>
 
-      <aside className="kuteka-detail-panel flex flex-col gap-2 border border-brand-200/70 bg-brand-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-slate-900">{copy.app.betaWelcomeTitle}</p>
-          <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
-        </div>
-        <Link
-          href="/app/ajuda"
-          className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit shrink-0')}
-        >
-          {copy.app.betaWelcomeCta}
-        </Link>
-      </aside>
+      {clientHome && showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
 
-      <RoleMissionPanel mode={mode} />
+      {clientHome ? (
+        <>
+          <ClosedHomePanel title={copy.app.betaWelcomeTitle}>
+            <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
+            <Link
+              href="/app/ajuda"
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3 inline-flex')}
+            >
+              {copy.app.betaWelcomeCta}
+            </Link>
+          </ClosedHomePanel>
+          <ClosedHomePanel title="Missão operacional">
+            <RoleMissionPanel mode={mode} />
+          </ClosedHomePanel>
+          <ClosedHomePanel title="Painel do Cliente">
+            <RoleHomeDashboard session={session} />
+          </ClosedHomePanel>
+          <ClosedHomePanel title="Imóveis e serviços">
+            <ClientServicesStrip />
+          </ClosedHomePanel>
+          <ClosedHomePanel title="Publicidade no fluxo">
+            <ClientNormalAds />
+          </ClosedHomePanel>
+        </>
+      ) : (
+        <>
+          <aside className="kuteka-detail-panel flex flex-col gap-2 border border-brand-200/70 bg-brand-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-slate-900">{copy.app.betaWelcomeTitle}</p>
+              <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
+            </div>
+            <Link
+              href="/app/ajuda"
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit shrink-0')}
+            >
+              {copy.app.betaWelcomeCta}
+            </Link>
+          </aside>
 
-      <RoleHomeDashboard session={session} />
+          <RoleMissionPanel mode={mode} />
 
-      {ready && mode === 'client' ? <ClientServicesStrip /> : null}
-      {ready && mode === 'client' ? <ClientNormalAds /> : null}
+          <RoleHomeDashboard session={session} />
 
-      {showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
+          {showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
+        </>
+      )}
     </div>
   );
 }

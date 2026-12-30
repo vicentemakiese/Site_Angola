@@ -257,14 +257,22 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           >
             {clientArea ? (
               <div
-                className="flex flex-col gap-5 xl:flex-row xl:items-start"
+                className="flex flex-col gap-5 xl:flex-row xl:items-stretch"
                 data-client-three-column="true"
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-5">
                   <PlatformSearch />
                   <RoleRouteGuard>{children}</RoleRouteGuard>
+                  <div className="xl:hidden" data-client-premium-phone="true">
+                    <ClientPremiumAds compact />
+                  </div>
                 </div>
-                <ClientPremiumAds />
+                <div
+                  className="relative hidden xl:flex xl:w-72 xl:shrink-0 xl:flex-col"
+                  data-client-premium-desktop="true"
+                >
+                  <ClientPremiumAds />
+                </div>
               </div>
             ) : (
               <div className="flex flex-col gap-5">

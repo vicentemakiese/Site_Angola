@@ -224,6 +224,46 @@ export function adsFromCampaigns(
   });
 }
 
+export function adsFromProviders(companies: ClientAdCompanySource[]): ClientAd[] {
+  return companies
+    .filter(
+      (company) =>
+        company.active &&
+        !company.is_demo &&
+        isCompanyId(company.id) &&
+        Boolean(company.business_name.trim()),
+    )
+    .map((company) => ({
+      id: `provider-${company.id}`,
+      kind: 'premium' as const,
+      company: company.business_name.trim(),
+      companyId: company.id,
+      message: company.description?.trim() || company.business_name.trim(),
+      href: companyPublicHref(company.id),
+      image: DEFAULT_AD_IMAGE,
+      demo: false,
+      priority: DEFAULT_CAMPAIGN_PRIORITY + 50,
+      active: true,
+      startsAt: null,
+      endsAt: null,
+    }))
+    .sort((left, right) => left.company.localeCompare(right.company, 'pt'));
+}
+
+export function mergeCampaignAndProviderAds(
+  campaignAds: ClientAd[],
+  providerAds: ClientAd[],
+): ClientAd[] {
+  const seen = new Set(campaignAds.map((ad) => ad.companyId).filter(Boolean));
+  const merged = [...campaignAds];
+  for (const ad of providerAds) {
+    if (ad.companyId && seen.has(ad.companyId)) continue;
+    merged.push(ad);
+    if (ad.companyId) seen.add(ad.companyId);
+  }
+  return merged;
+}
+
 export function fillAdSlots(campaignAds: ClientAd[], minimum = 2): ClientAd[] {
   const filled = [...campaignAds];
   for (const institutional of KUTEKA_INSTITUTIONAL_ADS) {

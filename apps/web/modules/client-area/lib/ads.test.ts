@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   adsFromCampaigns,
+  adsFromProviders,
   campaignCompanyId,
   clampPremiumRotationMs,
   companyPublicHref,
   fillAdSlots,
+  mergeCampaignAndProviderAds,
   isCampaignCurrentlyValid,
   KUTEKA_INSTITUTIONAL_ADS,
   nextSlotIndex,
@@ -128,7 +130,7 @@ describe('client ads', () => {
     expect(ads[0]?.href).toBe(companyPublicHref(COMPANY_A));
   });
 
-  it('orders by priority and shows at most two premium slots', () => {
+  it('orders by priority and fills one premium slot for the client home', () => {
     const ads = adsFromCampaigns(
       [
         campaign({
@@ -147,13 +149,10 @@ describe('client ads', () => {
     );
 
     expect(ads.map((ad) => ad.id)).toEqual(['high', 'low']);
+    expect(fillAdSlots(ads, 1)).toEqual(ads);
+    expect(fillAdSlots(ads.slice(0, 1), 1)).toEqual([ads[0]]);
+    expect(fillAdSlots([], 1)).toEqual([KUTEKA_INSTITUTIONAL_ADS[0]]);
     expect(visiblePremiumSlots(ads)).toEqual([ads[0], ads[1]]);
-    expect(visiblePremiumSlots(ads.slice(0, 1))).toEqual([ads[0], KUTEKA_INSTITUTIONAL_ADS[0]]);
-    expect(visiblePremiumSlots([])).toEqual([
-      KUTEKA_INSTITUTIONAL_ADS[0],
-      KUTEKA_INSTITUTIONAL_ADS[1],
-    ]);
-    expect(fillAdSlots(ads, 2)).toEqual(ads);
   });
 
   it('rotates a slot without inventing a second campaign', () => {
@@ -167,5 +166,23 @@ describe('client ads', () => {
     expect(clampPremiumRotationMs(90_000)).toBe(90_000);
     expect(clampPremiumRotationMs(10_000)).toBe(60_000);
     expect(clampPremiumRotationMs(180_000)).toBe(120_000);
+  });
+
+  it('fills empty premium slots from real company profiles before institutional ads', () => {
+    const providers = adsFromProviders(companies);
+    expect(providers.map((ad) => ad.companyId)).toEqual([COMPANY_B, COMPANY_A]);
+    expect(providers.every((ad) => ad.href === companyPublicHref(ad.companyId))).toBe(true);
+    expect(providers.some((ad) => ad.companyId === COMPANY_C)).toBe(false);
+
+    const oneCampaign = adsFromCampaigns([campaign({ id: 'live', name: 'Live' })], companies, {
+      placement: 'premium',
+    });
+    const filledOne = fillAdSlots(mergeCampaignAndProviderAds(oneCampaign, providers), 1);
+    expect(filledOne[0]?.companyId).toBe(COMPANY_A);
+    expect(filledOne.length).toBeGreaterThanOrEqual(1);
+
+    const filledNone = fillAdSlots(mergeCampaignAndProviderAds([], providers), 1);
+    expect(filledNone[0]?.companyId).toBe(COMPANY_B);
+    expect(fillAdSlots([], 1)).toEqual([KUTEKA_INSTITUTIONAL_ADS[0]]);
   });
 });
