@@ -170,6 +170,25 @@ html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
   }
 }
 
+/* Public landing: keep Começar and Explorar clear of the KAI bubble and open desk. */
+@media (max-width: 767px) {
+  html:has([data-landing-public='true']) [data-landing-cta='true'] {
+    padding-right: 5.75rem;
+  }
+
+  html[data-kai-open='true']:has([data-landing-public='true']) [data-kai-root='true'] {
+    top: 8.75rem;
+    bottom: auto;
+    right: 0.75rem;
+  }
+
+  html[data-kai-open='true']:has([data-landing-public='true']) [data-kai-root='true'] #kai-desk {
+    width: min(18.5rem, calc(100vw - 1.5rem));
+    max-height: min(42vh, 16rem);
+    overflow-y: auto;
+  }
+}
+
 /* On small screens KAI stays in the corner and must not cover listings, ads, or filters. */
 @media (max-width: 1279px) {
   html:has([data-client-premium-ads='true']) [data-kai-root='true'] {

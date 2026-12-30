@@ -46,7 +46,10 @@ export function LandingHero() {
           <p className="landing-hero-item landing-hero-delay-2 max-w-[42ch] text-base leading-relaxed text-slate-300 sm:text-lg">
             {c.hero.subtitle}
           </p>
-          <div className="landing-hero-item landing-hero-delay-3 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div
+            data-landing-cta="true"
+            className="landing-hero-item landing-hero-delay-3 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
+          >
             <Link
               href={c.routes.start}
               className={cn(
