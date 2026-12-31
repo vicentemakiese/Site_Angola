@@ -2,14 +2,14 @@
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `4b29b2b040f61fe4309144c82ade559e4bef9f38`  
+**Ramo documental antes desta revisão:** `991e9cbd2b157478c80d0b0c3eface7107bf0353`  
 **Matriz:** 867 linhas
 
 ## Resumo executivo
 
 A home do Cliente no commit actual já foi validada ao vivo e não entra nesta lista de pendências. O que resta divide-se em quatro grupos: problemas técnicos corrigíveis com autorização existente; decisões do Founder; validação externa; e funcionalidades futuras que não devem atrasar a Beta actual.
 
-A matriz tem 149 linhas NÃO IMPLEMENTADA e 265 linhas PARCIALMENTE IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo. FORA DO ÂMBITO ACTUAL ficou em 202 linhas, só para método, estratégia pura, ou evolução adiada pela própria fonte. R0019 continua PARCIALMENTE IMPLEMENTADA: ProviderAdsClient.tsx e ads.ts não bloqueiam relógios, perfumes, telemóveis, carros, comida nem apostas.
+A matriz tem 150 linhas NÃO IMPLEMENTADA e 264 linhas PARCIALMENTE IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo. FORA DO ÂMBITO ACTUAL ficou em 202 linhas, só para método, estratégia pura, ou evolução adiada pela própria fonte. R0019 continua PARCIALMENTE IMPLEMENTADA: ProviderAdsClient.tsx e ads.ts não bloqueiam relógios, perfumes, telemóveis, carros, comida nem apostas.
 
 Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
@@ -149,8 +149,8 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 ### B3. Assistência de procura persistente
 
-- **O que falta:** decidir duração, canais e se o benefício é Premium ou não. R0264 pede três níveis: Standard, Premium e Persistent Search Assistance.
-- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `/app/encontrar-casa` é pesquisa prioritária em sandbox. `AssistedLocationPanel.tsx` não é essa assistência. R0264 está PARCIALMENTE IMPLEMENTADA.
+- **O que falta:** decidir duração, canais e se o benefício é Premium ou não. R0264 pede três níveis: Standard, Premium e Persistent Search Assistance. R0719 pede período não hardcoded, configuração do Founder em Feature Management, histórico, auditoria, verificações cumulativas e assistência sem estatuto Premium.
+- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `/app/encontrar-casa` é pesquisa prioritária em sandbox. `FeatureFlagsPanel.tsx` só liga ou desliga flags. `AssistedLocationPanel.tsx` não é essa assistência. R0264 está PARCIALMENTE IMPLEMENTADA. R0719 está NÃO IMPLEMENTADA.
 - **Risco:** prometer acompanhamento que a plataforma não faz.
 - **Dependência:** decisão comercial e autorização de funcionalidade.
 - **Quem decide:** Founder.

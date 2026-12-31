@@ -2,7 +2,7 @@
 
 Data: 31 de Dezembro de 2026, hora de Luanda.
 
-Aplicação publicada na Beta: `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`. Esta revisão corrige a matriz do commit `4b29b2b0`.
+Aplicação publicada na Beta: `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`. Esta revisão corrige a matriz do commit `991e9cbd`.
 
 ## Resumo executivo
 
@@ -18,8 +18,8 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 | --------------------------------- | ------ |
 | CONCLUÍDA E VALIDADA              | 8      |
 | IMPLEMENTADA, MAS NÃO VALIDADA    | 31     |
-| PARCIALMENTE IMPLEMENTADA         | 265    |
-| NÃO IMPLEMENTADA                  | 149    |
+| PARCIALMENTE IMPLEMENTADA         | 264    |
+| NÃO IMPLEMENTADA                  | 150    |
 | DOCUMENTADA, MAS NÃO IMPLEMENTADA | 121    |
 | BLOQUEADA POR AUTORIZAÇÃO         | 0      |
 | PENDENTE DE DECISÃO DO FOUNDER    | 28     |
@@ -5619,13 +5619,13 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 - Recomendação original: AUDITORIA Primeiro procura tudo o que já existe. Não cries funcionalidades duplicadas. Mapeia: • schema; • RPC; • RLS; • UI; • pagamentos; • ledger; • comissões; • contratos; • notificações; • facturação; • Founder Center; • Super Admin; • Prestadores; • PP; • Clientes. FASE 2 — GAP ANALYSIS Produz uma tabela: Requisito Já existe Parcial Falta Risco FASE 3 — ANÁLISE JURÍDICA/FISCAL Para cada mecanismo financeiro: Pode activar? Precisa de advogado? Precisa de contabilista? Precisa de validação AGT? Precisa de instituição financeira? Precisa de contrato específico? FASE 4 — ARQUITECTURA Só depois propõe: • tabelas; • RPC; • RLS; • estados; • fluxos; • UI; • permissões; • auditoria; • notificações. FASE 5 — IMPLEMENTAÇÃO Implementar apenas aquilo que esteja suficientemente definido. Não activar pagamentos reais por presunção. FASE 6 — TESTES Testar no mínimo: Founder → Co - Founder → Super Admin → Admin → Supervisor → Agente → Prestador → PP → Cliente Testar: • comissão; • incentivo; • pagamento; • obrigação; • atraso; • cancelamento; • factura; • recibo; • auditoria; • permissões; • RLS; • tentativa de fraude; • tentativa de alteração indevida; • operação incompleta. FASE 7 — TESTE NEGATIVO Tentar deliberadamente: • PP alterar comissão; • Supervisor alterar comissão; • Admin alterar parâmetro exclusivo do Founder; • Cliente ver dados de outro Cliente; • Prestador ver dados de outro Prestador; • Supervisor ver processo não atribuído; • utilizador alterar operação concluída; • alterar comissão retroactivamente; • apagar factura; • apagar auditoria; • utilizar dinheiro de terceiro como receita. Tudo isso deve ser bloqueado quando não autorizado . FASE 8 — RELATÓRIO FINAL Não digas simplesmente: "Implementado." Classifica cada requisito: Implementado e pronto Implementado, mas necessita validação externa Bloqueado por requisito jurídico/fiscal/regulatório Preparado tecnicamente, mas dependente de credencial/contrato Ainda não implementado E apresenta: O que posso activar agora? O que precisa de advogado? O que precisa de contabilista? O que precisa da AGT? O que precisa de banco/gateway? O que depende do Founder? O que não deve ser activado? REGRA FINAL PARA O CURSOR Não quero que optimizes a Kuteka para "cobrar mais". Quero que optimizes a Kuteka para gerar receita de forma sustentável, transparente, contratualmente suportada, auditável e fiscalmente correcta. O objectivo não é encontrar uma forma de impedir que o PP ou a empresa deixem de pagar impostos ou comissões. O objectivo é criar um sistema onde: Cliente tem confiança → PP tem confiança → Prestador tem confiança → Kuteka recebe a sua remuneração → todas as operações ficam documentadas → obrigações fiscais são respeitadas → ninguém consegue manipular o sistema silenciosamente. Se houver conflito entre uma solução comercialmente lucrativa e uma solução juridicamente segura, escolher a juridicamente segura e marcar a primeira para revisão. Não inventar interpretações legais. Não esconder receitas. Não criar mecanismos para evasão fiscal. Não tratar dinheiro de terceiros como receita própria. Não criar documentos fiscais fictícios. Não activar mecanismos regulados sem validação. Primeiro auditar . Depois analisar . Depois com para com as melhores empresas . Depois validar qual será a melhor opção para a Kuteka Só então implementar . Uma observação minha importante Eu manteria exactamente esta separação entre os três níveis : 1. Motor comercial da Kuteka Comissões, incentivos, créditos, publicidade, destaque, campanhas.
 - Natureza: documentação
 - Estado anterior: Antes desta verificação, «AUDITORIA Primeiro procura tudo o que já existe. Não cries funcionalidades duplicadas. Mapeia: • schema; • RPC» em P2 p. 108–112; MX p. 213–217; RV p. 196–201 não tinha o ficheiro ou a falta concreta numa linha própria.
-- Estado actual: /app/encontrar-casa abre FindHomeClient.tsx, a pesquisa prioritária em sandbox. Não há os níveis Standard, Premium e Persistent Search Assistance. AssistedLocationPanel.tsx trata localização, não o prazo configurável de procura persistente.
-- Implementação: FindHomeClient.tsx e AssistedLocationPanel.tsx. /app/encontrar-casa abre FindHomeClient.tsx, a pesquisa prioritária em sandbox. Não há os níveis Standard, Premium e Persistent Search Assistance. AssistedLocationPanel.tsx trata
-- Evidência: Leitura de FindHomeClient.tsx e de AssistedLocationPanel.tsx. Confrontado com FindHomeClient.tsx e AssistedLocationPanel.tsx.
-- Testes: O percurso autenticado não foi reaberto. Não se usou palavra-passe.
-- Resultado: Pesquisa prioritária presente. Os três níveis não estão feitos.
-- Pendência: Falta a política de níveis e a assistência persistente.
-- Dependência: Founder.
+- Estado actual: O texto pede auditar schema, RPC, RLS, UI, pagamentos, ledger, comissões, contratos, notificações, facturação e papéis, e não activar pagamentos reais por presunção. Pay continua em sandbox pela migração 0042_beta_sandbox_visibility_guards.sql. AccountantCockpitClient.tsx, finance_ledger_entries e AuditCenterPanel.tsx existem como peças. Não há a tabela de auditoria financeira com requisito, estado, falta e risco. A observação final pede separar o motor comercial de comissões, incentivos, créditos, publicidade, destaque e campanhas. Essa separação não está feita como motor próprio.
+- Implementação: AccountantCockpitClient.tsx, finance_ledger_entries, AuditCenterPanel.tsx e migração 0042_beta_sandbox_visibility_guards.sql.
+- Evidência: Leitura de AccountantCockpitClient.tsx e da migração 0042. O cockpit organiza o financeiro e não substitui o contabilista. Pay continua em sandbox.
+- Testes: O cockpit autenticado não foi reaberto. Não se usou palavra-passe.
+- Resultado: Peças financeiras presentes. Auditoria e motor comercial separados em falta.
+- Pendência: Falta a tabela de auditoria financeira e a separação do motor comercial pedida nesta linha.
+- Dependência: Founder, contabilista e advogado.
 - Prioridade: P1
 - Classificação: PARCIALMENTE IMPLEMENTADA
 
@@ -6573,12 +6573,12 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 - Recomendação original: 27. 23. INTEGRAÇÃO COM O RESTO DA KUTEKA O Cockpit deve consumir dados existentes de: • Kuteka Pay; • Ledger; • contratos; • comissões; • Marketplace; • Prestadores; • Parceiros; • facturação; • despesas; • pagamentos; • auditoria. Não criar bases de dados paralelas para representar novamente as mesmas transacções. Criar apenas as tabelas necessárias para: • fecho; • classificação; • obrigações; • documentos; • reconciliação; • revisão. 7.
 - Natureza: arquitectura
 - Estado anterior: Antes desta verificação, «27. 23. INTEGRAÇÃO COM O RESTO DA KUTEKA O Cockpit deve consumir dados existentes de: • Kuteka Pay; • Ledger; » em P2 p. 145; MX p. 247; RV p. 233–234 não tinha o ficheiro ou a falta concreta numa linha própria.
-- Estado actual: AccountantCockpitClient.tsx tem o separador Despesas e diz que ainda não há livro de despesas próprio. Fornecedores, rendas e serviços da empresa ficam pendentes.
-- Implementação: AccountantCockpitClient.tsx. AccountantCockpitClient.tsx tem o separador Despesas e diz que ainda não há livro de despesas próprio. Fornecedores, rendas e serviços da
-- Evidência: Leitura do separador Despesas. Confrontado com AccountantCockpitClient.tsx.
+- Estado actual: AccountantCockpitClient.tsx mostra facturas do Pay, comissões de serviços e o separador Despesas, e diz que ainda não há livro de despesas próprio. O cockpit não consome contratos, Marketplace, Prestadores e Parceiros como fontes da integração pedida. Não há prova de que fecho, classificação, obrigações, documentos e reconciliação usem só as tabelas necessárias, sem bases paralelas.
+- Implementação: AccountantCockpitClient.tsx e /app/contabilista.
+- Evidência: Leitura de AccountantCockpitClient.tsx. O separador Facturação lista facturas do Pay. O separador Despesas diz que não há livro próprio.
 - Testes: O cockpit autenticado não foi reaberto. Não se usou palavra-passe.
-- Resultado: Separador presente. Livro de despesas ausente.
-- Pendência: Falta o livro de despesas com categorias e documentos.
+- Resultado: Cockpit presente. Integração com o resto da Kuteka incompleta.
+- Pendência: Falta o cockpit consumir contratos, Marketplace, Prestadores e Parceiros, além de Pay, ledger, facturação e despesas.
 - Dependência: Contabilista.
 - Prioridade: P1
 - Classificação: PARCIALMENTE IMPLEMENTADA
@@ -13107,15 +13107,15 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 - Recomendação original: Prompt para o Cursor KUTEKA — PERSISTENT SEARCH ASSISTANCE Auditar e preparar um mecanismo destinado a evitar que clientes Standard que permanecem durante muito tempo à procura de um imóvel ou serviço concluam que a Kuteka só funciona para quem paga Premium. O princípio comercial actual de prioridade Premium deve ser preservado, mas a Kuteka deve possuir uma política de assistência progressiva baseada em procura persistente . O período inicial sugerido é 4 meses , mas este valor não pode ser hardcoded . Deve ser configurável pelo Founder através do sistema de configuração/Feature Management, com histórico e auditoria. Após o período configurado, o sistema deve verificar cumulativamente: • o cliente continua activo; • continua à procura; • as preferências de procura continuam válidas; • não encontrou uma solução; • existem novas oportunidades compatíveis; • não existem sinais de abuso; • os restantes critérios definidos pela política da Kuteka estão satisfeitos. Quando os critérios forem satisfeitos, o sistema poderá activar Persistent Search Assistance , permitindo que determinadas oportunidades altamente compatíveis sejam apresentadas ao cliente Standard em condições que normalmente pertencem à política de prioridade, incluindo, quando aprovado pelo Founder, apresentação simultânea de determinadas oport unidades aos clientes Premium. Isto NÃO deve ser tratado como atribuição automática de estatuto Premium. O cliente continua a ser Standard e não recebe todos os benefícios Premium. É uma excepção de assistência baseada em procura persistente . A KAI deve poder identificar: • duração da procura; • intensidade da procura; • preferências; • falta de oferta; • alterações no mercado; • oportunidades compatíveis. A KAI pode recomendar: ACTIVAR ASSISTÊNCIA / MANTER / EXPANDIR PROCURA / PROCURAR MAIS OFERTA mas a activação automática só deve ocorrer quando estiver previamente autorizada por uma política aprovada. O sistema deve também permitir apresentar ao cliente alternativas próximas das suas preferências, sem alterar silenciosamente as suas preferências . Exemplo: "Encontrámos imóveis ligeiramente acima (ou a baixo) do seu orçamento. Deseja considerar esta opção?" O mecanismo deve alimentar Analytics e Growth Intelligence para identificar situações de: procura elevada + oferta insuficiente. Essas informações podem ser utilizadas pela Kuteka para: • recrutar novos Parceiros; • incentivar novos imóveis; • orientar Agentes; • criar campanhas; • melhorar a oferta; • identificar oportunidades de mercado. O objectivo não é prejudicar o Premium nem oferecer Premium gratuitamente. O objectivo é impedir que a política de prioridade comercial destrua a proposta de valor da Kuteka para clientes Standard. A mensagem ao cliente deve ser positiva e orientada para assistência: "A sua procura continua activa. Como já procura há algum tempo, aumentámos temporariamente a assistência da Kuteka para ajudar a encontrar uma solução." Não comunicar ao cliente de forma negativa: "Como não pagou, agora terá acesso." Antes de implementar: 1. auditar o sistema actual de Premium/Priority; 2. identificar como a Kuteka actualmente ordena novas oportunidades; 3. identificar Feature Management existente; 4. identificar dados de procura já disponíveis; 5. identificar mecanismos de KAI existentes; 6. identificar riscos de fraude/abuso; 7. identificar impacto comercial sobre Premium; 8. propor arquitectura; 9. propor critérios de elegibilidade; 10. propor métricas; A ideia central que eu manteria Premium deve comprar prioridade. Mas Standard não deve comprar esperança . Se a Kuteka durante meses percebe que alguém está genuinamente à procura de uma casa e possui oferta suficiente para ajudar, seria estrategicamente errado esconder permanentemente essa oportunidade apenas porque o utilizador não pagou. A solução é justamente essa "assistência de procura persistente" : preserva a monetização do Premium, mas mantém a confiança no produto. E ainda transforma os clientes que não encontram solução numa fonte de inteligência sobre onde a Kuteka precisa aumentar a oferta .
 - Natureza: arquitectura
 - Estado anterior: Antes desta verificação, «Prompt para o Cursor KUTEKA — PERSISTENT SEARCH ASSISTANCE Auditar e preparar um mecanismo destinado a evitar » em RV p. 167–171 não tinha o ficheiro ou a falta concreta numa linha própria.
-- Estado actual: /app/encontrar-casa abre FindHomeClient.tsx, a pesquisa prioritária em sandbox. Não há os níveis Standard, Premium e Persistent Search Assistance.
-- Implementação: FindHomeClient.tsx e AssistedLocationPanel.tsx. /app/encontrar-casa abre FindHomeClient.tsx, a pesquisa prioritária em sandbox. Não há os níveis Standard, Premium e Persistent Search Assistance.
-- Evidência: Leitura de FindHomeClient.tsx e AssistedLocationPanel.tsx. /app/encontrar-casa abre FindHomeClient.tsx, a pesquisa prioritária em sandbox. Não há os níveis Standard, Premium e Persistent Search Assistance.
-- Testes: O percurso autenticado não foi reaberto. Não se usou palavra-passe.
-- Resultado: Pesquisa prioritária presente. Assistência em falta.
-- Pendência: Falta a assistência persistente.
+- Estado actual: Não há Persistent Search Assistance. O período de 4 meses não pode ficar hardcoded e não existe como parâmetro do Founder. FeatureFlagsPanel.tsx só liga ou desliga flags em platform_feature_flags; não guarda esse período, nem histórico, nem auditoria da assistência. FindHomeClient.tsx não faz as verificações cumulativas de cliente activo, procura, preferências válidas, ausência de solução, oportunidades compatíveis e ausência de abuso. A assistência também não existe como excepção que mantenha o cliente Standard, sem lhe atribuir estatuto Premium. /app/encontrar-casa é a pesquisa prioritária em sandbox, não esse mecanismo.
+- Implementação: FindHomeClient.tsx, FeatureFlagsPanel.tsx, platform_feature_flags e migração 0020_monetization_services.sql.
+- Evidência: Leitura de FindHomeClient.tsx e de FeatureFlagsPanel.tsx. A migração 0020 cria platform_feature_flags com enabled, sem período de assistência. kai-ask.ts não detecta procura persistente.
+- Testes: Não há esse fluxo para retestar. Não se usou palavra-passe.
+- Resultado: Assistência de procura persistente em falta.
+- Pendência: Falta o mecanismo com período configurável, histórico, auditoria, verificações cumulativas e sem atribuição de estatuto Premium.
 - Dependência: Founder.
 - Prioridade: P1
-- Classificação: PARCIALMENTE IMPLEMENTADA
+- Classificação: NÃO IMPLEMENTADA
 
 ### R0720
 
