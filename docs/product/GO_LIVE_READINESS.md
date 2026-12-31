@@ -26,18 +26,18 @@ Este é o **Bloco Zero**: a lista honesta de tudo o que falta, está parcial ou 
 
 ## 1. Produto
 
-| Item                                                                                                       | Estado | Nota                                                                              |
-| ---------------------------------------------------------------------------------------------------------- | :----: | --------------------------------------------------------------------------------- |
-| Core v1.0 congelado (Landing, Auth, Shell, Patrimónios, Habitação, Agente, Admin, Confiança)               |   🟢   | ADR-011; em produção                                                              |
-| Contratos + Identidade/KYC self-serve                                                                      |   🟢   | ADR-012, ADR-014; sem vendor eID externo                                          |
-| Kuteka Pay — motor unificado (sandbox)                                                                     |   🟢   | Único caminho de pagamento; adaptadores reais inactivos                           |
-| Marketplace + serviços D1–D5 (ciclo completo)                                                              |   🟢   | Sandbox — dinheiro simulado                                                       |
-| Feature flags no Super Admin                                                                               |   🟢   | Config-first, já em uso                                                           |
-| KOCC — controlo de estado público por módulo (Beta/Acesso antecipado/Disponível em breve/Comercial activo) |   🟢   | MVP em `/app/super` → KOCC; migration `0032` (aplicar no Supabase remoto)         |
-| KOCC — Painel Beta (métricas + feedback/bugs)                                                              |   🟡   | UI + migration `0035` no código; aplicar no Supabase remoto                       |
-| Aprovação de publicações + Founders (Trust Governance)                                                     |   🟡   | Sprint Beta 1.6 Fase A — migration `0036`; **gate antes da Beta 2**               |
-| Upload real de documentos de Confiança                                                                     |   🔴   | Hoje apenas notes/metadata                                                        |
-| i18n cobertura total de módulos comerciais                                                                 |   🟡   | Fichas/badges/heroes/hubs localizados (Sprint 1.5B); metadata de páginas ainda PT |
+| Item                                                                                                       | Estado | Nota                                                                                     |
+| ---------------------------------------------------------------------------------------------------------- | :----: | ---------------------------------------------------------------------------------------- |
+| Core v1.0 congelado (Landing, Auth, Shell, Patrimónios, Habitação, Agente, Admin, Confiança)               |   🟢   | ADR-011; em produção                                                                     |
+| Contratos + Identidade/KYC self-serve                                                                      |   🟢   | ADR-012, ADR-014; sem vendor eID externo                                                 |
+| Kuteka Pay — motor unificado (sandbox)                                                                     |   🟢   | Único caminho de pagamento; adaptadores reais inactivos                                  |
+| Marketplace + serviços D1–D5 (ciclo completo)                                                              |   🟢   | Sandbox — dinheiro simulado                                                              |
+| Feature flags no Super Admin                                                                               |   🟢   | Config-first, já em uso                                                                  |
+| KOCC — controlo de estado público por módulo (Beta/Acesso antecipado/Disponível em breve/Comercial activo) |   🟢   | MVP em `/app/super` → KOCC; migration `0032` (aplicar no Supabase remoto)                |
+| KOCC — Painel Beta (métricas + feedback/bugs)                                                              |   🟡   | UI + migration `0035` no código; aplicar no Supabase remoto                              |
+| Aprovação de publicações + Founders (Trust Governance)                                                     |   🟡   | Sprint Beta 1.6 Fase A — migration `0036`; **gate antes da Beta 2**                      |
+| Upload real de documentos de Confiança                                                                     |   🟡   | UI + bucket `identity-documents` (0018); código na branch, produção ainda sem este fluxo |
+| i18n cobertura total de módulos comerciais                                                                 |   🟡   | Fichas/badges/heroes/hubs localizados (Sprint 1.5B); metadata de páginas ainda PT        |
 
 ## 2. Jurídico
 
@@ -52,15 +52,15 @@ Este é o **Bloco Zero**: a lista honesta de tudo o que falta, está parcial ou 
 
 ## 3. Financeiro / Canais
 
-| Item                                                  | Estado | Nota                                                                                 |
-| ----------------------------------------------------- | :----: | ------------------------------------------------------------------------------------ |
-| Ledger financeiro (schema + UI Super/Hub)             |   🟢   | Entradas imutáveis, créditos, reembolsos                                             |
-| Kuteka Pay — engine e intents                         |   🟢   | Sandbox único activo                                                                 |
-| Conta comercial Multicaixa e/ou EMIS                  |   🔴   | **Bloqueador nº1** de receita real (Roadmap P0)                                      |
-| Webhooks + reconciliação bancária real                |   🔴   | Depende da conta comercial                                                           |
-| Email transaccional (pagamentos, KYC, contratos, SLA) |   🟡   | SMTP cobre autenticação (Supabase Auth); **sem templates transaccionais de negócio** |
-| SMS / OTP telefone (fornecedor Angola)                |   🟡   | Arquitectura pronta; fornecedor não contratado                                       |
-| Billing recorrente da Garantia Kuteka                 |   🔴   | Activação hoje é mensal/sandbox                                                      |
+| Item                                                  | Estado | Nota                                                                                           |
+| ----------------------------------------------------- | :----: | ---------------------------------------------------------------------------------------------- |
+| Ledger financeiro (schema + UI Super/Hub)             |   🟢   | Entradas imutáveis, créditos, reembolsos                                                       |
+| Kuteka Pay — engine e intents                         |   🟢   | Sandbox único activo                                                                           |
+| Conta comercial Multicaixa e/ou EMIS                  |   🔴   | **Bloqueador nº1** de receita real (Roadmap P0)                                                |
+| Webhooks + reconciliação bancária real                |   🔴   | Depende da conta comercial                                                                     |
+| Email transaccional (pagamentos, KYC, contratos, SLA) |   🟡   | Outbox + templates em `0052`; enqueue em incidente/KYC; envio SMTP de negócio ainda sem worker |
+| SMS / OTP telefone (fornecedor Angola)                |   🟡   | Arquitectura pronta; fornecedor não contratado                                                 |
+| Billing recorrente da Garantia Kuteka                 |   🔴   | Activação hoje é mensal/sandbox                                                                |
 
 ## 4. Operações
 

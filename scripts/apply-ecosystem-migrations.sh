@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# Apply supabase/migrations/0043–0048 to linked remote.
-# Requires: SUPABASE_ACCESS_TOKEN + project ref, OR SUPABASE_DB_URL
+# Apply pending supabase/migrations to the linked remote.
+# Requires: SUPABASE_PROJECT_REF plus SUPABASE_ACCESS_TOKEN, OR SUPABASE_DB_URL.
+# Do not default to a stale project ref.
 set -euo pipefail
-REF="${SUPABASE_PROJECT_REF:-vhqwitbrpqaiutjbundo}"
+if [[ -z "${SUPABASE_PROJECT_REF:-}" && -z "${SUPABASE_DB_URL:-}" ]]; then
+  echo "Set SUPABASE_PROJECT_REF to the current project, or SUPABASE_DB_URL."
+  exit 2
+fi
+REF="${SUPABASE_PROJECT_REF:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 if [[ -n "${SUPABASE_DB_URL:-}" ]]; then

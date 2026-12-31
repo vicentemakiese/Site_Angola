@@ -73,6 +73,10 @@ export const agenteCopyEn: AgenteCopy = {
     house: 'House',
     land: 'Land',
     commercial: 'Commercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Lodging',
+    condominium: 'Condominium',
   },
   purposes: {
     rent: 'Rent',

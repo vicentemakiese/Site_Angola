@@ -33,6 +33,9 @@ Inbox (Gmail verificado em teste real)
 
 O frontend **não** envia confirmação via API Resend directa. Produção estática usa Supabase Auth + SMTP.
 
+Emails transaccionais (KYC, incidentes, contratos, pagamentos) entram em `notification_email_outbox`.
+O worker `scripts/process-email-outbox.mjs` entrega essa fila via Resend API ou SMTP, depois da migration `0053`.
+
 ## Estado produção
 
 | Item                 | Estado                                    |

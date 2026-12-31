@@ -22,7 +22,13 @@ function adviceVariant(advice: ActivationAdvice): 'success' | 'warning' | 'dange
   return 'danger';
 }
 
-export function ActivationReadinessPanel({ canManage }: { canManage: boolean }) {
+export function ActivationReadinessPanel({
+  canManage,
+  canManagePayments = false,
+}: {
+  canManage: boolean;
+  canManagePayments?: boolean;
+}) {
   const { error, setError, message, setMessage, busy, setBusy } = useFeedback();
   const [flags, setFlags] = useState<FeatureFlagRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,7 +46,8 @@ export function ActivationReadinessPanel({ canManage }: { canManage: boolean }) 
   }, [load]);
 
   async function onToggle(row: FeatureFlagRow) {
-    if (!canManage) return;
+    const paymentFlag = row.code === 'kuteka_pay';
+    if (paymentFlag ? !canManagePayments : !canManage) return;
     const next = !row.enabled;
     const advice = adviseFlag(row.code, row.enabled);
     if (next && advice.confirmToEnable && !confirmed[row.code]) return;
@@ -90,6 +97,7 @@ export function ActivationReadinessPanel({ canManage }: { canManage: boolean }) 
               const advice = adviseFlag(row.code, row.enabled);
               const needsConfirm = !row.enabled && advice.confirmToEnable;
               const blocked = needsConfirm && !confirmed[row.code];
+              const canToggle = row.code === 'kuteka_pay' ? canManagePayments : canManage;
               return (
                 <li key={row.code} className="flex flex-col gap-2 py-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -110,7 +118,7 @@ export function ActivationReadinessPanel({ canManage }: { canManage: boolean }) 
                       <Badge variant={row.enabled ? 'success' : 'warning'}>
                         {row.enabled ? 'Ligado' : 'Desligado'}
                       </Badge>
-                      {canManage ? (
+                      {canToggle ? (
                         <Button
                           type="button"
                           size="sm"
@@ -129,7 +137,7 @@ export function ActivationReadinessPanel({ canManage }: { canManage: boolean }) 
                       {blocker}
                     </p>
                   ))}
-                  {canManage && needsConfirm ? (
+                  {canToggle && needsConfirm ? (
                     <label className="flex items-start gap-2 text-sm text-slate-700">
                       <input
                         type="checkbox"

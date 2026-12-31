@@ -1,5 +1,6 @@
 import { createBrowserClient } from '@/lib/supabase/client';
 import { daysBetween, parseDate } from './format';
+import { listPublishedPartnerIds } from './published-partners';
 import type { OpsContract, OpsFutureProperty, OpsStats } from './types';
 
 function emptyStats(): OpsStats {
@@ -301,8 +302,9 @@ export async function loadOpsStats(uid: string): Promise<OpsStats> {
         return count ?? 0;
       }
       stats.clientsCount = await countRole('client');
-      stats.partnersCount = await countRole('patrimonial_partner');
       stats.agentsCount = await countRole('certified_agent');
+      const publishedPartners = await listPublishedPartnerIds();
+      stats.partnersCount = publishedPartners.length;
     } catch {
       /* RLS may block — keep zeros */
     }

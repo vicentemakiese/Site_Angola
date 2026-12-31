@@ -1,6 +1,6 @@
 # Agentes — Site_Angola / Kuteka
 
-**Repo:** https://github.com/EduardoZ121/Site_Angola  
+**Repo:** https://github.com/vicentemakiese/Site_Angola
 **Produção:** https://kutekalink.com  
 **Fase oficial:** Kuteka **v1.0 Beta — Operação** (Arquitectura encerrada).
 

@@ -14,12 +14,18 @@ import { ForbiddenPanel } from '@/modules/shell/components/ForbiddenPanel';
 import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { getHabitacaoCopy } from '../content';
+import { useRoleExperience } from '@/modules/shell/components/RoleExperienceProvider';
+import { readRetiredDemoCodes, rememberRetiredDemo, withDemoShowcase } from '../lib/demo-showcase';
 import {
   exploreActivePropertiesPage,
   getClientPreferences,
+  listDemoPublications,
+  retireDemoPublication,
   type HousingPropertyRow,
 } from '../services/housing-client';
 import { PropertyCard } from './PropertyCard';
+import { PropertyMapPanel } from '@/modules/listings/components/PropertyMapPanel';
+import { ClientNormalAds } from '@/modules/client-area/components/ClientNormalAds';
 
 const PAGE_SIZE = 12;
 
@@ -38,6 +44,7 @@ export function ExploreListClient() {
   const searchParams = useSearchParams();
   const futureMode = searchParams?.get('disponibilidade') === 'futura';
   const { session, status: sessionStatus, error: sessionError } = useAppSession();
+  const { mode, ready } = useRoleExperience();
   const canExplore =
     sessionStatus === 'ready' && !!session?.permissions.includes('housing.explore');
   const accessPending = sessionStatus === 'loading';
@@ -56,6 +63,7 @@ export function ExploreListClient() {
   const [city, setCity] = useState('');
   const [propertyType, setPropertyType] = useState('');
   const [query, setQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
 
   const sentinelRef = useRef<HTMLDivElement>(null);
   const inflight = useRef(false);
@@ -83,8 +91,21 @@ export function ExploreListClient() {
         if (replace) setRows([]);
         setHasMore(false);
       } else {
+        const openFeed =
+          replace &&
+          !nextFilters.futureAvailability &&
+          !nextFilters.query &&
+          !nextFilters.purpose &&
+          !nextFilters.province &&
+          !nextFilters.city &&
+          !nextFilters.propertyType;
+        let nextRows = result.data.rows;
+        if (openFeed) {
+          const demos = await listDemoPublications();
+          nextRows = withDemoShowcase(nextRows, demos, readRetiredDemoCodes());
+        }
         setError(null);
-        setRows((prev) => (replace ? result.data.rows : [...prev, ...result.data.rows]));
+        setRows((prev) => (replace ? nextRows : [...prev, ...result.data.rows]));
         setOffset(result.data.nextOffset);
         setHasMore(result.data.hasMore);
       }
@@ -95,6 +116,18 @@ export function ExploreListClient() {
     },
     [],
   );
+
+  const canRetireDemo =
+    mode === 'founder' ||
+    mode === 'administrator' ||
+    mode === 'super_administrator' ||
+    !!session?.permissions.includes('admin.panel');
+
+  async function retireDemo(row: HousingPropertyRow) {
+    rememberRetiredDemo(row.code);
+    await retireDemoPublication(row.id);
+    setRows((prev) => prev.filter((item) => item.code !== row.code));
+  }
 
   function applyFilters(next: Filters) {
     setFilters(next);
@@ -188,6 +221,8 @@ export function ExploreListClient() {
             </Link>
           </div>
         </header>
+
+        {ready && mode === 'client' ? <ClientNormalAds /> : null}
 
         {accessPending ? <SoftListSlot pending /> : null}
         {denied ? (
@@ -289,6 +324,22 @@ export function ExploreListClient() {
                   {rows.length}
                   {hasMore ? '+' : ''} {copy.results}
                 </Text>
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant={viewMode === 'list' ? 'primary' : 'secondary'}
+                    onClick={() => setViewMode('list')}
+                  >
+                    {copy.viewList}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={viewMode === 'map' ? 'primary' : 'secondary'}
+                    onClick={() => setViewMode('map')}
+                  >
+                    {copy.viewMap}
+                  </Button>
+                </div>
               </div>
             </form>
 
@@ -335,13 +386,48 @@ export function ExploreListClient() {
 
               {rows.length > 0 ? (
                 <>
-                  <ul className="grid gap-4 sm:grid-cols-2">
-                    {rows.map((row) => (
-                      <li key={row.id} className="kuteka-feed-item">
-                        <PropertyCard row={row} />
-                      </li>
-                    ))}
-                  </ul>
+                  {viewMode === 'map' ? (
+                    <div className="flex flex-col gap-4">
+                      {rows.filter((row) => row.latitude != null && row.longitude != null)
+                        .length === 0 ? (
+                        <Text className="text-sm text-slate-600">{copy.mapEmpty}</Text>
+                      ) : (
+                        rows
+                          .filter((row) => row.latitude != null && row.longitude != null)
+                          .map((row) => (
+                            <div key={row.id} className="flex flex-col gap-2">
+                              <Link
+                                href={`/app/habitacao/detalhe?id=${encodeURIComponent(row.id)}`}
+                                className="text-sm font-medium text-slate-900 underline-offset-2 hover:underline"
+                              >
+                                {row.title}
+                              </Link>
+                              <PropertyMapPanel
+                                latitude={row.latitude}
+                                longitude={row.longitude}
+                                locationExact={row.location_exact}
+                                neighborhood={row.neighborhood}
+                                city={row.city}
+                                province={row.province}
+                              />
+                            </div>
+                          ))
+                      )}
+                    </div>
+                  ) : (
+                    <ul className="grid gap-4 sm:grid-cols-2">
+                      {rows.map((row) => (
+                        <li key={row.id} className="kuteka-feed-item">
+                          <PropertyCard
+                            row={row}
+                            onRetireDemo={
+                              row.is_demo && canRetireDemo ? () => void retireDemo(row) : undefined
+                            }
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div ref={sentinelRef} className="h-8 w-full" aria-hidden />
                   {loadingMore ? (
                     <p className="py-2 text-center text-xs text-slate-500">{copy.loadingMore}</p>

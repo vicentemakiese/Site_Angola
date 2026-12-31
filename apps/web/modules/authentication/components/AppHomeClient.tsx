@@ -27,7 +27,7 @@ export function AppHomeClient() {
   const { locale } = useLocale();
   const copy = getAuthCopy(locale);
   const { session, status, error } = useAppSession();
-  const { mode, effectivePermissions } = useRoleExperience();
+  const { mode, effectivePermissions, ready } = useRoleExperience();
 
   useEffect(() => {
     if (status !== 'ready' || !session) return;
@@ -87,53 +87,63 @@ export function AppHomeClient() {
     mode === 'certified_agent' ||
     (mode === 'patrimonial_partner' && canHousing);
 
+  const clientHome = ready && mode === 'client';
+
   return (
-    <div className="flex flex-col gap-4">
-      <header className="kuteka-detail-panel flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <p className="kuteka-detail-eyebrow">{modeBadgeLabel(mode, locale)}</p>
-          <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
-            {greetingName ? `${copy.app.welcome}, ${greetingName}` : copy.app.welcomeAnonymous}
-          </h1>
-          <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {profile.homeCtas.map((cta) => (
+    <div className="flex flex-col gap-4" data-client-home={clientHome ? 'true' : undefined}>
+      {clientHome ? null : (
+        <header className="kuteka-detail-panel flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="kuteka-detail-eyebrow">{modeBadgeLabel(mode, locale)}</p>
+            <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
+              {greetingName ? `${copy.app.welcome}, ${greetingName}` : copy.app.welcomeAnonymous}
+            </h1>
+            <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {profile.homeCtas.map((cta) => (
+              <Link
+                key={`${cta.href}-${cta.labelKey}`}
+                href={cta.href}
+                className={cn(
+                  buttonVariants({
+                    variant: cta.primary ? 'primary' : 'secondary',
+                    size: 'sm',
+                  }),
+                  'w-fit',
+                )}
+              >
+                {ROLE_HOME_CTA_LABELS_PT[cta.labelKey]}
+              </Link>
+            ))}
+          </div>
+        </header>
+      )}
+
+      {clientHome && showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
+
+      {clientHome ? null : (
+        <>
+          <aside className="kuteka-detail-panel flex flex-col gap-2 border border-brand-200/70 bg-brand-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-slate-900">{copy.app.betaWelcomeTitle}</p>
+              <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
+            </div>
             <Link
-              key={`${cta.href}-${cta.labelKey}`}
-              href={cta.href}
-              className={cn(
-                buttonVariants({
-                  variant: cta.primary ? 'primary' : 'secondary',
-                  size: 'sm',
-                }),
-                'w-fit',
-              )}
+              href="/app/ajuda"
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit shrink-0')}
             >
-              {ROLE_HOME_CTA_LABELS_PT[cta.labelKey]}
+              {copy.app.betaWelcomeCta}
             </Link>
-          ))}
-        </div>
-      </header>
+          </aside>
 
-      <aside className="kuteka-detail-panel flex flex-col gap-2 border border-brand-200/70 bg-brand-50/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-slate-900">{copy.app.betaWelcomeTitle}</p>
-          <p className="text-sm text-stone-700">{copy.app.betaWelcomeBody}</p>
-        </div>
-        <Link
-          href="/app/ajuda"
-          className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'w-fit shrink-0')}
-        >
-          {copy.app.betaWelcomeCta}
-        </Link>
-      </aside>
+          <RoleMissionPanel mode={mode} />
 
-      <RoleMissionPanel mode={mode} />
+          <RoleHomeDashboard session={session} />
 
-      <RoleHomeDashboard session={session} />
-
-      {showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
+          {showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
+        </>
+      )}
     </div>
   );
 }

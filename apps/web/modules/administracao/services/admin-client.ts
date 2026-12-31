@@ -49,6 +49,47 @@ export async function fetchPlatformStats(): Promise<
   }
 }
 
+export async function listSupervisorLinks(): Promise<
+  { ok: true; data: { supervisor_id: string; agent_id: string }[] } | { ok: false; message: string }
+> {
+  try {
+    const client = createBrowserClient();
+    const { data, error } = await client
+      .from('supervisor_agents')
+      .select('supervisor_id, agent_id')
+      .limit(200);
+    if (error) return { ok: false, message: error.message };
+    return {
+      ok: true,
+      data: (data ?? []).map((row) => ({
+        supervisor_id: row.supervisor_id as string,
+        agent_id: row.agent_id as string,
+      })),
+    };
+  } catch {
+    return { ok: false, message: 'Não foi possível ler a equipa.' };
+  }
+}
+
+export async function setSupervisorAgent(input: {
+  supervisorId: string;
+  agentId: string;
+  assign: boolean;
+}): Promise<{ ok: true } | { ok: false; message: string }> {
+  try {
+    const client = createBrowserClient();
+    const { error } = await client.rpc('set_supervisor_agent', {
+      p_supervisor_id: input.supervisorId,
+      p_agent_id: input.agentId,
+      p_assign: input.assign,
+    });
+    if (error) return { ok: false, message: error.message };
+    return { ok: true };
+  } catch {
+    return { ok: false, message: 'Não foi possível gravar a equipa.' };
+  }
+}
+
 export async function listAdminUsers(): Promise<
   { ok: true; data: AdminUserRow[] } | { ok: false; message: string }
 > {

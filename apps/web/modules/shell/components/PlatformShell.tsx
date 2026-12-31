@@ -14,11 +14,17 @@ import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { getShellCopy } from '../content';
 import { groupNavItems, isNavItemActive, visibleNavItems } from '../nav';
 import { NavIcon } from '../nav-icons';
+import { KaiDesk } from '@/modules/ops/components/KaiDesk';
+import { PlatformSearch } from './PlatformSearch';
 import { AtmosphereBackground } from './AtmosphereBackground';
 import { RoleRouteGuard } from './RoleRouteGuard';
 import { TopbarActions } from './TopbarActions';
 import { UserMenu } from './UserMenu';
 import { useRoleExperience } from './RoleExperienceProvider';
+import { mobilePrimaryNavItems } from '@/modules/pwa/lib/mobile-nav';
+import { ClientPremiumAds } from '@/modules/client-area/components/ClientPremiumAds';
+import { ClientPremiumAdsProvider } from '@/modules/client-area/components/ClientPremiumAdsProvider';
+import { ClientInstitutionalMenu } from '@/modules/client-area/components/ClientInstitutionalMenu';
 
 type PlatformShellProps = {
   children: ReactNode;
@@ -26,13 +32,31 @@ type PlatformShellProps = {
   sessionStatus: 'loading' | 'ready' | 'error';
 };
 
-function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+function NavList({
+  pathname,
+  onNavigate,
+  session,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+  session: AppSessionData | null;
+}) {
   const { locale } = useLocale();
   const shell = getShellCopy(locale);
   const { mode, effectivePermissions } = useRoleExperience();
   const items = visibleNavItems(effectivePermissions, mode);
   const groups = groupNavItems(items);
   const showGroupHeaders = mode === 'client_partner' || groups.length > 2;
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const filteredGroups = groups
+    .map(({ group, items: groupItems }) => ({
+      group,
+      items: groupItems.filter(
+        (item) => !q || shell.items[item.labelKey].toLowerCase().includes(q),
+      ),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <div className="flex flex-col gap-3 p-3">
@@ -43,7 +67,19 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
         <p className="mt-0.5 text-sm font-bold text-white">{modeBadgeLabel(mode, locale)}</p>
       </div>
 
-      {groups.map(({ group, items: groupItems }) => (
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Filtrar destinos do menu"
+        aria-label="Filtrar destinos do menu"
+        className="w-full rounded-kuteka border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-300"
+      />
+
+      {filteredGroups.length === 0 ? (
+        <p className="px-3 text-sm text-slate-300">Nenhum destino neste menu.</p>
+      ) : null}
+
+      {filteredGroups.map(({ group, items: groupItems }) => (
         <div key={group}>
           {showGroupHeaders && group !== 'geral' ? (
             <p className="mb-1 px-3 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-slate-400">
@@ -94,6 +130,8 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
           </ul>
         </div>
       ))}
+
+      <ClientInstitutionalMenu session={session} onNavigate={onNavigate} />
     </div>
   );
 }
@@ -123,7 +161,9 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
   const drawerId = useId();
   const drawerTitleId = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { mode } = useRoleExperience();
+  const { mode, effectivePermissions, ready } = useRoleExperience();
+  const clientArea = ready && mode === 'client';
+  const mobileItems = mobilePrimaryNavItems(visibleNavItems(effectivePermissions, mode));
 
   const roleLabels: Record<string, string> = {
     client: auth.onboarding.roles.client,
@@ -164,10 +204,10 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
       >
         <ShellBrand />
         <nav
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
           aria-label={shell.navAria}
         >
-          <NavList pathname={pathname} />
+          <NavList pathname={pathname} session={session} />
         </nav>
       </aside>
 
@@ -220,17 +260,84 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
           ref={scrollRef}
           className="kuteka-app-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain"
         >
-          <main className="kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 sm:px-6 sm:py-6">
-            <div className="flex flex-col gap-5">
-              <RoleRouteGuard>{children}</RoleRouteGuard>
-            </div>
+          <main
+            className={
+              clientArea
+                ? 'kuteka-app-main mx-auto w-full max-w-7xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6'
+                : 'kuteka-app-main mx-auto w-full max-w-4xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-6'
+            }
+          >
+            {clientArea ? (
+              <ClientPremiumAdsProvider>
+                <div
+                  className="flex flex-col gap-5 xl:flex-row xl:items-stretch"
+                  data-client-three-column="true"
+                >
+                  <div className="flex min-w-0 flex-1 flex-col gap-5">
+                    <PlatformSearch />
+                    <RoleRouteGuard>{children}</RoleRouteGuard>
+                  </div>
+                  <div
+                    className="relative hidden xl:flex xl:w-72 xl:shrink-0 xl:flex-col"
+                    data-client-premium-desktop="true"
+                  >
+                    <ClientPremiumAds />
+                  </div>
+                </div>
+              </ClientPremiumAdsProvider>
+            ) : (
+              <div className="flex flex-col gap-5">
+                <PlatformSearch />
+                <RoleRouteGuard>{children}</RoleRouteGuard>
+              </div>
+            )}
           </main>
         </div>
       </div>
 
+      <nav
+        className="kuteka-glass-chrome fixed inset-x-0 bottom-0 z-30 border-t border-white/10 md:hidden"
+        aria-label={shell.mobileNavAria}
+      >
+        <ul className="grid grid-cols-5 gap-1 px-1 py-1.5">
+          {mobileItems.map((item) => {
+            const active = isNavItemActive(item, pathname);
+            return (
+              <li key={item.id}>
+                <Link
+                  href={item.href!}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-kuteka px-1 text-[0.65rem] font-medium',
+                    active ? 'bg-[#f0a91f] text-[#08263f]' : 'text-slate-200',
+                  )}
+                >
+                  <NavIcon labelKey={item.labelKey} className="size-4" />
+                  <span className="max-w-full truncate">{shell.items[item.labelKey]}</span>
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <button
+              type="button"
+              className="flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-kuteka px-1 text-[0.65rem] font-medium text-slate-200"
+              aria-expanded={drawerOpen}
+              aria-controls={drawerId}
+              onClick={() => setDrawerOpen(true)}
+            >
+              <span aria-hidden className="text-base leading-none">
+                ☰
+              </span>
+              {shell.openMenu}
+            </button>
+          </li>
+        </ul>
+      </nav>
+
       {drawerOpen ? (
         <div
-          className="fixed inset-0 z-40 md:hidden"
+          className="fixed inset-0 z-[90] md:hidden"
           role="dialog"
           aria-modal="true"
           aria-labelledby={drawerTitleId}
@@ -264,12 +371,20 @@ export function PlatformShell({ children, session, sessionStatus }: PlatformShel
                 {shell.closeMenu}
               </button>
             </div>
-            <nav className="min-h-0 flex-1 overflow-y-auto" aria-label={shell.navAria}>
-              <NavList pathname={pathname} onNavigate={() => setDrawerOpen(false)} />
+            <nav
+              className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
+              aria-label={shell.navAria}
+            >
+              <NavList
+                pathname={pathname}
+                session={session}
+                onNavigate={() => setDrawerOpen(false)}
+              />
             </nav>
           </aside>
         </div>
       ) : null}
+      <KaiDesk mode={mode} />
     </div>
   );
 }

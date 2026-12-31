@@ -9,9 +9,24 @@ describe('activatePropertySchema', () => {
       purpose: 'rent',
       managementLevel: 'announce_only',
       requestedServices: ['announce'],
+      locationConfirmed: true,
     });
     expect(parsed.requestedServices).toEqual(['announce']);
     expect(parsed.unfinishedIntent).toBe('none');
+  });
+
+  it('accepts lodging and condominium types', () => {
+    for (const propertyType of ['hotel', 'motel', 'lodging', 'condominium'] as const) {
+      const parsed = activatePropertySchema.parse({
+        title: 'Unidade Talatona',
+        propertyType,
+        purpose: 'rent',
+        managementLevel: 'announce_only',
+        requestedServices: ['announce'],
+        locationConfirmed: true,
+      });
+      expect(parsed.propertyType).toBe(propertyType);
+    }
   });
 
   it('rejects short titles', () => {
@@ -22,6 +37,7 @@ describe('activatePropertySchema', () => {
         purpose: 'sale',
         managementLevel: 'announce_only',
         requestedServices: ['announce'],
+        locationConfirmed: true,
       }),
     ).toThrow();
   });
@@ -35,6 +51,18 @@ describe('activatePropertySchema', () => {
       requestedServices: ['construction_finish'],
       constructionStatus: 'partial',
       unfinishedIntent: 'none',
+      locationConfirmed: true,
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it('requires the partner to confirm location before save', () => {
+    const result = activatePropertySchema.safeParse({
+      title: 'Residência Maianga',
+      propertyType: 'apartment',
+      purpose: 'rent',
+      managementLevel: 'announce_only',
+      requestedServices: ['announce'],
     });
     expect(result.success).toBe(false);
   });
@@ -46,6 +74,7 @@ describe('activatePropertySchema', () => {
       purpose: 'rent',
       managementLevel: 'announce_only',
       requestedServices: ['announce'],
+      locationConfirmed: true,
       suites: 2,
       parkingSpaces: 1,
       furnished: true,

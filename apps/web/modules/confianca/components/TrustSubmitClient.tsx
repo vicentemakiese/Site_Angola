@@ -25,6 +25,8 @@ export function TrustSubmitClient() {
 
   const [docType, setDocType] = useState<(typeof TRUST_DOC_TYPES)[number]>('identity');
   const [notes, setNotes] = useState('');
+  const [frontFile, setFrontFile] = useState<File | null>(null);
+  const [backFile, setBackFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -34,10 +36,13 @@ export function TrustSubmitClient() {
     setSaving(true);
     setError(null);
     setMessage(null);
-    const result = await submitTrustDocument({
-      docType,
-      notes: notes.trim() || null,
-    });
+    const result = await submitTrustDocument(
+      {
+        docType,
+        notes: notes.trim() || null,
+      },
+      { front: frontFile, back: backFile },
+    );
     setSaving(false);
     if (!result.ok) {
       setError(result.message);
@@ -96,6 +101,26 @@ export function TrustSubmitClient() {
                     </option>
                   ))}
                 </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5 text-sm">
+                <span className="font-medium text-slate-800">{copy.fields.frontFile}</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  onChange={(e) => setFrontFile(e.target.files?.[0] ?? null)}
+                  className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-slate-900"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5 text-sm">
+                <span className="font-medium text-slate-800">{copy.fields.backFile}</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  onChange={(e) => setBackFile(e.target.files?.[0] ?? null)}
+                  className="rounded-kuteka border border-slate-300 bg-white px-3 py-2 text-slate-900"
+                />
               </label>
 
               <label className="flex flex-col gap-1.5 text-sm">

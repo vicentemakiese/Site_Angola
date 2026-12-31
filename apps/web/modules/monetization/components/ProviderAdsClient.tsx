@@ -39,8 +39,8 @@ export function ProviderAdsClient() {
         <p className="kuteka-detail-eyebrow">Publicidade · preparada, não activa</p>
         <Heading level={1}>Publicidade e destaque</Heading>
         <Text className="mt-1 text-slate-700">
-          O prestador vê o caminho. O dinheiro real, o preço e a duração oficial ficam com o Founder.
-          Nada nesta página cobra Kz.
+          O prestador vê o caminho. O dinheiro real, o preço e a duração oficial ficam com o
+          Founder. Nada nesta página cobra Kz.
         </Text>
         <div className="mt-4">
           <ProviderNetworkNav current="/app/servicos/publicidade" />
@@ -55,9 +55,17 @@ export function ProviderAdsClient() {
         ))}
       </section>
       <section className="kuteka-detail-panel p-5 text-sm text-slate-700">
-        <p>Fluxo quando o pagamento existir: criar → KAI → Founder → pagamento → publicação → fim → relatório.</p>
-        <p className="mt-2">Nesta Beta o passo de pagamento está bloqueado. A campanha pode ser criada inactiva.</p>
-        <Link href="/app/servicos/campanhas" className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'mt-4')}>
+        <p>
+          Fluxo quando o pagamento existir: criar → KAI → Founder → pagamento → publicação → fim →
+          relatório.
+        </p>
+        <p className="mt-2">
+          Nesta Beta o passo de pagamento está bloqueado. A campanha pode ser criada inactiva.
+        </p>
+        <Link
+          href="/app/servicos/campanhas"
+          className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'mt-4')}
+        >
           Abrir campanhas
         </Link>
       </section>

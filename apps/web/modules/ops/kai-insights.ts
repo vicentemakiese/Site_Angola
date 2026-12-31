@@ -92,9 +92,9 @@ export function buildKaiInsights(mode: ExperienceMode, stats: OpsStats): KaiInsi
     if (stats.monthlyRevenueAoa > 0) {
       insights.push({
         id: 'p-rent',
-        tone: 'predict',
-        title: 'Ajuste de renda sugerido (+6%)',
-        body: `Com base na procura actual, a receita mensal poderia aproximar-se de ${formatAoa(stats.monthlyRevenueAoa * 1.06)}.`,
+        tone: 'info',
+        title: 'Receita mensal registada',
+        body: `O que está na base é ${formatAoa(stats.monthlyRevenueAoa)}. A KAI não sugere um aumento que ninguém decidiu.`,
         href: '/app/patrimonios',
       });
     }

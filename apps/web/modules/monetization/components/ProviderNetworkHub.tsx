@@ -43,33 +43,51 @@ export function ProviderNetworkHub() {
       <section className="grid gap-3 sm:grid-cols-2">
         <article className="kuteka-detail-panel p-5">
           <h2 className="text-sm font-semibold text-slate-900">1. Serviço</h2>
-          <p className="mt-1 text-sm text-slate-700">O prestador executa o trabalho e recebe o pedido.</p>
-          <Link href="/app/servicos" className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'mt-3')}>
+          <p className="mt-1 text-sm text-slate-700">
+            O prestador executa o trabalho e recebe o pedido.
+          </p>
+          <Link
+            href="/app/servicos"
+            className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'mt-3')}
+          >
             Abrir serviços
           </Link>
         </article>
         <article className="kuteka-detail-panel p-5">
           <h2 className="text-sm font-semibold text-slate-900">2. Publicação</h2>
-          <p className="mt-1 text-sm text-slate-700">A ficha mostra quem é, onde trabalha e o que faz.</p>
-          <Link href="/app/servicos/encontrar" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}>
+          <p className="mt-1 text-sm text-slate-700">
+            A ficha mostra quem é, onde trabalha e o que faz.
+          </p>
+          <Link
+            href="/app/servicos/encontrar"
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}
+          >
             Encontrar prestador
           </Link>
         </article>
         <article className="kuteka-detail-panel p-5">
           <h2 className="text-sm font-semibold text-slate-900">3. Publicidade</h2>
           <p className="mt-1 text-sm text-slate-700">
-            Destaque e campanha aumentam a visibilidade. O preço não está fixo e o pagamento real está desligado.
+            Destaque e campanha aumentam a visibilidade. O preço não está fixo e o pagamento real
+            está desligado.
           </p>
-          <Link href="/app/servicos/publicidade" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}>
+          <Link
+            href="/app/servicos/publicidade"
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}
+          >
             Ver publicidade
           </Link>
         </article>
         <article className="kuteka-detail-panel p-5">
           <h2 className="text-sm font-semibold text-slate-900">Entrar na rede</h2>
           <p className="mt-1 text-sm text-slate-700">
-            Pedido → análise do Founder → activo. Enquanto está pendente, a ficha não aparece ao público.
+            Pedido → análise do Founder → activo. Enquanto está pendente, a ficha não aparece ao
+            público.
           </p>
-          <Link href="/app/servicos/tornar-se" className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}>
+          <Link
+            href="/app/servicos/tornar-se"
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'mt-3')}
+          >
             Tornar-se prestador
           </Link>
         </article>
@@ -78,13 +96,16 @@ export function ProviderNetworkHub() {
       <section className="kuteka-detail-panel p-5">
         <h2 className="text-sm font-semibold text-slate-900">Categorias do ecossistema</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Limpeza, mudanças, remodelação, jardinagem e segurança já têm código próprio. Catering, frio,
-          piscinas, mobiliário, logística e construção entram em Outros até o Founder alargar o catálogo.
-          A comissão não está escrita nesta página: segue a regra já configurável.
+          Limpeza, mudanças, remodelação, jardinagem e segurança já têm código próprio. Catering,
+          frio, piscinas, mobiliário, logística e construção entram em Outros até o Founder alargar
+          o catálogo. A comissão não está escrita nesta página: segue a regra já configurável.
         </p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {ECOSYSTEM.map((name) => (
-            <li key={name} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-800">
+            <li
+              key={name}
+              className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-800"
+            >
               {name}
             </li>
           ))}

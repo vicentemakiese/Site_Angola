@@ -303,6 +303,10 @@ export const monetizationCopyEn: MonetizationCopy = {
     },
     providerCategories: {
       all: 'All',
+      agency: 'Real-estate agency',
+      bank: 'Bank and housing credit',
+      condo: 'Building management',
+      construction: 'Construction',
       cleaning: 'Cleaning',
       moving: 'Moving',
       painting: 'Painting',

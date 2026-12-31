@@ -3,6 +3,7 @@
 **Companion:** `supabase/tests/rls_permission_matrix_doc.sql`  
 **Helpers:** `packages/auth` (`assertClientDeniedSensitive`, matrix helpers)  
 **Last ecosystem pass:** migrations 0043–0048
+**Governance pass:** migration 0052 (grants + payments.manage; Super Admin without automatic finance.manage)
 
 ## Must remain true
 

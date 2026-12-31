@@ -28,6 +28,8 @@ import { FeatureFlagsPanel } from './super/FeatureFlagsPanel';
 import { CampaignsPanel } from './super/CampaignsPanel';
 import { KoccCenterClient } from '@/modules/kocc/components/KoccCenterClient';
 import { InstitutionalCenterClient } from '@/modules/kocc/components/InstitutionalCenterClient';
+import { ContinuityRiskPanel } from '@/modules/kocc/components/ContinuityRiskPanel';
+import { OpeningSettingsPanel } from '@/modules/kocc/components/OpeningSettingsPanel';
 
 type TabKey =
   | 'revenue'
@@ -79,10 +81,13 @@ export function SuperCommandCenter() {
   const copy = getFinanceCopy(locale);
   const { session, status: sessionStatus, error: sessionError } = useAppSession();
   const canManage = sessionStatus === 'ready' && !!session?.permissions.includes('finance.manage');
+  const canManagePayments =
+    sessionStatus === 'ready' && !!session?.permissions.includes('payments.manage');
   const canRead =
     sessionStatus === 'ready' &&
     (!!session?.permissions.includes('finance.read') ||
-      !!session?.permissions.includes('finance.manage'));
+      !!session?.permissions.includes('finance.manage') ||
+      !!session?.permissions.includes('founder.manage'));
   const accessPending = sessionStatus === 'loading';
   const denied = sessionStatus === 'ready' && !canRead;
 
@@ -131,9 +136,15 @@ export function SuperCommandCenter() {
     crm: <CrmPanel canManage={canManage} />,
     exports: <ExportPanel canManage={canManage} />,
     invoices: <InvoicesPanel canManage={canManage} />,
-    payengine: <PayEnginePanel canManage={canManage} />,
-    gateways: <GatewaysPanel canManage={canManage} />,
-    flags: <FeatureFlagsPanel canManage={canManage} />,
+    payengine: <PayEnginePanel canManage={canManagePayments} />,
+    gateways: <GatewaysPanel canManage={canManagePayments} />,
+    flags: (
+      <>
+        <FeatureFlagsPanel canManage={canManage} />
+        <OpeningSettingsPanel />
+        <ContinuityRiskPanel />
+      </>
+    ),
     campaigns: <CampaignsPanel canManage={canManage} />,
     kocc: <KoccCenterClient canManage={canManage} />,
     institutional: <InstitutionalCenterClient canManage={canManage} />,

@@ -62,6 +62,7 @@ describe('shell nav', () => {
       ['platform.access', 'properties.manage', 'contracts.manage', 'trust.manage'],
       'patrimonial_partner',
     );
+    expect(items.some((i) => i.id === 'parceiroHub' && i.href === '/app/parceiro')).toBe(true);
     expect(items.some((i) => i.id === 'patrimonios')).toBe(true);
     expect(items.some((i) => i.id === 'ativar')).toBe(true);
     expect(items.some((i) => i.id === 'explorar')).toBe(false);

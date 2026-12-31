@@ -175,6 +175,9 @@ export function TrustHubClient() {
                         {row.notes ? (
                           <p className="mt-1 text-sm text-slate-600">{row.notes}</p>
                         ) : null}
+                        {row.front_storage_path || row.back_storage_path ? (
+                          <p className="mt-1 text-xs text-slate-500">{copy.fileAttached}</p>
+                        ) : null}
                       </div>
                       <Badge
                         variant={

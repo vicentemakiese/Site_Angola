@@ -23,6 +23,11 @@ export const segurancaCopyFr: SegurancaCopy = {
   mfaLabel: '2FA',
   mfaActive: 'Actif',
   mfaPreparing: 'Prêt — activation à venir',
+  mfaEnroll: 'Activer le 2FA (TOTP)',
+  mfaCode: 'Code de l’application d’authentification',
+  mfaConfirm: 'Confirmer le 2FA',
+  mfaSecretHint:
+    'Conservez le secret dans un authentificateur. Le 2FA n’est actif qu’après confirmation du code.',
   infraReady: 'Infra prête',
   phoneVerifySection: {
     title: 'Vérifier le téléphone (OTP SMS)',
@@ -68,6 +73,8 @@ export const segurancaCopyFr: SegurancaCopy = {
   actions: {
     sandboxHint: 'Sandbox : utilisez le code {code}',
     codeSent: 'Code envoyé. Saisissez les 6 chiffres ci-dessous.',
+    codeGeneratedSandbox:
+      'Code de test généré. Aucun SMS réel n’a été envoyé. Saisissez les 6 chiffres ci-dessous.',
     phoneVerified: 'Téléphone vérifié avec succès.',
     sessionRevoked: 'Session marquée comme terminée.',
   },

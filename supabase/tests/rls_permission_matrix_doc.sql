@@ -18,7 +18,16 @@
 --
 -- finance.manage:
 --   ✗ client role alone
---   ✓ super_administrator / explicit finance.manage grant
+--   ✗ super_administrator by role alone (0052)
+--   ✓ founder role / explicit finance.manage grant
+--
+-- payments.manage:
+--   ✓ founder role / platform owner / explicit grant
+--   ✗ co_founder / super_administrator without grant
+--
+-- user_permission_grants:
+--   ✓ active grant included in user_has_permission
+--   ✓ revoked grant ignored
 --
 -- availability notify (0047):
 --   UPDATE properties status draft→active OR lifecycle→publicado

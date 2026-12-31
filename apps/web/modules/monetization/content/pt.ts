@@ -304,6 +304,10 @@ export const monetizationCopyPt = {
     },
     providerCategories: {
       all: 'Todas',
+      agency: 'Agência imobiliária',
+      bank: 'Banco e crédito à habitação',
+      condo: 'Administração de condomínio',
+      construction: 'Construção',
       cleaning: 'Limpeza',
       moving: 'Mudanças',
       painting: 'Pintura',

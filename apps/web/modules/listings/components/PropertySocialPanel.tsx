@@ -102,9 +102,11 @@ function actionChipClass(active: boolean, accent?: boolean): string {
 export function PropertySocialPanel({
   propertyId,
   propertyTitle,
+  isDemo = false,
 }: {
   propertyId: string;
   propertyTitle?: string | null;
+  isDemo?: boolean;
 }) {
   const { locale } = useLocale();
   const copy = getListingsCopy(locale).social;
@@ -445,16 +447,18 @@ export function PropertySocialPanel({
             {copy.comments}
             <span className="tabular-nums opacity-80">{loaded ? summary.comments : '·'}</span>
           </button>
-          <button
-            type="button"
-            className={actionChipClass(open === 'ask')}
-            onClick={() => togglePanel('ask')}
-            aria-expanded={open === 'ask'}
-          >
-            <span aria-hidden>❓</span>
-            {copy.ask}
-            <span className="tabular-nums opacity-80">{loaded ? summary.questions : '·'}</span>
-          </button>
+          {isDemo ? null : (
+            <button
+              type="button"
+              className={actionChipClass(open === 'ask')}
+              onClick={() => togglePanel('ask')}
+              aria-expanded={open === 'ask'}
+            >
+              <span aria-hidden>❓</span>
+              {copy.ask}
+              <span className="tabular-nums opacity-80">{loaded ? summary.questions : '·'}</span>
+            </button>
+          )}
           <a href="#avaliacoes" className={actionChipClass(false)}>
             <span aria-hidden>★</span>
             {copy.evaluate}

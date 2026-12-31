@@ -1,6 +1,15 @@
 import { z } from 'zod';
 
-export const PROPERTY_TYPES = ['apartment', 'house', 'land', 'commercial'] as const;
+export const PROPERTY_TYPES = [
+  'apartment',
+  'house',
+  'land',
+  'commercial',
+  'hotel',
+  'motel',
+  'lodging',
+  'condominium',
+] as const;
 export const PROPERTY_PURPOSES = ['rent', 'sale', 'both'] as const;
 export const PROPERTY_STATUSES = ['draft', 'active', 'archived'] as const;
 
@@ -183,6 +192,8 @@ export const activatePropertySchema = z
       .max(180)
       .optional()
       .nullable(),
+    locationExact: z.boolean().optional().nullable(),
+    locationConfirmed: z.boolean().optional(),
     hasPipedWater: optionalBool,
     hasElectricity: optionalBool,
     hasGenerator: optionalBool,
@@ -195,6 +206,14 @@ export const activatePropertySchema = z
     nearTransport: optionalBool,
     commissionSettlement: z.enum(COMMISSION_SETTLEMENTS).optional().nullable(),
     status: z.enum(PROPERTY_STATUSES).optional(),
+    notYetAvailable: z.boolean().optional(),
+    expectedAvailableOn: z
+      .string()
+      .trim()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Indique a data como AAAA-MM-DD.')
+      .optional()
+      .or(z.literal('')),
+    availabilityNote: z.string().trim().max(300).optional().or(z.literal('')),
   })
   .superRefine((data, ctx) => {
     if (
@@ -205,6 +224,13 @@ export const activatePropertySchema = z
         code: z.ZodIssueCode.custom,
         message: 'Indique a intenção para o imóvel inacabado.',
         path: ['unfinishedIntent'],
+      });
+    }
+    if (data.locationConfirmed !== true) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Confirme a localização antes de guardar ou publicar.',
+        path: ['locationConfirmed'],
       });
     }
   });

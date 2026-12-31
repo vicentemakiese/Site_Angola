@@ -33,6 +33,10 @@ export const habitacaoCopyPt = {
   searchPlaceholder: 'Título, cidade, código…',
   applyFilters: 'Aplicar filtros',
   clearFilters: 'Limpar',
+  viewList: 'Lista',
+  viewMap: 'Mapa',
+  mapEmpty:
+    'Nenhum resultado desta página tem coordenadas. Abra a ficha para ver o mapa quando existirem.',
   pagePrev: 'Anterior',
   pageNext: 'Seguinte',
   pageOf: 'Página',
@@ -42,6 +46,8 @@ export const habitacaoCopyPt = {
   photoAriaTemplate: 'Fotografia: {title}',
   detail: {
     inactiveHint: 'Este anúncio pode já não estar activo.',
+    demoNotice:
+      'Demonstração Kuteka. Não é uma oferta real. Não permite reserva, contrato nem contacto comercial.',
     prepareContract: 'Preparar contrato',
     nextTitle: 'Continuar o percurso',
     stepAgent: 'Agente acompanha',
@@ -67,6 +73,10 @@ export const habitacaoCopyPt = {
     house: 'Moradia',
     land: 'Terreno',
     commercial: 'Comercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Alojamento',
+    condominium: 'Condomínio',
   },
   purposes: {
     rent: 'Arrendamento',

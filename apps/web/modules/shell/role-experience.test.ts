@@ -48,6 +48,7 @@ describe('role experience', () => {
       'properties.manage',
     ]);
     expect(canAccessPath('/app/patrimonios', effective).ok).toBe(true);
+    expect(canAccessPath('/app/parceiro', effective).ok).toBe(true);
   });
 
   it('resolves stored preference when still available', () => {
@@ -82,6 +83,35 @@ describe('role experience', () => {
     expect(homePathForExperience('founder')).toBe('/app/fundador');
     expect(homePathForExperience('service_provider')).toBe('/app/servicos');
     expect(homePathForExperience('supervisor')).toBe('/app/admin');
+  });
+
+  it('does not give Super Admin payment authority from the lens alone', () => {
+    const withoutGrant = permissionsForExperience('super_administrator', [
+      'platform.access',
+      'admin.panel',
+      'finance.read',
+      'finance.manage',
+    ]);
+    expect(withoutGrant).not.toContain('payments.manage');
+    const founder = permissionsForExperience('founder', [
+      'platform.access',
+      'founder.manage',
+      'finance.manage',
+      'payments.manage',
+    ]);
+    expect(founder).toContain('payments.manage');
+    expect(founder).toContain('finance.manage');
+  });
+
+  it('lets Super Admin open the command center with finance read only', () => {
+    const effective = permissionsForExperience('super_administrator', [
+      'platform.access',
+      'admin.panel',
+      'finance.read',
+    ]);
+    expect(canAccessPath('/app/super', effective).ok).toBe(true);
+    expect(effective).not.toContain('finance.manage');
+    expect(effective).not.toContain('payments.manage');
   });
 
   it('blocks the accountant cockpit without finance read', () => {

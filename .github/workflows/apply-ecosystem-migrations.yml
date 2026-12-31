@@ -1,4 +1,4 @@
-name: Apply ecosystem migrations (0043–0048)
+name: Apply pending ecosystem migrations
 
 on:
   workflow_dispatch:
@@ -15,10 +15,14 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          SUPABASE_PROJECT_REF: vhqwitbrpqaiutjbundo
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
+          if [ -z "$SUPABASE_PROJECT_REF" ]; then
+            echo "Missing SUPABASE_PROJECT_REF. Use the current project, not a stale ref."
+            exit 1
+          fi
           if [ -n "$SUPABASE_DB_URL" ]; then
-            supabase db push --db-url "$SUPABASE_DB_URL"
+            supabase db push --db-url "$SUPABASE_DB_URL" --include-all
           elif [ -n "$SUPABASE_ACCESS_TOKEN" ]; then
             echo "SUPABASE_ACCESS_TOKEN present but SUPABASE_DB_URL missing."
             echo "Add GitHub secret SUPABASE_DB_URL (postgres connection string) and re-run."

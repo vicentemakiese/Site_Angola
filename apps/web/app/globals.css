@@ -31,6 +31,16 @@ body {
   }
 }
 
+@keyframes kai-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
 .landing-hero-item {
   opacity: 0;
   animation: landing-fade-up 220ms ease-out forwards;
@@ -117,6 +127,122 @@ body {
 .kuteka-app-scroll {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
+}
+
+/* Desktop rail ads stay clear of the KAI bubble and open desk. */
+[data-client-premium-desktop='true'] [data-client-kai-safe='true'] {
+  padding-bottom: 6.5rem;
+}
+
+html[data-kai-open='true'] [data-client-premium-desktop='true'] [data-client-kai-safe='true'] {
+  padding-bottom: 8.5rem;
+}
+
+/* Keep KAI off listings, search, filters, ads, and important buttons. */
+html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+  z-index: 40;
+}
+
+@media (min-width: 1280px) {
+  html:has([data-client-premium-desktop='true']) [data-kai-root='true'] {
+    left: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 17.5rem;
+    align-items: flex-end;
+  }
+
+  html:has([data-client-premium-desktop='true']) [data-kai-root='true'] #kai-desk {
+    width: 17.5rem;
+    max-width: 17.5rem;
+    max-height: min(36vh, 16rem);
+    overflow-y: auto;
+  }
+
+  [data-client-premium-desktop='true'] [data-client-premium-ads='true'] {
+    padding-bottom: 7.5rem;
+  }
+
+  html[data-kai-open='true']:has([data-client-premium-desktop='true'])
+    [data-client-premium-desktop='true']
+    [data-client-premium-ads='true'] {
+    padding-bottom: 18rem;
+  }
+}
+
+/* Public landing: keep Começar and Explorar clear of the KAI bubble and open desk. */
+@media (max-width: 767px) {
+  html:has([data-landing-public='true']) [data-landing-cta='true'] {
+    padding-right: 5.75rem;
+  }
+
+  html[data-kai-open='true']:has([data-landing-public='true']) [data-kai-root='true'] {
+    top: 8.75rem;
+    bottom: auto;
+    right: 0.75rem;
+  }
+
+  html[data-kai-open='true']:has([data-landing-public='true']) [data-kai-root='true'] #kai-desk {
+    width: min(18.5rem, calc(100vw - 1.5rem));
+    max-height: min(42vh, 16rem);
+    overflow-y: auto;
+  }
+}
+
+/* On small screens KAI stays in the corner and must not cover listings, ads, or filters. */
+@media (max-width: 1279px) {
+  html:has([data-client-premium-ads='true']) [data-kai-root='true'] {
+    left: auto;
+    right: 0.75rem;
+    bottom: 5.75rem;
+  }
+
+  html[data-kai-open='true']:has([data-client-premium-ads='true'])
+    [data-kai-root='true']
+    #kai-desk {
+    width: min(18rem, calc(100vw - 1.5rem));
+    max-height: min(28vh, 12rem);
+    overflow-y: auto;
+  }
+}
+
+/* Institutional menu panels stay inside the drawer / sidebar. */
+[data-client-institutional-menu='true'] .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-client-institutional-menu='true'] .kuteka-detail-panel,
+[data-client-institutional-menu='true'] article {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Client home: KAI floats over the page. Cards keep nearly the full width. */
+@media (max-width: 1279px) {
+  html:has([data-client-home='true']) [data-listing-actions='true'] {
+    padding-right: 3.75rem;
+  }
+
+  html:has([data-client-home='true']) [data-client-in-feed-ad] article {
+    padding-right: 0;
+  }
+
+  html:has([data-client-home='true']) [data-client-in-feed-ad] .p-4 {
+    padding-right: 4.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  html:has([data-client-home='true']) .kuteka-app-main {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-bottom: 7.5rem;
+  }
+
+  html:has([data-client-home='true']) [data-kai-root='true'] {
+    right: 0.65rem;
+    bottom: 5.5rem;
+  }
 }
 
 .kuteka-feed-item {

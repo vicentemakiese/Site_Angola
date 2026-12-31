@@ -23,7 +23,7 @@ export function LandingClosing() {
           >
             {c.closing.phrase}
           </h2>
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex justify-center" data-landing-cta="true">
             <Link
               href={c.routes.start}
               className={cn(

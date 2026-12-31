@@ -36,6 +36,10 @@ export const habitacaoCopyFr: HabitacaoCopy = {
   searchPlaceholder: 'Titre, ville, code…',
   applyFilters: 'Appliquer les filtres',
   clearFilters: 'Effacer',
+  viewList: 'Liste',
+  viewMap: 'Carte',
+  mapEmpty:
+    'Aucun résultat de cette page n’a de coordonnées. Ouvrez la fiche pour voir la carte lorsqu’elles existent.',
   pagePrev: 'Précédent',
   pageNext: 'Suivant',
   pageOf: 'Page',
@@ -45,6 +49,8 @@ export const habitacaoCopyFr: HabitacaoCopy = {
   photoAriaTemplate: 'Photographie : {title}',
   detail: {
     inactiveHint: 'Cette annonce peut ne plus être active.',
+    demoNotice:
+      'Démonstration Kuteka. Ce n’est pas une offre réelle. Réservation, contrat et contact commercial sont désactivés.',
     prepareContract: 'Préparer un contrat',
     nextTitle: 'Continuer le parcours',
     stepAgent: 'L’Agent suit',
@@ -70,6 +76,10 @@ export const habitacaoCopyFr: HabitacaoCopy = {
     house: 'Villa',
     land: 'Terrain',
     commercial: 'Commercial',
+    hotel: 'Hôtel',
+    motel: 'Motel',
+    lodging: 'Hébergement',
+    condominium: 'Copropriété',
   },
   purposes: {
     rent: 'Location',

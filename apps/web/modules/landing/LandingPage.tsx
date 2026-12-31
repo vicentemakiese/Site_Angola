@@ -13,7 +13,7 @@ export function LandingPage() {
   const { locale } = useLocale();
   const c = getLandingCopy(locale);
   return (
-    <>
+    <div data-landing-public="true">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-kuteka focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-slate-900 focus:shadow"
@@ -28,6 +28,6 @@ export function LandingPage() {
         <LandingClosing />
       </main>
       <LandingFooter />
-    </>
+    </div>
   );
 }

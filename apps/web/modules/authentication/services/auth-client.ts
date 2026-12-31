@@ -35,6 +35,28 @@ function isRateLimitMessage(msg: string, status?: number): boolean {
   );
 }
 
+/** Map Auth recovery errors without revealing whether the account exists. */
+export function mapRecoveryRequestError(error: {
+  message?: string;
+  status?: number;
+  code?: string;
+}): AuthClientResult {
+  const msg = error.message ?? '';
+  const code = error.code ?? '';
+  if (isRateLimitMessage(`${msg} ${code}`, error.status)) {
+    return { ok: false, code: 'rate_limited', message: authCopy().common.rateLimited };
+  }
+  if (isMailDeliveryFailure(msg, code)) {
+    return {
+      ok: false,
+      code: 'generic',
+      message: `${authCopy().common.mailRecoveryFailed} ${authCopy().common.nextStepRetry}`,
+    };
+  }
+  // Unknown accounts and other Auth errors stay success-shaped (R6).
+  return { ok: true, data: undefined };
+}
+
 /** Supabase GoTrue when Confirm email is ON but SMTP/Resend fails to deliver. */
 export function isMailDeliveryFailure(msg: string, code?: string): boolean {
   const hay = `${msg} ${code ?? ''}`.toLowerCase();
@@ -235,9 +257,8 @@ export async function resetPasswordForEmail(input: {
     const { error } = await client.auth.resetPasswordForEmail(input.email, {
       redirectTo: input.redirectTo,
     });
-    // R6 — always success-shaped message to the UI layer
     if (error) {
-      return { ok: true, data: undefined };
+      return mapRecoveryRequestError(error);
     }
     return { ok: true, data: undefined };
   } catch {

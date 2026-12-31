@@ -20,11 +20,15 @@ import {
 } from '../services/admin-client';
 import { useRoleExperience } from '@/modules/shell/components/RoleExperienceProvider';
 import { AdminBetaInboxPanel } from './AdminBetaInboxPanel';
+import { AdminItRoutingLoader } from './AdminItRoutingLoader';
 import { AuditCenterPanel } from './AuditCenterPanel';
 import { EscalationPanel } from './EscalationPanel';
 import { KosAnalyticsPanel } from './KosAnalyticsPanel';
 import { ModerationCenterPanel } from './ModerationCenterPanel';
 import { PublicationReviewQueue } from './PublicationReviewQueue';
+import { IncidentPanel } from './IncidentPanel';
+import { ContinuityRiskPanel } from '@/modules/kocc/components/ContinuityRiskPanel';
+import { OpeningSettingsPanel } from '@/modules/kocc/components/OpeningSettingsPanel';
 
 function hasAdminAccess(permissions: string[] | undefined): boolean {
   if (!permissions?.length) return false;
@@ -154,6 +158,7 @@ export function AdminHubClient() {
             <KosAnalyticsPanel />
 
             <AdminBetaInboxPanel />
+            <AdminItRoutingLoader />
 
             <PublicationReviewQueue />
 
@@ -249,6 +254,15 @@ export function AdminHubClient() {
                   </ul>
                 ) : null}
               </section>
+
+              <OpeningSettingsPanel />
+              <ContinuityRiskPanel />
+              <IncidentPanel
+                canManage={
+                  !!session?.permissions.includes('incidents.manage') ||
+                  !!session?.permissions.includes('admin.panel')
+                }
+              />
 
               <FlowNextSteps
                 title="Próximos passos da operação"

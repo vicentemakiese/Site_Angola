@@ -22,6 +22,7 @@ export function AdminBetaInboxPanel() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<BetaInboxFilter>('all');
+  const [query, setQuery] = useState('');
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -44,7 +45,18 @@ export function AdminBetaInboxPanel() {
     };
   }, []);
 
-  const filtered = useMemo(() => filterBetaInboxRows(inbox, filter), [inbox, filter]);
+  const filtered = useMemo(() => {
+    const rows = filterBetaInboxRows(inbox, filter);
+    const q = query.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter((row) =>
+      [row.body, row.page_path, row.kind, row.status]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [inbox, filter, query]);
 
   async function onStatusChange(id: string, status: string, resolutionNotes?: string | null) {
     setUpdatingId(id);
@@ -65,13 +77,13 @@ export function AdminBetaInboxPanel() {
     >
       <div className="flex flex-col gap-1">
         <h2 id="admin-beta-inbox-heading" className="text-sm font-semibold text-slate-800">
-          Inbox Beta (triagem)
+          FEEDBACK & PRODUCT INSIGHTS
         </h2>
         <Text className="text-sm text-slate-500">
-          Relatos de <code className="text-xs">/app/ajuda</code>. Visível com{' '}
+          Relatos de «Enviar Feedback». Visível com o acesso já existente:{' '}
           <code className="text-xs">admin.panel</code>,{' '}
-          <code className="text-xs">finance.manage</code> ou Founder. Contexto de página e nota
-          interna ficam nesta fila; o autor não recebe aviso.
+          <code className="text-xs">finance.manage</code> ou Founder. Sem módulo paralelo. Capturas
+          continuam bloqueadas até storage privado autorizado.
         </Text>
       </div>
 
@@ -83,10 +95,12 @@ export function AdminBetaInboxPanel() {
             [
               ['all', 'Todos'],
               ['open', 'Abertos'],
-              ['bug', 'Bugs'],
-              ['feedback', 'Sugestões'],
-              ['avaliacao', 'Avaliações'],
+              ['tecnico', 'Técnicos'],
+              ['ux', 'Utilização'],
+              ['sugestao', 'Sugestões'],
               ['reclamacao', 'Reclamações'],
+              ['avaliacao', 'Avaliações'],
+              ['pedido', 'Pedidos'],
               ['resolvido', 'Fechados'],
             ] as const
           ).map(([value, label]) => (
@@ -104,6 +118,16 @@ export function AdminBetaInboxPanel() {
             </button>
           ))}
         </div>
+      ) : null}
+
+      {inbox.length > 0 ? (
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Procurar texto ou página"
+          aria-label="Procurar relato Beta"
+          className="kuteka-ops-input w-full"
+        />
       ) : null}
 
       <SoftListSlot pending={loading && inbox.length === 0}>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Heading, Text, Input, Label, Textarea, buttonVariants } from '@kuteka/ui';
+import { Button, Heading, Text, Input, Label, Textarea, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import {
   COMMISSION_SETTLEMENTS,
@@ -34,7 +34,9 @@ import { getPatrimoniosCopy } from '../content';
 import { activateProperty } from '../services/properties-client';
 import type { LocalMediaDraft } from '../services/property-media-client';
 import { PropertyMediaEditor } from './PropertyMediaEditor';
+import { FutureAvailabilityNote } from './FutureAvailabilityNote';
 import { PropertyCompletenessChecklist } from './PropertyCompletenessChecklist';
+import { AssistedLocationPanel } from './AssistedLocationPanel';
 
 const DRAFT_STORAGE_KEY = 'kuteka.activate-property.draft';
 
@@ -80,6 +82,8 @@ type ActivatePropertyDraft = {
   streetNumber: string;
   latitude: string;
   longitude: string;
+  locationExact: boolean;
+  locationConfirmed: boolean;
   notes: string;
   priceAoa: string;
   bedrooms: string;
@@ -111,6 +115,9 @@ type ActivatePropertyDraft = {
   nearMarkets: boolean | null;
   nearTransport: boolean | null;
   commissionSettlement: (typeof COMMISSION_SETTLEMENTS)[number] | '';
+  notYetAvailable: boolean;
+  expectedAvailableOn: string;
+  availabilityNote: string;
   media: MediaDraftMeta[];
   savedAt: string;
 };
@@ -236,6 +243,8 @@ export function ActivatePropertyForm() {
   const [streetNumber, setStreetNumber] = useState('');
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('');
+  const [locationExact, setLocationExact] = useState(false);
+  const [locationConfirmed, setLocationConfirmed] = useState(false);
   const [notes, setNotes] = useState('');
   const [priceAoa, setPriceAoa] = useState('');
   const [bedrooms, setBedrooms] = useState('');
@@ -269,6 +278,9 @@ export function ActivatePropertyForm() {
   const [commissionSettlement, setCommissionSettlement] = useState<
     (typeof COMMISSION_SETTLEMENTS)[number] | ''
   >('');
+  const [notYetAvailable, setNotYetAvailable] = useState(false);
+  const [expectedAvailableOn, setExpectedAvailableOn] = useState('');
+  const [availabilityNote, setAvailabilityNote] = useState('');
   const [media, setMedia] = useState<LocalMediaDraft[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
@@ -300,6 +312,8 @@ export function ActivatePropertyForm() {
       streetNumber,
       latitude,
       longitude,
+      locationExact,
+      locationConfirmed,
       notes,
       priceAoa,
       bedrooms,
@@ -331,6 +345,9 @@ export function ActivatePropertyForm() {
       nearMarkets,
       nearTransport,
       commissionSettlement,
+      notYetAvailable,
+      expectedAvailableOn,
+      availabilityNote,
       media: mediaToMeta(media),
       savedAt: new Date().toISOString(),
     };
@@ -367,6 +384,8 @@ export function ActivatePropertyForm() {
     setStreetNumber(draft.streetNumber ?? '');
     setLatitude(draft.latitude ?? '');
     setLongitude(draft.longitude ?? '');
+    setLocationExact(Boolean(draft.locationExact));
+    setLocationConfirmed(Boolean(draft.locationConfirmed));
     setNotes(draft.notes ?? '');
     setPriceAoa(draft.priceAoa ?? '');
     setBedrooms(draft.bedrooms ?? '');
@@ -405,6 +424,9 @@ export function ActivatePropertyForm() {
     ) {
       setCommissionSettlement(draft.commissionSettlement ?? '');
     }
+    setNotYetAvailable(Boolean(draft.notYetAvailable));
+    setExpectedAvailableOn(draft.expectedAvailableOn ?? '');
+    setAvailabilityNote(draft.availabilityNote ?? '');
     setMedia(metaToMedia(Array.isArray(draft.media) ? draft.media : []));
     const restoredStep =
       typeof draft.step === 'number' && draft.step >= 0 && draft.step < totalSteps ? draft.step : 0;
@@ -479,6 +501,10 @@ export function ActivatePropertyForm() {
         return false;
       }
     }
+    if (currentStepId === 'location' && !locationConfirmed) {
+      setError('Confirme a localização antes de continuar.');
+      return false;
+    }
     setError(null);
     return true;
   }
@@ -499,6 +525,10 @@ export function ActivatePropertyForm() {
     e.preventDefault();
     if (!isLastStep) {
       goNext();
+      return;
+    }
+    if (!locationConfirmed) {
+      setError('Confirme a localização antes de guardar ou publicar.');
       return;
     }
     setError(null);
@@ -545,6 +575,8 @@ export function ActivatePropertyForm() {
         yearBuilt: parseNum(yearBuilt),
         latitude: parseNum(latitude),
         longitude: parseNum(longitude),
+        locationExact,
+        locationConfirmed,
         hasPipedWater,
         hasElectricity,
         hasGenerator,
@@ -556,6 +588,9 @@ export function ActivatePropertyForm() {
         nearMarkets,
         nearTransport,
         commissionSettlement: commissionSettlement || null,
+        notYetAvailable,
+        expectedAvailableOn: notYetAvailable ? expectedAvailableOn : '',
+        availabilityNote: notYetAvailable ? availabilityNote : '',
       },
       media,
     );
@@ -741,6 +776,36 @@ export function ActivatePropertyForm() {
                 ))}
               </select>
             </div>
+            <label className="flex items-start gap-2 text-sm text-slate-800">
+              <input
+                type="checkbox"
+                checked={notYetAvailable}
+                onChange={(event) => setNotYetAvailable(event.target.checked)}
+              />
+              Ainda não está disponível
+            </label>
+            {notYetAvailable ? (
+              <div className="flex flex-col gap-3">
+                <FutureAvailabilityNote />
+                <div className="flex flex-col gap-2">
+                  <FieldLabel htmlFor="expectedAvailableOn">Disponível a partir de</FieldLabel>
+                  <Input
+                    id="expectedAvailableOn"
+                    type="date"
+                    value={expectedAvailableOn}
+                    onChange={(event) => setExpectedAvailableOn(event.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <FieldLabel htmlFor="availabilityNote">Nota de disponibilidade</FieldLabel>
+                  <Input
+                    id="availabilityNote"
+                    value={availabilityNote}
+                    onChange={(event) => setAvailabilityNote(event.target.value)}
+                  />
+                </div>
+              </div>
+            ) : null}
           </section>
         ) : null}
 
@@ -934,7 +999,10 @@ export function ActivatePropertyForm() {
                   id="lat"
                   inputMode="decimal"
                   value={latitude}
-                  onChange={(e) => setLatitude(e.target.value)}
+                  onChange={(e) => {
+                    setLatitude(e.target.value);
+                    setLocationConfirmed(false);
+                  }}
                   placeholder="-8.838"
                 />
               </div>
@@ -944,11 +1012,57 @@ export function ActivatePropertyForm() {
                   id="lng"
                   inputMode="decimal"
                   value={longitude}
-                  onChange={(e) => setLongitude(e.target.value)}
+                  onChange={(e) => {
+                    setLongitude(e.target.value);
+                    setLocationConfirmed(false);
+                  }}
                   placeholder="13.234"
                 />
               </div>
             </div>
+            <p className="text-sm text-slate-600">
+              A localização do aparelho só é usada se autorizar no browser. A Kuteka não inventa
+              moradas nem coordenadas. Confirme os campos antes de guardar.
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-fit"
+              onClick={() => {
+                if (!navigator.geolocation) return;
+                navigator.geolocation.getCurrentPosition((pos) => {
+                  setLatitude(String(pos.coords.latitude));
+                  setLongitude(String(pos.coords.longitude));
+                  setLocationConfirmed(false);
+                });
+              }}
+            >
+              {copy.fields.useCurrentLocation}
+            </Button>
+            <AssistedLocationPanel
+              value={{
+                province,
+                municipality,
+                city,
+                neighborhood,
+                addressLine,
+                latitude,
+                longitude,
+                locationExact,
+                locationConfirmed,
+              }}
+              onChange={(next) => {
+                setProvince(next.province);
+                setMunicipality(next.municipality);
+                setCity(next.city);
+                setNeighborhood(next.neighborhood);
+                setAddressLine(next.addressLine);
+                setLatitude(next.latitude);
+                setLongitude(next.longitude);
+                setLocationExact(next.locationExact);
+                setLocationConfirmed(next.locationConfirmed);
+              }}
+            />
           </section>
         ) : null}
 

@@ -77,6 +77,7 @@ export const patrimoniosCopyPt = {
     streetNumber: 'Número',
     latitude: 'Latitude GPS',
     longitude: 'Longitude GPS',
+    useCurrentLocation: 'Usar localização actual',
     notes: 'Notas (opcional)',
     status: 'Estado',
     code: 'Código',
@@ -144,6 +145,10 @@ export const patrimoniosCopyPt = {
     house: 'Moradia',
     land: 'Terreno',
     commercial: 'Comercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Alojamento',
+    condominium: 'Condomínio',
   },
   purposes: {
     rent: 'Arrendamento',

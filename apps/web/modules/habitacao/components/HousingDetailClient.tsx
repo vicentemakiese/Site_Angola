@@ -5,8 +5,10 @@ import { useEffect, useState } from 'react';
 import { Badge, Button, Heading, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import { formatAoa } from '@/lib/format/aoa';
+import { createBrowserClient } from '@/lib/supabase/client';
 import { useAppSession } from '@/modules/authentication/components/app-session';
 import { useLocale } from '@/modules/i18n/LocaleProvider';
+import { ExperiencePulse } from '@/modules/kocc/components/ExperiencePulse';
 import { inventoryBadge } from '@/modules/kocc/lib/public-label';
 import { PropertyShowcase } from '@/modules/listings/components/PropertyShowcase';
 import { MessagePropertyOwnerButton } from '@/modules/mensagens/components/MessagePropertyOwnerButton';
@@ -19,6 +21,9 @@ import { FlowNextSteps } from '@/modules/shell/components/FlowNextSteps';
 import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { NotifyAvailabilityButton } from '@/modules/ops/components/NotifyAvailabilityButton';
+import { availabilityLabel } from '../lib/visit-request';
+import { rememberListingViewed } from '../lib/listing-view-history';
+import { showcaseById } from '../lib/demo-showcase';
 import { getHabitacaoCopy } from '../content';
 import {
   expressInterest,
@@ -46,6 +51,8 @@ export function HousingDetailClient({ id }: { id: string }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [hasInterest, setHasInterest] = useState(false);
+  const [visitOn, setVisitOn] = useState('');
+  const [visitWindow, setVisitWindow] = useState('qualquer');
 
   useEffect(() => {
     let cancelled = false;
@@ -56,10 +63,35 @@ export function HousingDetailClient({ id }: { id: string }) {
         listPropertyMedia(id),
         canExplore ? listMyInterests() : Promise.resolve({ ok: true as const, data: [] }),
       ]);
+      const opened = prop.ok ? prop.data : showcaseById(id);
+      if (opened) {
+        try {
+          const client = createBrowserClient();
+          const {
+            data: { user },
+          } = await client.auth.getUser();
+          if (user) {
+            rememberListingViewed({
+              userId: user.id,
+              email: user.email ?? session?.email,
+              listingId: opened.id,
+            });
+          }
+        } catch {
+          // View history is best-effort and must not block the detail page.
+        }
+      }
       if (cancelled) return;
       if (!prop.ok) {
-        setError(prop.message);
-        setRow(null);
+        const demo = showcaseById(id);
+        if (demo) {
+          setError(null);
+          setRow(demo);
+          setActiveUrl(demo.cover_image_url);
+        } else {
+          setError(prop.message);
+          setRow(null);
+        }
       } else {
         setError(null);
         setRow(prop.data);
@@ -83,13 +115,13 @@ export function HousingDetailClient({ id }: { id: string }) {
     return () => {
       cancelled = true;
     };
-  }, [id, canExplore, sessionStatus]);
+  }, [id, canExplore, sessionStatus, session?.email]);
 
   async function onInterest() {
     setBusy(true);
     setMessage(null);
     setError(null);
-    const result = await expressInterest({ propertyId: id });
+    const result = await expressInterest({ propertyId: id, visitOn, visitWindow });
     setBusy(false);
     if (!result.ok) {
       setError(result.message);
@@ -115,6 +147,7 @@ export function HousingDetailClient({ id }: { id: string }) {
           {row ? (
             <div className="flex flex-wrap gap-2">
               <Badge variant="success">Activo</Badge>
+              {row.is_demo ? <Badge variant="warning">DEMO</Badge> : null}
               {inventoryBadge(row.is_demo, locale) ? (
                 <Badge variant="default">{inventoryBadge(row.is_demo, locale)}</Badge>
               ) : null}
@@ -152,6 +185,12 @@ export function HousingDetailClient({ id }: { id: string }) {
 
           {row ? (
             <>
+              {availabilityLabel(row) ? (
+                <p className="rounded-kuteka border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                  {availabilityLabel(row)}. Ainda não está livre para entrada. Pode pedir aviso
+                  quando abrir.
+                </p>
+              ) : null}
               <PropertyShowcase
                 row={row}
                 media={media}
@@ -165,6 +204,11 @@ export function HousingDetailClient({ id }: { id: string }) {
                 }
               />
 
+              {row.is_demo ? (
+                <div className="rounded-kuteka border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                  {copy.detail.demoNotice}
+                </div>
+              ) : null}
               {message ? (
                 <div className="rounded-kuteka border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
                   {message}
@@ -177,8 +221,37 @@ export function HousingDetailClient({ id }: { id: string }) {
               ) : null}
 
               <div className="kuteka-detail-panel flex flex-col gap-3 p-4">
+                {canExplore && !row.is_demo && !hasInterest ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="flex flex-col gap-1 text-sm text-slate-800">
+                      Data preferida para visita
+                      <input
+                        type="date"
+                        value={visitOn}
+                        onChange={(event) => setVisitOn(event.target.value)}
+                        className="rounded-kuteka border border-slate-300 bg-white px-3 py-2"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1 text-sm text-slate-800">
+                      Altura do dia
+                      <select
+                        value={visitWindow}
+                        onChange={(event) => setVisitWindow(event.target.value)}
+                        className="rounded-kuteka border border-slate-300 bg-white px-3 py-2"
+                      >
+                        <option value="qualquer">Qualquer hora</option>
+                        <option value="manha">Manhã</option>
+                        <option value="tarde">Tarde</option>
+                      </select>
+                    </label>
+                    <p className="text-xs text-slate-600 sm:col-span-2">
+                      A data é um pedido, não uma marcação confirmada. O agente vê o pedido. Não há
+                      calendário separado.
+                    </p>
+                  </div>
+                ) : null}
                 <div className="flex flex-wrap gap-3">
-                  {canExplore ? (
+                  {canExplore && !row.is_demo ? (
                     <Button
                       type="button"
                       variant="primary"
@@ -194,7 +267,7 @@ export function HousingDetailClient({ id }: { id: string }) {
                   >
                     {copy.goTrust}
                   </Link>
-                  {canContracts ? (
+                  {canContracts && !row.is_demo ? (
                     <Link
                       href="/app/contratos"
                       className={cn(buttonVariants({ variant: 'secondary' }))}
@@ -214,20 +287,23 @@ export function HousingDetailClient({ id }: { id: string }) {
                 {canExplore && row && shouldOfferAvailabilityNotify(row) ? (
                   <NotifyAvailabilityButton propertyId={id} />
                 ) : null}
-                <MessagePropertyOwnerButton
-                  propertyId={id}
-                  ownerId={row.owner_id}
-                  propertyTitle={row.title}
-                />
+                {!row.is_demo ? (
+                  <MessagePropertyOwnerButton
+                    propertyId={id}
+                    ownerId={row.owner_id}
+                    propertyTitle={row.title}
+                  />
+                ) : null}
               </div>
 
+              <ExperiencePulse pagePath="/app/habitacao/detalhe" context={{ propertyId: id }} />
               <FlowNextSteps
                 title={copy.detail.nextTitle}
                 steps={[
                   ...(canAgent
                     ? [{ href: '/app/agente', label: copy.detail.stepAgent, primary: true }]
                     : []),
-                  ...(canContracts
+                  ...(canContracts && !row.is_demo
                     ? [{ href: '/app/contratos', label: copy.detail.stepContract }]
                     : []),
                   { href: '/app/confianca', label: copy.detail.stepTrust },

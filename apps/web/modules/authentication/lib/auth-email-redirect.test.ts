@@ -3,6 +3,7 @@ import {
   buildAuthEmailRedirect,
   computeNeedsEmailVerification,
   isMailDeliveryFailure,
+  mapRecoveryRequestError,
 } from '../services/auth-client';
 
 describe('buildAuthEmailRedirect', () => {
@@ -48,5 +49,33 @@ describe('isMailDeliveryFailure', () => {
     );
     expect(isMailDeliveryFailure('Error sending recovery email')).toBe(true);
     expect(isMailDeliveryFailure('Invalid login credentials')).toBe(false);
+  });
+});
+
+describe('mapRecoveryRequestError', () => {
+  it('keeps unknown-account errors success-shaped', () => {
+    expect(mapRecoveryRequestError({ message: 'User not found' })).toEqual({
+      ok: true,
+      data: undefined,
+    });
+  });
+
+  it('does not claim a recovery email was sent when SMTP fails', () => {
+    const result = mapRecoveryRequestError({
+      message: 'Error sending recovery email',
+      code: 'unexpected_failure',
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.message.toLowerCase()).toContain('recuper');
+    }
+  });
+
+  it('surfaces rate limits instead of a delivery claim', () => {
+    const result = mapRecoveryRequestError({ message: 'email rate limit exceeded', status: 429 });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.code).toBe('rate_limited');
+    }
   });
 });

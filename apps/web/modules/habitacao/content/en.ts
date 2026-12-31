@@ -36,6 +36,10 @@ export const habitacaoCopyEn: HabitacaoCopy = {
   searchPlaceholder: 'Title, city, code…',
   applyFilters: 'Apply filters',
   clearFilters: 'Clear',
+  viewList: 'List',
+  viewMap: 'Map',
+  mapEmpty:
+    'No result on this page has coordinates. Open the listing to see the map when they exist.',
   pagePrev: 'Previous',
   pageNext: 'Next',
   pageOf: 'Page',
@@ -45,6 +49,8 @@ export const habitacaoCopyEn: HabitacaoCopy = {
   photoAriaTemplate: 'Photo: {title}',
   detail: {
     inactiveHint: 'This listing may no longer be active.',
+    demoNotice:
+      'Kuteka demonstration. This is not a real offer. Reservation, contract and commercial contact are disabled.',
     prepareContract: 'Prepare contract',
     nextTitle: 'Continue the journey',
     stepAgent: 'Agent follows up',
@@ -70,6 +76,10 @@ export const habitacaoCopyEn: HabitacaoCopy = {
     house: 'House',
     land: 'Land',
     commercial: 'Commercial',
+    hotel: 'Hotel',
+    motel: 'Motel',
+    lodging: 'Lodging',
+    condominium: 'Condominium',
   },
   purposes: {
     rent: 'Rent',

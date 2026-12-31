@@ -306,6 +306,10 @@ export const monetizationCopyFr: MonetizationCopy = {
     },
     providerCategories: {
       all: 'Toutes',
+      agency: 'Agence immobilière',
+      bank: 'Banque et crédit au logement',
+      condo: 'Gestion de copropriété',
+      construction: 'Construction',
       cleaning: 'Nettoyage',
       moving: 'Déménagements',
       painting: 'Peinture',

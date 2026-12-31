@@ -1,5 +1,14 @@
 /** Canonical Help Center section ids — shared by Help UI + beta page_path allowlist. */
-export const HELP_SECTION_IDS = ['manual', 'faq', 'glossario', 'novidades', 'estado'] as const;
+export const HELP_SECTION_IDS = [
+  'manual',
+  'manualUtilizador',
+  'manualOperacional',
+  'matrizGovernanca',
+  'faq',
+  'glossario',
+  'novidades',
+  'estado',
+] as const;
 
 export type HelpSectionId = (typeof HELP_SECTION_IDS)[number];
 
