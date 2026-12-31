@@ -1,5 +1,5 @@
 /* Kuteka PWA service worker — static assets only. Private data stays on the network. */
-const CACHE = 'kuteka-static-v3';
+const CACHE = 'kuteka-static-v4';
 const STATIC_PREFIXES = [
   '/_next/static/',
   '/icons/',
@@ -28,7 +28,7 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then((cache) =>
-        cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png', '/offline.html']),
+        cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png?v=round-20261231', '/offline.html']),
       ),
   );
   self.skipWaiting();

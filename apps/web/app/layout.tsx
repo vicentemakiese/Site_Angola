@@ -34,10 +34,10 @@ export const metadata: Metadata = {
     'PropTech africana de património e confiança. Habitação com transparência em Angola.',
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg?v=round-20261231', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=round-20261231', sizes: 'any' },
     ],
-    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
+    apple: [{ url: '/icons/apple-touch-icon.png?v=round-20261231', sizes: '180x180' }],
   },
   manifest: '/manifest.webmanifest',
   appleWebApp: {
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Kuteka" />
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=round-20261231" />
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
         <meta httpEquiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
       </head>

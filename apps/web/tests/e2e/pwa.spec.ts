@@ -10,7 +10,7 @@ test('manifest and service worker are public', async ({ request }) => {
 
   const sw = await request.get('/sw.js');
   expect(sw.ok()).toBeTruthy();
-  expect(await sw.text()).toContain('kuteka-static-v3');
+  expect(await sw.text()).toContain('kuteka-static-v4');
 
   const icon = await request.get('/icons/icon-192.png');
   expect(icon.ok()).toBeTruthy();
