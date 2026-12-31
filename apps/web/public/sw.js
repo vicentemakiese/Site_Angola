@@ -28,7 +28,11 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then((cache) =>
-        cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png?v=round-20261231', '/offline.html']),
+        cache.addAll([
+          '/manifest.webmanifest',
+          '/icons/icon-192.png?v=round-20261231',
+          '/offline.html',
+        ]),
       ),
   );
   self.skipWaiting();
