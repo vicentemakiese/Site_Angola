@@ -2,12 +2,14 @@
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `addb5b0a4e55ddef0629d871029b9d0bff0f963d`  
-**Matriz:** 13467 linhas
+**Ramo documental antes desta revisão:** `227d4b335fd2b6274d850236b4b8933edd415219`  
+**Matriz:** 857 linhas
 
 ## Resumo executivo
 
-A home do Cliente no commit actual já foi validada ao vivo e **não** entra nesta lista de pendências. O que resta divide-se em quatro grupos: problemas técnicos corrigíveis com autorização existente; decisões do Founder; validação externa; e funcionalidades futuras que não devem atrasar a Beta actual.
+A home do Cliente no commit actual já foi validada ao vivo e não entra nesta lista de pendências. O que resta divide-se em quatro grupos: problemas técnicos corrigíveis com autorização existente; decisões do Founder; validação externa; e funcionalidades futuras que não devem atrasar a Beta actual.
+
+As lacunas abaixo nomeiam capacidades em falta. Não repetem as 523 linhas NÃO IMPLEMENTADA da matriz como se cada linha fosse uma capacidade distinta já provada ausente por teste vivo. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção.
 
 Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
@@ -15,65 +17,85 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 ### A1. Reteste autenticado dos fluxos que não são a home já validada
 
-- **O que falta:** retestar, com sessão de teste, sino, KPIs, listas, prestadores, Founder Center e recusas de acesso.
-- **Porquê:** esta auditoria confirmou o GET. Não repetiu cliques autenticados e não usou palavra-passe.
+- **O que falta:** retestar, com sessão de teste, sino, popovers, área do prestador, patrimónios do parceiro, reconciliação e recusas de acesso.
+- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 50 linhas como BLOQUEADA POR CREDENCIAIS.
 - **Risco:** um fluxo parcial continuar sem prova de comportamento.
 - **Dependência:** sessão já aberta. A conta Founder não deve ser usada. Se for precisa palavra-passe, o teste fica BLOQUEADA POR CREDENCIAIS.
 - **Quem age:** operador técnico.
 - **O que se resolve tecnicamente:** reteste de leitura. Corrigir só se o reteste mostrar defeito e a correcção estiver autorizada.
-- **Teste que confirma:** cada fluxo retestado mostra o comportamento pedido, ou a recusa 403 quando o papel não tem acesso.
+- **Teste que confirma:** cada fluxo retestado mostra o comportamento pedido, ou a recusa quando o papel não tem acesso.
 
 ### A2. Sino de notificações
 
-- **O que falta:** prova de que o contador desce ao ler e persiste.
-- **Porquê:** a lista relata que o número continua depois da leitura. Não foi retestado.
+- **O que falta:** prova de que o contador desce ao ler e persiste depois de recarregar.
+- **Porquê:** `TopbarActions.tsx` tem filtros unread/archived e `markAllRead`. A migração `0056` acrescenta `archived_at`. O comportamento ao vivo não foi retestado.
 - **Risco:** o utilizador deixa de confiar no sino.
 - **Dependência:** sessão autenticada.
 - **Quem age:** técnico, depois do reteste.
-- **O que se resolve tecnicamente:** corrigir persistência de leitura se o bug se confirmar.
+- **O que se resolve tecnicamente:** corrigir persistência de leitura se o defeito se confirmar.
 - **Teste:** abrir notificação, recarregar, o contador só mostra não lidas.
 
-### A3. Popovers móveis e contraste
+### A3. Popovers móveis
 
-- **O que falta:** reteste em 320, 360, 390 e 414 px e em desktop.
-- **Porquê:** a lista documenta menus cortados e texto pouco visível. Não foi retestado.
+- **O que falta:** reteste em 320, 360, 390 e 414 px.
+- **Porquê:** `ViewportPopover.tsx` existe para os painéis do cabeçalho. A lista relata menus cortados. Não foi retestado.
 - **Risco:** acções inacessíveis no telemóvel.
 - **Dependência:** sessão e browser.
 - **Quem age:** técnico.
 - **O que se resolve tecnicamente:** corrigir o componente partilhado se o corte se repetir.
-- **Teste:** abrir o menu de conta em cada largura; o menu fica dentro do ecrã.
+- **Teste:** abrir mensagens, sino e menu de conta em cada largura; o painel fica dentro do ecrã.
 
-### A4. Lentidão ao voltar após inactividade
+### A4. Observação do Parceiro Patrimonial
 
-- **O que falta:** reproduzir e medir a causa.
-- **Porquê:** a lista relata lentidão. Não foi reproduzida.
-- **Risco:** abandono na Beta.
-- **Dependência:** sessão longa.
-- **Quem age:** técnico.
-- **O que se resolve tecnicamente:** só depois de medir auth, sessão, queries ou cache.
-- **Teste:** deixar a sessão inactiva, voltar, e registar o tempo até a home ficar utilizável.
+- **O que falta:** um local mínimo para a observação do Parceiro Patrimonial, e a confirmação de que o campo actual cumpre o pedido.
+- **Porquê:** `ActivatePropertyForm.tsx` grava `notes`, rotulado «Notas (opcional)». Não há campo com o nome observação do Parceiro Patrimonial. O formulário autenticado não foi reaberto.
+- **Risco:** a publicação continuar sem o local pedido pelo Founder.
+- **Dependência:** sessão de Parceiro Patrimonial.
+- **Quem age:** técnico, depois do reteste.
+- **O que se resolve tecnicamente:** confirmar o campo Notas ou acrescentar o rótulo pedido, se a correcção estiver autorizada.
+- **Teste:** a ficha de publicação mostra o local de observação e grava o texto.
 
-### A5. Bateria negativa de acesso
+### A5. Campos de disponibilidade prevista
 
-- **O que falta:** provar 403 quando um papel tenta dados de outro.
+- **O que falta:** reteste autenticado de `expected_available_on` e `availability_note`, e a etapa «Confirmar disponibilidade».
+- **Porquê:** os campos existem no formulário e nas leituras de habitação. O painel «Planeamento de Disponibilidade» e a confirmação final do PP não estão completos. O reteste ao vivo não foi feito.
+- **Risco:** mostrar como disponível um imóvel ainda ocupado, ou esconder uma data que o parceiro já pode registar.
+- **Dependência:** sessão de parceiro.
+- **Quem age:** técnico para o reteste dos campos. A pré-alocação completa fica na decisão do Founder.
+- **O que se resolve tecnicamente:** retestar gravação e leitura da data e da nota.
+- **Teste:** o PP grava «Disponível a partir de»; a lista do parceiro mostra essa data; o público não trata o imóvel como disponível já.
+
+### A6. Bateria negativa de acesso
+
+- **O que falta:** provar a recusa quando um papel tenta dados de outro.
 - **Porquê:** esconder o botão não é controlo. O código tem RLS; o teste vivo não foi feito.
 - **Risco:** fuga de dados.
 - **Dependência:** contas de papéis distintos. Não alterar RLS nesta fase sem autorização.
-- **Quem age:** técnico, só em leitura/teste.
+- **Quem age:** técnico, só em leitura e teste.
 - **O que se resolve tecnicamente:** corrigir a política só se o teste falhar e o Founder autorizar a mudança de RLS.
 - **Teste:** Cliente A não lê KYC do Cliente B; PP não lê património de outro PP; URL directa devolve recusa.
 
-### A6. Exemplos visuais de publicação
+### A7. Exemplos visuais de publicação
 
 - **O que falta:** confrontar o formulário de publicação com os anúncios das páginas de imagem.
 - **Porquê:** as páginas mostram arrendamento com taxa de corretor, pagamento de 12 meses, deslocação, e uma venda com preço escrito de forma inconsistente.
 - **Risco:** a ficha Kuteka continuar menos clara do que o exemplo informal, ou copiar práticas comerciais sem decisão.
 - **Dependência:** sessão de Parceiro Patrimonial. Não alterar regras comerciais nesta auditoria.
 - **Quem age:** técnico para o formulário; Founder para qualquer taxa ou prazo comercial.
-- **O que se resolve tecnicamente:** verificar se tipologia, preço, localização e observação do parceiro existem e estão legíveis.
+- **O que se resolve tecnicamente:** verificar se tipologia, preço, localização e observação existem e estão legíveis.
 - **Teste que confirma:** um anúncio de teste mostra esses campos sem texto cortado.
 
-### A7. Drill de restauro BCP/DRP
+### A8. Anexo de captura no feedback
+
+- **O que falta:** anexar captura de ecrã no feedback, com acesso só a utilizadores autorizados.
+- **Porquê:** `beta-feedback-status.ts` remove `screenshot` e chaves de imagem antes de gravar.
+- **Risco:** o suporte recebe o relato sem a imagem do defeito.
+- **Dependência:** autorização, porque o anexo é dado potencialmente sensível.
+- **Quem age:** técnico, depois da autorização.
+- **O que se resolve tecnicamente:** guardar a imagem em armazenamento privado, sem a expor no feed.
+- **Teste:** o autor anexa a captura; um utilizador sem autorização não a abre.
+
+### A9. Drill de restauro BCP/DRP
 
 - **O que falta:** prova de restauro.
 - **Porquê:** os documentos v0.9 existem; o drill continua pendente.
@@ -88,18 +110,18 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### B1. Activar ou manter desligado o Kuteka Pay real
 
 - **O que falta:** decisão sobre dinheiro real, custódia e comissões.
-- **Porquê:** o código força sandbox. A lista exige validação BNA, PSP, advogado e contabilista.
+- **Porquê:** a migração `0042` força sandbox. A lista exige validação BNA, PSP, advogado e contabilista.
 - **Risco:** operação financeira sem enquadramento.
 - **Dependência:** pareceres externos.
 - **Quem decide:** Founder.
 - **O que se resolve tecnicamente:** nada de dinheiro real sem essa decisão.
-- **Teste:** só depois da activação autorizada, um pagamento sandbox continua a ser o único caminho até lá.
+- **Teste:** até lá, um pagamento sandbox continua a ser o único caminho.
 
 ### B2. Percentagens comerciais
 
 - **O que falta:** valores oficiais de comissão, incentivo 0,5% e incentivos ao PP.
-- **Porquê:** a lista proíbe hardcode e deixa a percentagem ao Founder e ao contabilista.
-- **Risco:** cobrança errada ou ilegal.
+- **Porquê:** a lista proíbe hardcode. `platform_commission_params` e `CommissionParamsPanel.tsx` existem; a escrita fica no Founder. A UI não foi retestada.
+- **Risco:** cobrança errada.
 - **Dependência:** contabilista.
 - **Quem decide:** Founder.
 - **O que se resolve tecnicamente:** manter parâmetros configuráveis.
@@ -107,43 +129,43 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 ### B3. Assistência de procura persistente
 
-- **O que falta:** decidir duração, canais e se o benefício comercial é Premium ou não.
-- **Porquê:** a lista pede 4 meses configuráveis e proíbe Premium grátis por omissão. O motor não existe.
+- **O que falta:** decidir duração, canais e se o benefício é Premium ou não.
+- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `AssistedLocationPanel.tsx` não é essa assistência.
 - **Risco:** prometer acompanhamento que a plataforma não faz.
 - **Dependência:** decisão comercial e autorização de funcionalidade.
 - **Quem decide:** Founder.
 - **O que se resolve tecnicamente:** só depois da decisão e da Sprint.
 - **Teste:** pesquisa sem resultado cria assistência com data de fim configurada.
 
-### B4. Growth Engine
+### B4. Growth Engine e recompensa interna
 
-- **O que falta:** autorização da fase de implementação.
-- **Porquê:** o paper diz que não há implementação funcional e que o motor está dormente.
+- **O que falta:** autorização da fase Growth, e a revisão da ideia de cotação e recompensa dos colaboradores.
+- **Porquê:** o paper diz que não há implementação funcional. A revisão pede apresentar a ideia de recompensa interna antes de implementar.
 - **Risco:** recompensas sem orçamento, fraude ou regra fiscal.
 - **Dependência:** orçamento, regras e parecer.
 - **Quem decide:** Founder.
-- **O que se resolve tecnicamente:** não ligar pontos, referral ou campanhas de crescimento.
-- **Teste:** flags de growth permanecem desligadas e a UI não oferece pontos.
+- **O que se resolve tecnicamente:** não ligar pontos, referral ou percentagem salarial.
+- **Teste:** flags de growth permanecem desligadas e a UI não oferece pontos nem recompensa interna.
 
-### B5. Cockpit de TI e sistema de recompensa interna
+### B5. Cockpit de TI
 
-- **O que falta:** decidir se entram na Beta ou no backlog.
-- **Porquê:** aparecem na revisão para o Grok. A Sprint Beta actual não autoriza estrutura nova sem Sprint, objectivo e métrica.
+- **O que falta:** decidir se o Technology & IT Operations Center entra na Beta ou no backlog.
+- **Porquê:** aparece na revisão para o Grok. Não há rota de Técnico de TI. A Sprint Beta actual não autoriza estrutura nova sem Sprint, objectivo e métrica.
 - **Risco:** dispersão e privilégio excessivo.
 - **Dependência:** autorização.
 - **Quem decide:** Founder.
 - **O que se resolve tecnicamente:** nada nesta fase.
 - **Teste:** não aplicável até haver decisão.
 
-### B6. Smart Availability
+### B6. Smart Availability completa
 
-- **O que falta:** decidir se a disponibilidade prevista entra agora.
-- **Porquê:** a revisão pede o sistema com urgência estratégica. Não há campos no código deste commit. A regra da Sprint adia feature estrutural.
-- **Risco:** prometer imóvel ainda ocupado.
+- **O que falta:** decidir se a pré-alocação, os alertas ao PP e a cadeia de mudança entram agora.
+- **Porquê:** os campos `expected_available_on` e `availability_note` já existem. O motor completo pedido na revisão não existe. A frase «A sua próxima casa pode já estar na Kuteka» também não está na aplicação.
+- **Risco:** prometer imóvel ainda ocupado, ou deixar a data prevista sem acompanhamento.
 - **Dependência:** autorização e regras de consentimento.
 - **Quem decide:** Founder.
-- **O que se resolve tecnicamente:** nada até autorização.
-- **Teste:** PP regista data prevista; o público não vê o imóvel como disponível já.
+- **O que se resolve tecnicamente:** o reteste dos campos existentes pode avançar; o motor novo espera decisão.
+- **Teste:** PP confirma a previsão; o público não vê o imóvel como disponível já; a cadeia de mudança só aparece depois de autorizada.
 
 ### B7. Expiração automática de delegações
 
@@ -182,7 +204,7 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 - **O que falta:** revisão de termos, privacidade, contratos, KYC, Pay e pedidos de autoridade.
 - **Porquê:** os packs existem como rascunho. A lista proíbe apresentar rascunho como aprovado.
 - **Risco:** texto jurídico incorrecto em produção.
-- **Dependência:** advogado angolano.
+- **Dependência:** advogado.
 - **Quem age:** advogado, depois o Founder.
 - **O que se resolve tecnicamente:** manter os textos como rascunho.
 - **Teste:** parecer escrito e versão aprovada registada.
@@ -190,7 +212,7 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### C2. Contabilista e AGT
 
 - **O que falta:** validar facturação, retenções, IVA, comissões e fecho mensal.
-- **Porquê:** a lista diz que o programador não decide a obrigação fiscal.
+- **Porquê:** `AccountantCockpitClient.tsx` declara que não calcula imposto, não paga a AGT e que o fecho não trava o mês.
 - **Risco:** factura ou imposto incorrectos.
 - **Dependência:** contabilista.
 - **Quem age:** contabilista.
@@ -211,31 +233,30 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 - **O que falta:** cabeçalhos de edge e worker de email, se o Founder os quiser activos.
 - **Porquê:** auditorias anteriores deixaram isto fora do código da app.
-- **Risco:** cabeçalhos incompletos; email de auth dependente do fornecedor.
-- **Dependência:** acesso à conta Cloudflare/Render/Resend.
+- **Risco:** cabeçalhos incompletos; email de autenticação dependente do fornecedor.
+- **Dependência:** acesso à conta Cloudflare, Render ou Resend.
 - **Quem age:** operações, com o Founder.
 - **O que se resolve tecnicamente:** configuração, sem mudar a app.
 - **Teste:** resposta HTTPS com os cabeçalhos documentados; um email de teste chega.
 
 ## D. Funcionalidades futuras que não devem atrasar a Beta actual
 
-Estas capacidades estão nas listas e **não** bloqueiam a operação Beta já publicada:
+Estas capacidades estão nas listas e não bloqueiam a operação Beta já publicada:
 
-- Founder OS consolidado com aprofundamento até ao dado de origem.
+- Founder Center consolidado com aprofundamento até ao dado de origem.
 - Biblioteca institucional com leitura obrigatória, progresso e versões.
 - Governance Center completo com actas e registo de decisões na aplicação.
 - Registo ADVICE operacional.
 - Government Request Register.
-- Centro de compliance com estados conforme / revisão / bloqueado.
+- Centro de compliance com estados conforme, revisão e bloqueado.
 - Pesquisa global institucional.
-- Tooltip de saúde por módulo.
-- «Ver como utilizador» auditado.
+- «Ver como utilizador» auditado. `ProcessContinuityClient.tsx` declara que a função não está ligada.
 - Acesso temporário de supervisor com expiração.
-- Importação CSV em massa.
-- Expansão geográfica, Board, sucessão e troca de email do Founder.
+- Aviso da KAI aos supervisores quando houver publicação indesejada.
+- Alteração institucional do email do Founder, com `user_id` preservado.
+- Board, sucessão e expansão geográfica.
 - Analytics de produto completo.
 - Guia KAI operacional em todos os papéis.
-- Organização física das pastas do projecto.
 
 Para cada uma: falta o produto; a razão é que a lista as coloca como arquitectura, futuro ou activação posterior; o risco de as adiar é menor do que o de as construir sem autorização; a dependência é decisão e Sprint; quem decide é o Founder; o que se pode fazer agora é documentar o gap; o teste futuro é o fluxo real descrito na linha correspondente da matriz.
 
