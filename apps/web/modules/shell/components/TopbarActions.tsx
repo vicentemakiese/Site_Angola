@@ -129,12 +129,12 @@ export function TopbarActions() {
       <div ref={feedbackRef} className="relative">
         <button
           type="button"
-          title="Feedback"
-          aria-label="Feedback"
+          title="Enviar Feedback"
+          aria-label="Enviar Feedback"
           aria-expanded={feedbackOpen}
           className={cn(
             buttonVariants({ variant: 'ghost', size: 'sm' }),
-            'px-2 text-slate-100 hover:bg-white/10',
+            'gap-1.5 px-2 text-slate-100 hover:bg-white/10',
           )}
           onClick={() => {
             setOpen(false);
@@ -149,24 +149,27 @@ export function TopbarActions() {
               strokeLinejoin="round"
             />
           </svg>
+          <span className="hidden text-xs font-semibold sm:inline">Enviar Feedback</span>
         </button>
-        <ViewportPopover open={feedbackOpen} anchorRef={feedbackRef} label="Feedback">
+        <ViewportPopover open={feedbackOpen} anchorRef={feedbackRef} label="Enviar Feedback">
           <div className="kuteka-account-panel__head">
             <div>
-              <p className="kuteka-account-panel__title">Feedback</p>
+              <p className="kuteka-account-panel__title">Enviar Feedback</p>
               <p className="kuteka-account-panel__meta">
-                Problema, ideia ou captura. Não sai do ecrã.
+                Erro, utilização, sugestão, reclamação, avaliação ou pedido.
               </p>
             </div>
           </div>
           <div className="kuteka-account-panel__scroll px-4 py-3 text-sm text-slate-700">
-            <p>O formulário completo, com texto e o caminho da página, está no Centro de Ajuda.</p>
+            <p>
+              O formulário completo, com descrição, página e identificador, está no Centro de Ajuda.
+            </p>
             <Link
               href="/app/ajuda?sec=estado#feedback-beta"
               className="mt-3 inline-flex font-semibold text-brand-700 underline"
               onClick={() => setFeedbackOpen(false)}
             >
-              Abrir feedback
+              Enviar Feedback
             </Link>
           </div>
         </ViewportPopover>

@@ -412,13 +412,14 @@ function HelpCenterInner({
 
       {!publicMode ? (
         <>
-          <BetaFeedbackForm pagePath={`${basePath}?sec=${section}`} />
+          <BetaFeedbackForm pagePath={`${basePath}?sec=${section}`} anchorId="feedback-beta" />
           <section className="flex flex-col gap-3" id="reclamacao-operacional">
             <BetaFeedbackForm
               pagePath={`${basePath}?sec=${section}`}
               kinds={['reclamacao']}
               title={shell.betaFeedback.complaintTitle}
               subtitle={shell.betaFeedback.complaintBody}
+              anchorId="reclamacao-produto"
             />
             <div className="flex flex-wrap gap-3">
               <Link

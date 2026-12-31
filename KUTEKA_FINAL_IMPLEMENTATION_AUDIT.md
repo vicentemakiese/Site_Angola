@@ -145,3 +145,33 @@ Há RBAC e RLS nas migrações. Esconder um botão não é controlo de acesso. E
 A Beta no commit `f7f7a75d` está publicada e o GET confirma o Last-Modified de 31 Dez 2026 07:10:02 UTC. A home autorizada permanece a referência viva. O restante das listas é estratégia, política, documentação, decisão do Founder, validação de terceiros, implementação parcial, capacidade em falta, ou teste autenticado bloqueado por credenciais.
 
 Os outros três documentos desta auditoria detalham a matriz, as lacunas e o QA.
+
+## Passagem de implementação — 31 Dez 2026, hora de Luanda
+
+Esta passagem reutilizou o canal `beta_feedback`. Não criou um sistema paralelo. Não aplicou migração remota. Não alterou RBAC/RLS. Não fundiu a PR 84. Não alterou `main`. A comparação prévia está em `docs/engineering/FEEDBACK_TI_COMPARISON_2026-12-31.md`.
+
+### A. Beta Feedback & Product Insights
+
+- **Recomendação original:** canal de feedback visível, categorias distintas, captura opcional, inbox de produto, ciclo de estados e contexto mínimo. Pedido do Founder «KUTEKA — IMPLEMENTAÇÃO DO SISTEMA DE FEEDBACK E ESTRUTURA OPERACIONAL DE TI»; matriz R0495, R0496 e Sprint B/C de feedback.
+- **Fonte e secção:** pedido desta tarefa; `3_Lista de recomendações_compressed.pdf` p. 36–37; revisão para o Grok p. 347–348; `docs/engineering/GOV_BETA_FEEDBACK_WORKFLOW_REQUIREMENTS.md`.
+- **Estado anterior:** formulário com quatro kinds; topbar só com ícone «Feedback»; inbox «Painel Beta»; estados sem ACEITE/VALIDADO/FECHADO/REJEITADO; capturas recusadas.
+- **Estado actual:** UI local com «Enviar Feedback», seis categorias, identificador após envio, inbox «FEEDBACK & PRODUCT INSIGHTS», filtros e totais. Persistência live de UX/pedido usa `page_context.category` sobre kinds existentes. Estados novos, kinds `ux`/`pedido` e capturas ficam na migração local `0066`, não aplicada.
+- **Componentes existentes:** `BetaFeedbackForm.tsx`, `BetaPanelSection.tsx`, `AdminBetaInboxPanel.tsx`, migrações `0035`/`0043`–`0046`/`0059`.
+- **Componentes criados ou alterados:** formulário, inbox, filtros, rótulos, sanitizer, `ItRoutingPanel.tsx`, `TopbarActions.tsx`, `HelpCenterClient.tsx`, copy i18n, migração local `0066`.
+- **Testes executados:** 29 testes unitários de status, kind, categoria, sanitizer, inbox e KAI, todos passaram. Página pública `/documentacao` aberta em 1366, 390 e 320. `/app/ajuda` redireccionou para login. Sem palavra-passe.
+- **Resultado:** PARCIALMENTE IMPLEMENTADA. A UI local avançou. A Beta publicada ainda não foi revalidada com este código. O percurso autenticado fica BLOQUEADA POR CREDENCIAIS.
+- **Pendências:** aplicar `0066` só com autorização; storage privado de capturas; estados novos na base live; reteste autenticado.
+- **Dependências:** autorização de migração; autorização de RLS de storage; sessão de teste já aberta.
+
+### B. IT & Technology Cockpit / IT Team Management
+
+- **Recomendação original:** cockpit de TI, técnico que não seja Super Admin, tickets, equipa e ajudantes. Matriz R0688 e seguintes; revisão para o Grok p. 148 e seguintes.
+- **Fonte e secção:** pedido desta tarefa; revisão da Lista de Recomendações para o Grok.pdf p. 148–157.
+- **Estado anterior:** sem rota de Técnico de TI, sem tickets, sem papel de TI.
+- **Estado actual:** fila «Encaminhamento técnico» reutiliza a inbox `beta_feedback` e o acesso ops já existente. Não há papel de TI. Não há cockpit completo. Atribuir tarefa não concede permissões.
+- **Componentes existentes:** Admin Hub, KOCC, `admin.panel`, `finance.manage`.
+- **Componentes criados ou alterados:** `ItRoutingPanel.tsx`, `AdminItRoutingLoader.tsx`.
+- **Testes executados:** filtro `tecnico_aberto` nos testes de inbox. Ecrã autenticado não aberto.
+- **Resultado:** PARCIALMENTE IMPLEMENTADA só na fila técnica ops. O cockpit, o papel de TI, os tickets próprios e os ajudantes continuam NÃO IMPLEMENTADA / BLOQUEADA POR AUTORIZAÇÃO.
+- **Pendências:** decisão e autorização RBAC para papel de TI; não alargar permissões.
+- **Dependências:** Founder; RBAC/RLS. Supervisor já tem `admin.panel` e por isso já lê a inbox global; restringir esse âmbito exige autorização de RLS.

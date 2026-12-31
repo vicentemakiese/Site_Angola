@@ -9,11 +9,14 @@ describe('formatBetaPageContextLines', () => {
         viewport: '390x844',
         path: '/app/ajuda',
         screenshot: 'data:image/png;base64,abc',
+        password: 'nope',
+        category: 'tecnico',
       }),
     ).toEqual([
       { key: 'locale', label: 'Idioma', value: 'pt' },
       { key: 'viewport', label: 'Ecrã', value: '390x844' },
       { key: 'path', label: 'Caminho', value: '/app/ajuda' },
+      { key: 'category', label: 'Categoria', value: 'Erro ou problema técnico' },
     ]);
   });
 

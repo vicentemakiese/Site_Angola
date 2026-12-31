@@ -130,3 +130,30 @@ As páginas sem camada de texto foram renderizadas e lidas. Parte 2 páginas 69�
 ## Conclusão de QA
 
 A Beta e a produção estão no estado de referência. A aplicação no commit `f7f7a75d` não foi republicada por esta auditoria. O QA autenticado completo da plataforma não está fechado. Só o estado HTTP e as verificações de código acima foram feitos agora. A matriz e os outros relatórios usam as mesmas contagens: 867 linhas, 8 concluídas, 31 implementadas mas não validadas, 30 bloqueadas por credenciais, 202 fora do âmbito actual.
+
+## Passagem de feedback e TI — QA local
+
+### A. Beta Feedback & Product Insights
+
+- **Recomendação original:** canal «Enviar Feedback», categorias, inbox e ciclo.
+- **Fonte:** pedido desta tarefa; R0495; R0496.
+- **Estado anterior:** formulário e inbox parciais.
+- **Estado actual:** código local alterado. Beta publicada ainda no build anterior até haver auto-deploy da branch.
+- **Componentes:** formulário, topbar, ajuda pública, inbox KOCC/Admin.
+- **Testes:** 29 unitários passaram. `/documentacao` local em 1366×768, 390×844 e 320×640 mostrou «Enviar Feedback» e «Entrar e enviar feedback». `/app/ajuda` pediu login.
+- **Resultado:** UI pública verificada localmente. Formulário autenticado e inbox autenticada: BLOQUEADA POR CREDENCIAIS. Não se introduziu palavra-passe. Não se usou a conta Founder.
+- **Pendências:** reteste autenticado; migração 0066.
+- **Dependências:** sessão já aberta; autorização de migração.
+
+### B. IT & Technology Cockpit / IT Team Management
+
+- **Recomendação original:** cockpit de TI e gestão de equipa.
+- **Fonte:** R0688 e pedido desta tarefa.
+- **Estado anterior:** sem rota de TI.
+- **Estado actual:** fila técnica local no Admin/KOCC. Sem papel de TI.
+- **Testes:** filtro unitário. Ecrã autenticado não aberto.
+- **Resultado:** BLOQUEADA POR CREDENCIAIS no ecrã ops. Cockpit completo BLOQUEADA POR AUTORIZAÇÃO de RBAC.
+- **Pendências:** papel de TI, tickets, ajudantes.
+- **Dependências:** Founder.
+
+A branch `grok/final-kuteka-completion` tem auto-deploy da Beta em `render.beta.yaml`. Um push pode publicar a Beta. Isso não é validação. A produção `kutekalink.com` não é publicada por esse blueprint.

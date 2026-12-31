@@ -63,7 +63,7 @@ export const GO_LIVE_READINESS: GoLiveReadinessItem[] = [
     key: 'beta_panel',
     label: 'Painel Beta — métricas e feedback estruturado',
     status: 'done',
-    note: 'Métricas no KOCC e formulário em /app/ajuda. Sem upload de capturas de ecrã.',
+    note: 'Métricas no KOCC e formulário Enviar Feedback em /app/ajuda. Capturas só depois de storage privado autorizado.',
   },
   {
     key: 'company_vault',

@@ -20,6 +20,7 @@ import {
 } from '../services/admin-client';
 import { useRoleExperience } from '@/modules/shell/components/RoleExperienceProvider';
 import { AdminBetaInboxPanel } from './AdminBetaInboxPanel';
+import { AdminItRoutingLoader } from './AdminItRoutingLoader';
 import { AuditCenterPanel } from './AuditCenterPanel';
 import { EscalationPanel } from './EscalationPanel';
 import { KosAnalyticsPanel } from './KosAnalyticsPanel';
@@ -157,6 +158,7 @@ export function AdminHubClient() {
             <KosAnalyticsPanel />
 
             <AdminBetaInboxPanel />
+            <AdminItRoutingLoader />
 
             <PublicationReviewQueue />
 

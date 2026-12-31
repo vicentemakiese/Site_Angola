@@ -4,7 +4,12 @@ import { useMemo, useState } from 'react';
 import { Badge } from '@kuteka/ui';
 import { PanelSection } from '@/modules/finance/components/super/shared';
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
-import { filterBetaInboxRows, type BetaInboxFilter } from '../lib/beta-feedback-inbox';
+import {
+  filterBetaInboxRows,
+  summarizeBetaInbox,
+  type BetaInboxFilter,
+} from '../lib/beta-feedback-inbox';
+import { betaFeedbackCategoryLabel } from '../lib/beta-feedback-categories';
 import { shouldShowSoftEmpty } from '../lib/soft-empty-gate';
 import { publicStatusLabel } from '../lib/status-labels';
 import {
@@ -14,6 +19,7 @@ import {
   type KoccFeatureUsage,
 } from '../services/kocc-client';
 import { BetaFeedbackInboxItem } from './BetaFeedbackInboxItem';
+import { ItRoutingPanel } from './ItRoutingPanel';
 
 function MetricCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
@@ -102,6 +108,7 @@ export function BetaPanelSection({
     () => filterBetaInboxRows(inbox, inboxFilter),
     [inbox, inboxFilter],
   );
+  const totals = useMemo(() => summarizeBetaInbox(inbox), [inbox]);
 
   async function onStatusChange(id: string, status: string, resolutionNotes?: string | null) {
     setUpdatingId(id);
@@ -118,8 +125,8 @@ export function BetaPanelSection({
 
   return (
     <PanelSection
-      title="Painel Beta"
-      description="Indicadores em tempo real para decidir quando a Kuteka sai da fase Beta. Inventário de demonstração aparece como Inventário Beta — nunca como «Demo» para o utilizador final."
+      title="FEEDBACK & PRODUCT INSIGHTS"
+      description="Painel Beta reutilizado. Indicadores em tempo real e inbox de relatos. Inventário de demonstração aparece como Inventário Beta — nunca como «Demo» para o utilizador final."
     >
       {loadError ? <p className="mb-3 text-sm text-amber-800">{loadError}</p> : null}
       <div className="flex flex-col gap-4">
@@ -202,12 +209,34 @@ export function BetaPanelSection({
         </SoftListSlot>
 
         <div>
-          <p className="text-sm font-semibold text-slate-900">Inbox de triagem Beta</p>
+          <p className="text-sm font-semibold text-slate-900">Inbox de triagem</p>
           <p className="mt-1 text-xs text-slate-500">
-            Relatos recentes de <code>/app/ajuda</code> (tabela <code>beta_feedback</code>, RLS
-            operacional + Founder). O contexto (idioma, ecrã, caminho) aparece no cartão. A nota
-            interna fica só na operação — o autor não é notificado. Sem screenshots.
+            Relatos de «Enviar Feedback» em <code>/app/ajuda</code> (tabela{' '}
+            <code>beta_feedback</code>, RLS operacional + Founder). Totais abaixo usam só os relatos
+            já lidos. Categorias UX e pedido ficam em <code>page_context.category</code> até a
+            migração 0066 ser autorizada. Capturas continuam bloqueadas. Supervisor com{' '}
+            <code>admin.panel</code> já lê esta inbox; restringir esse âmbito exige autorização de
+            RLS.
           </p>
+          {inbox.length > 0 ? (
+            <div className="mt-2 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              <MetricCard label="Total" value={String(totals.total)} />
+              <MetricCard label="Abertos" value={String(totals.open)} />
+              <MetricCard label="Fechados" value={String(totals.closed)} />
+              <MetricCard
+                label={betaFeedbackCategoryLabel('tecnico')}
+                value={String(totals.byCategory.tecnico)}
+              />
+              <MetricCard
+                label={betaFeedbackCategoryLabel('reclamacao')}
+                value={String(totals.byCategory.reclamacao)}
+              />
+              <MetricCard
+                label={betaFeedbackCategoryLabel('avaliacao')}
+                value={String(totals.byCategory.avaliacao)}
+              />
+            </div>
+          ) : null}
           {inboxError ? <p className="mt-2 text-sm text-amber-800">{inboxError}</p> : null}
           {statusError ? <p className="mt-2 text-sm text-amber-800">{statusError}</p> : null}
           {inbox.length > 0 ? (
@@ -216,10 +245,12 @@ export function BetaPanelSection({
                 [
                   ['all', 'Todos'],
                   ['open', 'Abertos'],
-                  ['bug', 'Bugs'],
-                  ['feedback', 'Sugestões'],
-                  ['avaliacao', 'Avaliações'],
+                  ['tecnico', 'Técnicos'],
+                  ['ux', 'Utilização'],
+                  ['sugestao', 'Sugestões'],
                   ['reclamacao', 'Reclamações'],
+                  ['avaliacao', 'Avaliações'],
+                  ['pedido', 'Pedidos'],
                   ['resolvido', 'Fechados'],
                 ] as const
               ).map(([value, label]) => (
@@ -266,6 +297,7 @@ export function BetaPanelSection({
             ) : null}
           </SoftListSlot>
         </div>
+        <ItRoutingPanel inbox={inbox} />
       </div>
     </PanelSection>
   );

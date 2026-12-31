@@ -13,6 +13,33 @@ A matriz tem 150 linhas NÃO IMPLEMENTADA e 264 linhas PARCIALMENTE IMPLEMENTADA
 
 Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
+## Passagem de implementação — Feedback e TI
+
+### A. Beta Feedback & Product Insights
+
+- Recomendação original: canal Enviar Feedback, categorias, captura, inbox e ciclo.
+- Fonte: pedido desta tarefa; R0495; R0496.
+- Estado anterior: canal parcial.
+- Estado actual: UI local avançada; persistência live limitada ao schema 0046.
+- Componentes existentes: beta_feedback, KOCC, Admin.
+- Componentes criados ou alterados: formulário, inbox, filtros, 0066 local.
+- Testes: unitários e página pública local.
+- Resultado: PARCIALMENTE IMPLEMENTADA.
+- Pendências: autorização de 0066; reteste autenticado.
+- Dependências: migração; credenciais de sessão já aberta.
+
+### B. IT & Technology Cockpit / IT Team Management
+
+- Recomendação original: cockpit de TI.
+- Fonte: R0688; pedido desta tarefa.
+- Estado anterior: sem rota de TI.
+- Estado actual: fila técnica ops; sem papel de TI.
+- Componentes: ItRoutingPanel.tsx.
+- Testes: filtro unitário.
+- Resultado: cockpit completo bloqueado por autorização RBAC.
+- Pendências: papel de TI, tickets, ajudantes.
+- Dependências: Founder.
+
 ## A. Problemas técnicos corrigíveis com autorização existente
 
 ### A1. Reteste autenticado dos fluxos que não são a home já validada
@@ -88,11 +115,11 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### A8. Anexo de captura no feedback
 
 - **O que falta:** anexar captura de ecrã no feedback, com acesso só a utilizadores autorizados.
-- **Porquê:** `beta-feedback-status.ts` remove `screenshot` e chaves de imagem antes de gravar.
+- **Porquê:** o sanitizer continua a recusar blob no `page_context`. A UI mostra o campo desactivado. A migração local `0066` prepara bucket privado e `screenshot_path`, mas não foi aplicada.
 - **Risco:** o suporte recebe o relato sem a imagem do defeito.
-- **Dependência:** autorização, porque o anexo é dado potencialmente sensível.
+- **Dependência:** autorização de migração e de RLS de storage.
 - **Quem age:** técnico, depois da autorização.
-- **O que se resolve tecnicamente:** guardar a imagem em armazenamento privado, sem a expor no feed.
+- **O que se resolve tecnicamente:** aplicar `0066` só depois de autorização; nunca gravar a imagem no feed público.
 - **Teste:** o autor anexa a captura; um utilizador sem autorização não a abre.
 
 ### A9. Drill de restauro BCP/DRP
@@ -169,13 +196,13 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 ### B5. Cockpit de TI
 
-- **O que falta:** decidir se o Technology & IT Operations Center entra na Beta ou no backlog.
-- **Porquê:** aparece na revisão para o Grok. Não há rota de Técnico de TI. A Sprint Beta actual não autoriza estrutura nova sem Sprint, objectivo e métrica.
-- **Risco:** dispersão e privilégio excessivo.
-- **Dependência:** autorização.
+- **O que falta:** cockpit completo, papel de Técnico de TI, tickets próprios, equipa e ajudantes.
+- **Porquê:** a passagem actual só acrescentou a fila de problemas técnicos na inbox ops já autorizada. Não criou papel de TI nem rota nova.
+- **Risco:** privilégio excessivo se o papel for inventado sem RBAC.
+- **Dependência:** autorização RBAC/RLS. Supervisor já tem `admin.panel`; restringir a inbox exige autorização de RLS.
 - **Quem decide:** Founder.
-- **O que se resolve tecnicamente:** nada nesta fase.
-- **Teste:** não aplicável até haver decisão.
+- **O que se resolve tecnicamente:** manter a fila técnica no acesso ops existente. Não criar Super Admin disfarçado.
+- **Teste:** um problema técnico aparece na fila ops; um ajudante sem grant não ganha acesso geral.
 
 ### B6. Smart Availability completa
 

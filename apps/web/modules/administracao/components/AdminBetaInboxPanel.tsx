@@ -77,13 +77,13 @@ export function AdminBetaInboxPanel() {
     >
       <div className="flex flex-col gap-1">
         <h2 id="admin-beta-inbox-heading" className="text-sm font-semibold text-slate-800">
-          Caixa Beta (triagem)
+          FEEDBACK & PRODUCT INSIGHTS
         </h2>
         <Text className="text-sm text-slate-500">
-          Relatos de <code className="text-xs">/app/ajuda</code>. Visível com{' '}
+          Relatos de «Enviar Feedback». Visível com o acesso já existente:{' '}
           <code className="text-xs">admin.panel</code>,{' '}
-          <code className="text-xs">finance.manage</code> ou Founder. Contexto de página e nota
-          interna ficam nesta fila. Quando o relato fecha, o autor recebe um aviso no sino.
+          <code className="text-xs">finance.manage</code> ou Founder. Sem módulo paralelo. Capturas
+          continuam bloqueadas até storage privado autorizado.
         </Text>
       </div>
 
@@ -95,10 +95,12 @@ export function AdminBetaInboxPanel() {
             [
               ['all', 'Todos'],
               ['open', 'Abertos'],
-              ['bug', 'Erros'],
-              ['feedback', 'Sugestões'],
-              ['avaliacao', 'Avaliações'],
+              ['tecnico', 'Técnicos'],
+              ['ux', 'Utilização'],
+              ['sugestao', 'Sugestões'],
               ['reclamacao', 'Reclamações'],
+              ['avaliacao', 'Avaliações'],
+              ['pedido', 'Pedidos'],
               ['resolvido', 'Fechados'],
             ] as const
           ).map(([value, label]) => (

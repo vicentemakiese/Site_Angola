@@ -29,6 +29,34 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 | FORA DO ÂMBITO ACTUAL             | 202    |
 | Total                             | 867    |
 
+## Passagem de implementação — Feedback e TI
+
+### A. Beta Feedback & Product Insights
+
+- Recomendação original: canal de feedback, categorias, captura, inbox e ciclo. Pedido desta tarefa; R0495; R0496.
+- Fonte: pedido «KUTEKA — IMPLEMENTAÇÃO DO SISTEMA DE FEEDBACK E ESTRUTURA OPERACIONAL DE TI»; P3 p. 36–37; RV p. 347–348.
+- Estado anterior: quatro kinds, ícone «Feedback», inbox Painel Beta, sem captura.
+- Estado actual: UI local com seis categorias e inbox FEEDBACK & PRODUCT INSIGHTS. Live ainda depende do schema 0046 até 0066 ser autorizada.
+- Componentes existentes: BetaFeedbackForm.tsx, BetaPanelSection.tsx, AdminBetaInboxPanel.tsx.
+- Componentes criados ou alterados: formulário, filtros, rótulos, sanitizer, copy, migração local 0066.
+- Testes: 29 unitários; página pública local; autenticado BLOQUEADA POR CREDENCIAIS.
+- Resultado: PARCIALMENTE IMPLEMENTADA.
+- Pendências: 0066, storage, reteste autenticado.
+- Dependências: autorização de migração e RLS de storage; sessão de teste.
+
+### B. IT & Technology Cockpit / IT Team Management
+
+- Recomendação original: cockpit de TI. R0688.
+- Fonte: RV p. 148 e seguintes; pedido desta tarefa.
+- Estado anterior: sem rota de TI.
+- Estado actual: fila técnica ops local. Sem papel de TI.
+- Componentes existentes: Admin Hub, KOCC.
+- Componentes criados ou alterados: ItRoutingPanel.tsx.
+- Testes: filtro de inbox. Ecrã autenticado não aberto.
+- Resultado: PARCIALMENTE IMPLEMENTADA na fila técnica; cockpit completo em falta.
+- Pendências: RBAC do papel de TI.
+- Dependências: Founder.
+
 ## Matriz
 
 ### H001
@@ -9075,12 +9103,12 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 - Recomendação original: 16. FEEDBACK DEVE SER ASSOCIADO AO CONTEXTO Cada feedback deve guardar, quando tecnicamente possível: • user_id ; • papel; • módulo; • rota/página; • funcionalidade; • acção realizada; • versão da aplicação; • dispositivo; • sistema operativo/navegador quando apropriado; • data/hora; • idioma; • screenshot, se fornecido; • erro técnico relacionado, se existir; • património relacionado, quando aplicável; • serviço relacionado, quando aplicável; • Prestador/Parceiro relacionado, quando aplicável. Não recolher dados desnecessários. Aplicar minimização de dados e as políticas de privacidade da Kuteka.
 - Natureza: arquitectura
 - Estado anterior: Antes desta verificação, «16. FEEDBACK DEVE SER ASSOCIADO AO CONTEXTO Cada feedback deve guardar, quando tecnicamente possível: • user_i» em P3 p. 36; MX p. 333; RV p. 347–348 não tinha o ficheiro ou a falta concreta numa linha própria.
-- Estado actual: BetaFeedbackForm.tsx envia o relato. Não há prova de que cada feedback grave user_id, papel, módulo, rota e funcionalidade.
-- Implementação: BetaFeedbackForm.tsx e migração 0046. BetaFeedbackForm.tsx envia o relato. Não há prova de que cada feedback grave user_id, papel, módulo, rota e funcionalidade.
-- Evidência: Leitura de BetaFeedbackForm.tsx. Confrontado com BetaFeedbackForm.tsx e migração 0046. BetaFeedbackForm.tsx envia o relato. Não há prova de que cada feedback grave user_id, papel, módulo, rota e funcionalidade.
-- Testes: O envio autenticado não foi repetido. Não se usou palavra-passe.
-- Resultado: Formulário presente. Contexto incompleto.
-- Pendência: Falta o contexto completo no feedback.
+- Estado actual: O formulário local grava rota, locale, viewport, categoria e funcionalidade em `page_context`, e `actor_id` via RPC. Papel, versão e património relacionado continuam em falta. O envio autenticado não foi retestado.
+- Implementação: BetaFeedbackForm.tsx, sanitizeBetaPageContext e migração 0046. A migração 0066 não foi aplicada.
+- Evidência: Código local e testes unitários do sanitizer. Sem sessão autenticada nesta passagem.
+- Testes: 29 testes unitários passaram. Envio autenticado BLOQUEADA POR CREDENCIAIS.
+- Resultado: Contexto mínimo avançou. Continua incompleto face ao pedido integral.
+- Pendência: Falta papel, versão e relações de património/serviço. Falta reteste autenticado.
 - Dependência: Sessão de teste.
 - Prioridade: P1
 - Classificação: PARCIALMENTE IMPLEMENTADA
@@ -9093,13 +9121,13 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 - Recomendação original: 17. SCREENSHOT Quando o utilizador reportar um problema de interface: [Adicionar captura de ecrã] Permitir anexar uma imagem quando tecnicamente seguro. A imagem deve ser tratada como informação potencialmente sensível. Não expor publicamente. Apenas utilizadores autorizados devem conseguir vê - la.
 - Natureza: funcionalidade
 - Estado anterior: Antes desta verificação, «17. SCREENSHOT Quando o utilizador reportar um problema de interface: [Adicionar captura de ecrã] Permitir ane» em P3 p. 36–37; MX p. 333–334; RV p. 348 não tinha o ficheiro ou a falta concreta numa linha própria.
-- Estado actual: BetaFeedbackForm.tsx envia o relato. beta-feedback-status.ts retira a captura de ecrã antes de gravar. O anexo de imagem pedido não fica guardado.
-- Implementação: BetaFeedbackForm.tsx e beta-feedback-status.ts. BetaFeedbackForm.tsx envia o relato. beta-feedback-status.ts retira a captura de ecrã antes de gravar. O anexo de imagem pedido não fica guardado.
-- Evidência: Leitura de BetaFeedbackForm.tsx e de beta-feedback-status.ts. Confrontado com BetaFeedbackForm.tsx e beta-feedback-status.ts.
-- Testes: O envio autenticado não foi repetido. Não se usou palavra-passe.
-- Resultado: Formulário presente. Captura ausente.
-- Pendência: Falta o anexo seguro da captura, se o Founder o autorizar.
-- Dependência: Sessão de teste.
+- Estado actual: A UI local mostra o campo de captura desactivado. O sanitizer continua a recusar blob. A migração local 0066 prepara storage privado e não foi aplicada.
+- Implementação: BetaFeedbackForm.tsx, beta-feedback-status.ts e `supabase/migrations/0066_beta_feedback_insights_screenshots.sql` local.
+- Evidência: Campo desactivado na UI. Teste unitário retira screenshot e password do contexto.
+- Testes: Sanitizer unitário passou. Upload autenticado não foi feito.
+- Resultado: Captura continua ausente na base live.
+- Pendência: Autorização para aplicar 0066 e RLS de storage.
+- Dependência: Founder.
 - Prioridade: P1
 - Classificação: PARCIALMENTE IMPLEMENTADA
 
@@ -12549,15 +12577,15 @@ Só as linhas H001–H008 estão CONCLUÍDA E VALIDADA, com a validação ao viv
 - Recomendação original: KUTEKA TECHNOLOGY & IT OPERATIONS CENTER — TI & Suporte ” que deverá tratar de todas essas questões ligad as a passar as tarefas para os funcionários . Grok veja como tratar d isso de forma em deixar o Founder tratar de outras questões mais essenciais , veja todas recomendações que já te passei que tem a ver com a questão de TI na qual o founder deveria resolver e mete no cockpit do Tecnico de TI não sei bem o nome exato . C ria todas possibilidades para que ele tenha o control o e a possibilidade de dar o apoio necessário para todos os funcionários , cliente s, PP, empresas e le poderá ter ajudante s quando for necessário e deve haver uma forma preparada para isso que não deve depender de programações … M as no prencipio , também por falta de recursos humano suficiente, esse cockpit deverá ser controlado pelo founder que deve ter acesso total, mesmo qu ando o Tecnico de TI tomar as suas f un ções. T enha especial cuidad o que esse tecnico não pode ter acesso às informações sensíveis da e mpresa sem autorização . N ão deve dar acesso indevido aos colaboradores sem autorização previa, pensa e analisa todo sistema inform ático da Kuteka e pensa numa forma mais segura , funcional e tecnicamente viável para implementar isso sem destruir o u atrapalhar o uso normal d o sistema Kuteka. R epito desenvolva ess e cockpit da melhor man eira e mais segura que poder inspira - te das maiores empresas do mundo mas tudo dentro d a plataforma Kuteka que irá ser um aplicativo . Pensa num a arquitectura como o que está a baixo se tiv er como melhorar melhore a fim de estar conforme : KUTEKA TECHNOLOGY & IT OPERATIONS CENTER — TI & Suporte Porque esse módulo não deve servir apenas para “resolver problemas de computadores”. Ele deve funcionar como o centro operacional de Tecnologia, Suporte e Administração Técnica , com delegação controlada pelo Founder. A documentação já estabelece princípios muito importantes: menor privilégio, RBAC + RLS, necessidade de saber, auditoria, delegação granular por domínio, delegações temporárias, revogação imediata e separação de poderes. Também estabelece que o Founder deve manter acesso máximo, mas isso não significa que os funcionários devam ter acesso global . Eu enviaria ao Grok este prompt completo: KUTEKA TECHNOLOGY & IT OPERATIONS CENTER Grok, quero que desenvolvas a arquitectura funcional e técnica do futuro módulo interno da Kuteka denominado provisoriamente: KUTEKA TECHNOLOGY & IT OPERATIONS CENTER Centro de Tecnologia, TI, Suporte e Operações Técnicas Este módulo deverá ser concebido como o centro de controlo das actividades de Tecnologia da Kuteka , permitindo que um futuro Técnico de TI / IT Operations Manager / Technology Support Officer consiga tratar da maioria das necessidades técnicas e de suporte da empresa sem obrigar o Founder a executar tarefas operacionais de TI.
 - Natureza: arquitectura
 - Estado anterior: Antes desta verificação, «KUTEKA TECHNOLOGY & IT OPERATIONS CENTER — TI & Suporte ” que deverá tratar de todas essas questões ligad as a» em RV p. 148–149 não tinha o ficheiro ou a falta concreta numa linha própria.
-- Estado actual: Não há rota de Técnico de TI, tickets, inventário de activos de TI nem acesso de emergência com duração e expiração.
-- Implementação: Listagem de apps/web/app. Não há rota de Técnico de TI, tickets, inventário de activos de TI nem acesso de emergência com duração e expiração.
-- Evidência: Listagem das rotas. Não há rota de TI. Confrontado com Listagem de apps/web/app. Não há rota de Técnico de TI, tickets, inventário de activos de TI nem acesso de emergência com duração e expiração.
-- Testes: Não há cockpit de TI para abrir.
-- Resultado: Capacidade de TI em falta.
-- Pendência: Falta decisão do Founder antes de estrutura nova de TI. Não há rota de Técnico de TI, tickets, inventário de activos de TI nem acesso de emergência com duração e expiração.
+- Estado actual: Continua sem rota de Técnico de TI, tickets próprios, inventário de activos e acesso de emergência. Existe só a fila local de problemas técnicos na inbox ops já autorizada.
+- Implementação: ItRoutingPanel.tsx reutiliza beta_feedback. Não há papel de TI.
+- Evidência: Código local. Sem ecrã autenticado nesta passagem.
+- Testes: Filtro técnico coberto nos testes de inbox. Cockpit autenticado BLOQUEADA POR CREDENCIAIS.
+- Resultado: Cockpit completo em falta. Encaminhamento técnico mínimo preparado no acesso ops.
+- Pendência: Autorização RBAC para papel de TI. Não inventar Super Admin.
 - Dependência: Founder.
 - Prioridade: P1
-- Classificação: NÃO IMPLEMENTADA
+- Classificação: PARCIALMENTE IMPLEMENTADA
 
 ### R0689
 
