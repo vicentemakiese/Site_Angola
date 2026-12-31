@@ -2,13 +2,13 @@
 
 **Data:** 31 de Dezembro de 2026, hora de Luanda (UTC+1)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `790c4803b567481564b9bb18add0ec9852f820b6`
+**Ramo documental antes desta revisão:** `4b29b2b040f61fe4309144c82ade559e4bef9f38`
 
 ## Resumo executivo
 
-O runtime foi reconfirmado por GET nesta revisão, às 10:41 Luanda. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `790c4803`, não `f7f7a75d`.
+O runtime foi reconfirmado por GET nesta revisão, às 11:54 Luanda. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `4b29b2b0`, não `f7f7a75d`.
 
-Esta sessão não repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. A matriz tem 58 linhas IMPLEMENTADA, MAS NÃO VALIDADA, porque o código ou o ecrã existe e o clique não foi repetido, e 26 linhas BLOQUEADA POR CREDENCIAIS, quando a prova restante exige sessão e não pôde ser fechada só com a leitura do código. As 8 linhas da home permanecem CONCLUÍDA E VALIDADA pela validação ao vivo anterior no build inalterado. Contagens da matriz: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 58; PARCIALMENTE IMPLEMENTADA 290; NÃO IMPLEMENTADA 156; DOCUMENTADA, MAS NÃO IMPLEMENTADA 94; PENDENTE DE DECISÃO DO FOUNDER 49; PENDENTE DE TERCEIROS 21; FORA DO ÂMBITO ACTUAL 165; BLOQUEADA POR AUTORIZAÇÃO 0; SUPERADA OU SUBSTITUÍDA 0.
+Esta sessão não repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. A matriz tem 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA, porque o código ou o ecrã existe e o clique não foi repetido, e 30 linhas BLOQUEADA POR CREDENCIAIS, quando a prova restante exige sessão e não pôde ser fechada só com a leitura do código. As 8 linhas da home permanecem CONCLUÍDA E VALIDADA pela validação ao vivo anterior no build inalterado. Contagens da matriz: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 31; PARCIALMENTE IMPLEMENTADA 265; NÃO IMPLEMENTADA 149; DOCUMENTADA, MAS NÃO IMPLEMENTADA 121; PENDENTE DE DECISÃO DO FOUNDER 28; PENDENTE DE TERCEIROS 33; FORA DO ÂMBITO ACTUAL 202; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 30; SUPERADA OU SUBSTITUÍDA 0. R0019, R0242, R0038, R0073 e R0138 respondem agora ao pedido de cada linha.
 
 As alterações da home já validadas ao vivo no mesmo commit, com o mesmo Last-Modified, não são reabertas e não são listadas como pendentes.
 
@@ -29,7 +29,7 @@ O HTML público da landing mostra a mensagem de Beta. Isso não distingue a home
 | Referência                                                | SHA ou estado                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Aplicação publicada na Beta                               | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                              |
-| `origin/grok/final-kuteka-completion` antes desta revisão | `790c4803b567481564b9bb18add0ec9852f820b6`                                              |
+| `origin/grok/final-kuteka-completion` antes desta revisão | `4b29b2b040f61fe4309144c82ade559e4bef9f38`                                              |
 | `origin/main`                                             | `450894f25e6692ca8889a1519927de127fd5da57`                                              |
 | PR 84                                                     | aberta, não fundida, título «Reorganize Client home around search, tiles, and listings» |
 
@@ -117,7 +117,7 @@ Não se atribuiu à KAI nenhuma decisão do Founder. Não houve percurso autenti
 | Viewports 320–1440                                        | sem browser autenticado nesta sessão         | BLOQUEADA POR CREDENCIAIS         |
 | Restore drill                                             | não autorizado nesta tarefa                  | DOCUMENTADA, MAS NÃO IMPLEMENTADA |
 
-A matriz tem 26 linhas BLOQUEADA POR CREDENCIAIS e 58 linhas IMPLEMENTADA, MAS NÃO VALIDADA. A tabela acima lista os testes de sessão que esta passagem não repetiu. Quando o código ou o ecrã foi lido e o clique não foi feito, a linha fica IMPLEMENTADA, MAS NÃO VALIDADA.
+A matriz tem 30 linhas BLOQUEADA POR CREDENCIAIS e 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA. A tabela acima lista os testes de sessão que esta passagem não repetiu. Quando o código ou o ecrã foi lido e o clique não foi feito, a linha fica IMPLEMENTADA, MAS NÃO VALIDADA.
 
 ## Regressões
 
@@ -129,4 +129,4 @@ As páginas sem camada de texto foram renderizadas e lidas. Parte 2 páginas 69�
 
 ## Conclusão de QA
 
-A Beta e a produção estão no estado de referência. A aplicação no commit `f7f7a75d` não foi republicada por esta auditoria. O QA autenticado completo da plataforma não está fechado. Só o estado HTTP e as verificações de código acima foram feitos agora. A matriz e os outros relatórios usam as mesmas contagens: 867 linhas, 8 concluídas, 58 implementadas mas não validadas, 26 bloqueadas por credenciais, 165 fora do âmbito actual.
+A Beta e a produção estão no estado de referência. A aplicação no commit `f7f7a75d` não foi republicada por esta auditoria. O QA autenticado completo da plataforma não está fechado. Só o estado HTTP e as verificações de código acima foram feitos agora. A matriz e os outros relatórios usam as mesmas contagens: 867 linhas, 8 concluídas, 31 implementadas mas não validadas, 30 bloqueadas por credenciais, 202 fora do âmbito actual.

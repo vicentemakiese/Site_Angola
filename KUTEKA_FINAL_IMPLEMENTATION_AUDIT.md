@@ -3,7 +3,7 @@
 **Data:** 31 de Dezembro de 2026, hora de Luanda (UTC+1)  
 **Âmbito:** auditoria de leitura. Sem publicação, sem merge, sem migração remota, sem alteração de RBAC/RLS, sem alteração de regras comerciais.  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `790c4803b567481564b9bb18add0ec9852f820b6`  
+**Ramo documental antes desta revisão:** `4b29b2b040f61fe4309144c82ade559e4bef9f38`  
 **Branch:** `grok/final-kuteka-completion`  
 **PR:** [#84](https://github.com/vicentemakiese/Site_Angola/pull/84) aberta, não fundida  
 **`origin/main`:** `450894f25e6692ca8889a1519927de127fd5da57`
@@ -16,7 +16,7 @@ O trabalho técnico autorizado mais recente está publicado só na Beta: limpeza
 
 Uma recomendação só é CONCLUÍDA E VALIDADA quando há evidência de comportamento real. Código, botão, página, migração local ou documento não bastam. O GET desta revisão confirmou a Beta e a produção. O reteste autenticado de clique não foi repetido: não havia sessão assinada disponível e não foi usada palavra-passe. As alterações da home já validadas ao vivo no mesmo commit, com o Last-Modified inalterado, não são listadas como pendentes.
 
-A matriz corrigida tem 867 linhas. Cada linha é uma recomendação distinta. Linhas que juntavam recomendações diferentes foram separadas. O texto de R0002 foi reposto a partir da página legível: «ID Requisito O que entendeste». Contagens: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 58; PARCIALMENTE IMPLEMENTADA 290; NÃO IMPLEMENTADA 156; DOCUMENTADA, MAS NÃO IMPLEMENTADA 94; PENDENTE DE DECISÃO DO FOUNDER 49; PENDENTE DE TERCEIROS 21; FORA DO ÂMBITO ACTUAL 165; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 26; SUPERADA OU SUBSTITUÍDA 0. As 8 linhas concluídas são só a home já validada ao vivo. Quando o código ou o ecrã existe e o teste ao vivo não foi feito, a linha fica IMPLEMENTADA, MAS NÃO VALIDADA ou BLOQUEADA POR CREDENCIAIS. Nenhuma linha usa pesquisa de palavras como prova de ausência. FORA DO ÂMBITO ACTUAL fica só para regra de método, estratégia pura, ou evolução que a própria fonte adia. R0035, R0264 e R0053 estão PARCIALMENTE IMPLEMENTADA. R0162 está NÃO IMPLEMENTADA. Estado actual e Evidência registam o achado e não repetem o pedido. Detalhe em `KUTEKA_RECOMMENDATIONS_TRACEABILITY_MATRIX.md`.
+A matriz corrigida tem 867 linhas. Cada linha é uma recomendação distinta. Linhas que juntavam recomendações diferentes foram separadas. O texto de R0002 foi reposto a partir da página legível: «ID Requisito O que entendeste». Contagens: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 31; PARCIALMENTE IMPLEMENTADA 265; NÃO IMPLEMENTADA 149; DOCUMENTADA, MAS NÃO IMPLEMENTADA 121; PENDENTE DE DECISÃO DO FOUNDER 28; PENDENTE DE TERCEIROS 33; FORA DO ÂMBITO ACTUAL 202; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 30; SUPERADA OU SUBSTITUÍDA 0. Cada Estado actual, Implementação, Evidência e Pendência responde à recomendação dessa linha. R0019 regista ProviderAdsClient.tsx, ads.ts e a falta de bloqueio de anúncios sem relação com habitação. 139 linhas ainda partilham Estado actual com outra linha, e essas partilhas são cópias do mesmo pedido em mais do que um documento. As 8 linhas concluídas são só a home já validada ao vivo. Quando o código ou o ecrã existe e o teste ao vivo não foi feito, a linha fica IMPLEMENTADA, MAS NÃO VALIDADA ou BLOQUEADA POR CREDENCIAIS. Nenhuma linha usa pesquisa de palavras como prova de ausência. FORA DO ÂMBITO ACTUAL fica só para regra de método, estratégia pura, ou evolução que a própria fonte adia. R0035, R0264 e R0053 estão PARCIALMENTE IMPLEMENTADA. R0162 está NÃO IMPLEMENTADA. Estado actual e Evidência registam o achado e não repetem o pedido. Detalhe em `KUTEKA_RECOMMENDATIONS_TRACEABILITY_MATRIX.md`.
 
 A matriz de 13 467 fragmentos do commit `227d4b33` foi substituída. Essa matriz cortava frases, repetia cabeçalhos e usava o mesmo estado anterior em todas as linhas.
 
@@ -24,13 +24,13 @@ A matriz de 13 467 fragmentos do commit `227d4b33` foi substituída. Essa matriz
 
 | Superfície                                                | Resultado do GET fresco                                                       | Hora                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------- |
-| Beta `https://kuteka-beta.onrender.com/`                  | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | GET às 10:41 Luanda    |
+| Beta `https://kuteka-beta.onrender.com/`                  | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | GET às 11:54 Luanda    |
 | Beta `/health.json`                                       | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`; `status: ok`         | 08:10 Luanda           |
 | Beta `/app`                                               | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:01 UTC` (casca HTML estática) | 08:10 Luanda           |
-| Produção `https://kutekalink.com/`                        | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | GET às 10:41 Luanda    |
+| Produção `https://kutekalink.com/`                        | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | GET às 11:54 Luanda    |
 | Produção `/health.json`                                   | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez   |
 | Aplicação publicada na Beta                               | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                    | build das 08:10 Luanda |
-| `origin/grok/final-kuteka-completion` antes desta revisão | `790c4803b567481564b9bb18add0ec9852f820b6`                                    | só documentos          |
+| `origin/grok/final-kuteka-completion` antes desta revisão | `4b29b2b040f61fe4309144c82ade559e4bef9f38`                                    | só documentos          |
 | `origin/main`                                             | `450894f25e6692ca8889a1519927de127fd5da57`                                    | inalterado             |
 | PR 84                                                     | aberta, não fundida, título preservado                                        | —                      |
 

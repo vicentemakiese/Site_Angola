@@ -2,14 +2,14 @@
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `790c4803b567481564b9bb18add0ec9852f820b6`  
+**Ramo documental antes desta revisão:** `4b29b2b040f61fe4309144c82ade559e4bef9f38`  
 **Matriz:** 867 linhas
 
 ## Resumo executivo
 
 A home do Cliente no commit actual já foi validada ao vivo e não entra nesta lista de pendências. O que resta divide-se em quatro grupos: problemas técnicos corrigíveis com autorização existente; decisões do Founder; validação externa; e funcionalidades futuras que não devem atrasar a Beta actual.
 
-A matriz tem 156 linhas NÃO IMPLEMENTADA e 290 linhas PARCIALMENTE IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 58 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo. FORA DO ÂMBITO ACTUAL ficou em 165 linhas, só para método, estratégia pura, ou evolução adiada pela própria fonte.
+A matriz tem 149 linhas NÃO IMPLEMENTADA e 265 linhas PARCIALMENTE IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo. FORA DO ÂMBITO ACTUAL ficou em 202 linhas, só para método, estratégia pura, ou evolução adiada pela própria fonte. R0019 continua PARCIALMENTE IMPLEMENTADA: ProviderAdsClient.tsx e ads.ts não bloqueiam relógios, perfumes, telemóveis, carros, comida nem apostas.
 
 Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
@@ -18,7 +18,7 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### A1. Reteste autenticado dos fluxos que não são a home já validada
 
 - **O que falta:** retestar, com sessão de teste, sino, popovers, área do prestador, patrimónios do parceiro, reconciliação e recusas de acesso.
-- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 58 linhas como IMPLEMENTADA, MAS NÃO VALIDADA e 26 linhas como BLOQUEADA POR CREDENCIAIS.
+- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 31 linhas como IMPLEMENTADA, MAS NÃO VALIDADA e 30 linhas como BLOQUEADA POR CREDENCIAIS.
 - **Risco:** um fluxo parcial continuar sem prova de comportamento.
 - **Dependência:** sessão já aberta. A conta Founder não deve ser usada. Se for precisa palavra-passe, o teste fica BLOQUEADA POR CREDENCIAIS.
 - **Quem age:** operador técnico.
