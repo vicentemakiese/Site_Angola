@@ -1,7 +1,9 @@
 # Kuteka — Lacunas restantes e decisões
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
-**Commit:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`
+**Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
+**Ramo documental antes desta revisão:** `addb5b0a4e55ddef0629d871029b9d0bff0f963d`  
+**Matriz:** 13467 linhas
 
 ## Resumo executivo
 
@@ -11,15 +13,15 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 ## A. Problemas técnicos corrigíveis com autorização existente
 
-### A1. Reteste autenticado da Beta no commit actual
+### A1. Reteste autenticado dos fluxos que não são a home já validada
 
-- **O que falta:** repetir, com a sessão de teste `vicentemakiesejb@yahoo.fr`, os fluxos de Cliente, pesquisa, detalhe, VISTO, anúncios móveis e rail de desktop.
-- **Porquê:** esta auditoria confirmou o GET e o Last-Modified, e não repetiu o clique. Sem palavra-passe não se abre sessão nova.
-- **Risco:** regressão não vista depois do último GET.
-- **Dependência:** sessão já aberta ou credencial de teste fornecida pelo Founder. A conta Founder não deve ser usada.
-- **Quem age:** operador técnico, com sessão de teste.
-- **O que se resolve tecnicamente:** reteste de leitura, sem alterar código se não houver regressão.
-- **Teste que confirma:** Cliente abre a home, pesquisa, abre um anúncio, volta e vê VISTO; em viewport móvel o anúncio aparece no fluxo; em desktop o rail permanece.
+- **O que falta:** retestar, com sessão de teste, sino, KPIs, listas, prestadores, Founder Center e recusas de acesso.
+- **Porquê:** esta auditoria confirmou o GET. Não repetiu cliques autenticados e não usou palavra-passe.
+- **Risco:** um fluxo parcial continuar sem prova de comportamento.
+- **Dependência:** sessão já aberta. A conta Founder não deve ser usada. Se for precisa palavra-passe, o teste fica BLOQUEADA POR CREDENCIAIS.
+- **Quem age:** operador técnico.
+- **O que se resolve tecnicamente:** reteste de leitura. Corrigir só se o reteste mostrar defeito e a correcção estiver autorizada.
+- **Teste que confirma:** cada fluxo retestado mostra o comportamento pedido, ou a recusa 403 quando o papel não tem acesso.
 
 ### A2. Sino de notificações
 
@@ -61,7 +63,17 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 - **O que se resolve tecnicamente:** corrigir a política só se o teste falhar e o Founder autorizar a mudança de RLS.
 - **Teste:** Cliente A não lê KYC do Cliente B; PP não lê património de outro PP; URL directa devolve recusa.
 
-### A6. Drill de restauro BCP/DRP
+### A6. Exemplos visuais de publicação
+
+- **O que falta:** confrontar o formulário de publicação com os anúncios das páginas de imagem.
+- **Porquê:** as páginas mostram arrendamento com taxa de corretor, pagamento de 12 meses, deslocação, e uma venda com preço escrito de forma inconsistente.
+- **Risco:** a ficha Kuteka continuar menos clara do que o exemplo informal, ou copiar práticas comerciais sem decisão.
+- **Dependência:** sessão de Parceiro Patrimonial. Não alterar regras comerciais nesta auditoria.
+- **Quem age:** técnico para o formulário; Founder para qualquer taxa ou prazo comercial.
+- **O que se resolve tecnicamente:** verificar se tipologia, preço, localização e observação do parceiro existem e estão legíveis.
+- **Teste que confirma:** um anúncio de teste mostra esses campos sem texto cortado.
+
+### A7. Drill de restauro BCP/DRP
 
 - **O que falta:** prova de restauro.
 - **Porquê:** os documentos v0.9 existem; o drill continua pendente.

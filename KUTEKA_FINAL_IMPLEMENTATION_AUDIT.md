@@ -2,7 +2,8 @@
 
 **Data:** 31 de Dezembro de 2026, cerca das 09:00 (hora de Luanda, UTC+1)  
 **Âmbito:** auditoria de leitura. Sem publicação, sem merge, sem migração remota, sem alteração de RBAC/RLS, sem alteração de regras comerciais.  
-**Commit de referência:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
+**Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
+**Ramo documental antes desta revisão:** `addb5b0a4e55ddef0629d871029b9d0bff0f963d`  
 **Branch:** `grok/final-kuteka-completion`  
 **PR:** [#84](https://github.com/vicentemakiese/Site_Angola/pull/84) aberta, não fundida  
 **`origin/main`:** `450894f25e6692ca8889a1519927de127fd5da57`
@@ -15,22 +16,23 @@ O trabalho técnico autorizado mais recente está publicado só na Beta: limpeza
 
 Uma recomendação só é **CONCLUÍDA E VALIDADA** quando há evidência de comportamento real. Código, botão, página, migração local ou documento não bastam. Nesta passagem, o GET fresco confirmou a Beta e a produção. O reteste autenticado de clique **não foi repetido** nesta sessão: não havia sessão assinada disponível e não foi usada palavra-passe. As alterações da home já validadas ao vivo no mesmo commit, com o Last-Modified inalterado, **não são listadas como pendentes**.
 
-A matriz tem 128 linhas. Contagens: CONCLUÍDA E VALIDADA 7; IMPLEMENTADA, MAS NÃO VALIDADA 20; PARCIALMENTE IMPLEMENTADA 46; NÃO IMPLEMENTADA 14; DOCUMENTADA, MAS NÃO IMPLEMENTADA 9; PENDENTE DE DECISÃO DO FOUNDER 8; PENDENTE DE TERCEIROS 5; BLOQUEADA POR CREDENCIAIS 2; SUPERADA OU SUBSTITUÍDA 1; FORA DO ÂMBITO ACTUAL 16; BLOQUEADA POR AUTORIZAÇÃO 0. Detalhe em `KUTEKA_RECOMMENDATIONS_TRACEABILITY_MATRIX.md`.
+A matriz reconstruída tem 13467 linhas, uma por item distinto de página, página de imagem ou item da home já validada. Contagens: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 436; PARCIALMENTE IMPLEMENTADA 3588; NÃO IMPLEMENTADA 6482; DOCUMENTADA, MAS NÃO IMPLEMENTADA 1114; PENDENTE DE DECISÃO DO FOUNDER 237; PENDENTE DE TERCEIROS 652; FORA DO ÂMBITO ACTUAL 950; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 0; SUPERADA OU SUBSTITUÍDA 0. As 8 linhas concluídas são só a home já validada ao vivo. O protocolo desta auditoria não conclui produto. Detalhe em `KUTEKA_RECOMMENDATIONS_TRACEABILITY_MATRIX.md`.
 
 ## Estado de referência reconfirmado
 
-| Superfície                               | Resultado do GET fresco                                                       | Hora                 |
-| ---------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
-| Beta `https://kuteka-beta.onrender.com/` | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | 08:10 Luanda         |
-| Beta `/health.json`                      | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`; `status: ok`         | 08:10 Luanda         |
-| Beta `/app` e `/app/fundador`            | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:01 UTC` (casca HTML estática) | 08:10 Luanda         |
-| Produção `https://kutekalink.com/`       | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez |
-| Produção `/health.json`                  | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez |
-| `origin/grok/final-kuteka-completion`    | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                    | commit 08:03 Luanda  |
-| `origin/main`                            | `450894f25e6692ca8889a1519927de127fd5da57`                                    | inalterado           |
-| PR 84                                    | aberta, `merged: false`, head `f7f7a75d`                                      | —                    |
+| Superfície                               | Resultado do GET fresco                                                       | Hora                   |
+| ---------------------------------------- | ----------------------------------------------------------------------------- | ---------------------- |
+| Beta `https://kuteka-beta.onrender.com/` | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | 08:10 Luanda           |
+| Beta `/health.json`                      | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`; `status: ok`         | 08:10 Luanda           |
+| Beta `/app` e `/app/fundador`            | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:01 UTC` (casca HTML estática) | 08:10 Luanda           |
+| Produção `https://kutekalink.com/`       | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez   |
+| Produção `/health.json`                  | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez   |
+| Aplicação publicada na Beta              | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                    | build das 08:10 Luanda |
+| `origin/grok/final-kuteka-completion`    | `addb5b0a4e55ddef0629d871029b9d0bff0f963d` antes desta revisão                | só documentos          |
+| `origin/main`                            | `450894f25e6692ca8889a1519927de127fd5da57`                                    | inalterado             |
+| PR 84                                    | aberta, não fundida, head `addb5b0a` antes desta revisão                      | —                      |
 
-Não houve commit autorizado posterior a `f7f7a75d` no momento desta auditoria.
+O GET desta revisão confirmou de novo os Last-Modified da Beta e da produção. Não houve publicação. O commit desta revisão é o commit que contém estes relatórios.
 
 ## Fontes lidas
 
@@ -40,17 +42,29 @@ O ficheiro `2_Lista de recomendações.pdf` **não existe** nesta máquina. A pe
 
 ### Ficheiros efectivamente lidos, página a página
 
-| Ficheiro                                                                                          | Páginas          | Páginas sem texto legível                                |
-| ------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------- |
-| `...\Lista de recomendações_compressed parte1_2_3\1_Lista de recomendações Kuteka_compressed.pdf` | 129              | nenhuma                                                  |
-| `...\2_Lista de recomendações_compressed.pdf`                                                     | 205              | 69 e 71 sem camada de texto; 70 só com um carácter solto |
-| `...\3_Lista de recomendações_compressed.pdf`                                                     | 157              | nenhuma                                                  |
-| `...\Lista de recomendações Kuteka_maxima atenção e importância.pdf`                              | 442              | 180 sem camada de texto                                  |
-| `...\Lista de recomendações Kuteka_maxima atenção e importância.docx` (30 Set 2026)               | 446 páginas Word | lido por extracção Word                                  |
-| `...\Kuteka\revisão da Lista de Recomendações para o Grok.pdf`                                    | 497              | 126, 137 e 139 sem camada de texto                       |
-| `...\Kuteka\revisão da Lista de Recomendações para o Grok.docx`                                   | 497 páginas Word | lido por extracção Word                                  |
+| Ficheiro                                                                                          | Páginas          | Páginas sem texto legível                                                 |
+| ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------- |
+| `...\Lista de recomendações_compressed parte1_2_3\1_Lista de recomendações Kuteka_compressed.pdf` | 129              | nenhuma                                                                   |
+| `...\2_Lista de recomendações_compressed.pdf`                                                     | 205              | 69 e 71 sem camada de texto; 70 só com um carácter; lidas visualmente     |
+| `...\3_Lista de recomendações_compressed.pdf`                                                     | 157              | nenhuma                                                                   |
+| `...\Lista de recomendações Kuteka_maxima atenção e importância.pdf`                              | 442              | 180 sem camada de texto; 179 e 180 lidas visualmente                      |
+| `...\Lista de recomendações Kuteka_maxima atenção e importância.docx` (30 Set 2026)               | 446 páginas Word | lido por extracção Word                                                   |
+| `...\Kuteka\revisão da Lista de Recomendações para o Grok.pdf`                                    | 497              | 126, 137 e 139 sem camada de texto; 138 só um carácter; lidas visualmente |
+| `...\Kuteka\revisão da Lista de Recomendações para o Grok.docx`                                   | 497 páginas Word | lido por extracção Word                                                   |
 
-As páginas sem texto são páginas de imagem. O texto adjacente indica exemplos de publicações em Angola e capturas de interface. O conteúdo visual dessas páginas **não foi transcrito** e **não foi inventado**.
+As páginas sem camada de texto foram renderizadas e lidas visualmente.
+
+- Parte 2, página 69: dois anúncios de arrendamento. Vivenda T3 no Bairro Azul, 1.300.000,00 AOA/mês, cliente paga 50% dos serviços dos corretores. Apartamento T2 na Prenda/Lote 15, renda 150 mil kz fixo, prestação de serviços 5.000 kzs, «Pagamento 12 meses» sublinhado.
+- Parte 2, página 70: anúncio «ALUGA-SE UMA T1 SAMBA», 50 mil, 3 mil de deslocação, 1 mês do cliente, quintal individual fechado com alpendre.
+- Parte 2, página 71: conversa WhatsApp de venda de casa V5+1 com terraço em Talatona, preço escrito de forma inconsistente, taxa de serviço 5 mil kzs.
+- Máxima atenção, página 179: os mesmos anúncios de arrendamento das páginas 69 e 70 da parte 2.
+- Máxima atenção, página 180: a mesma conversa WhatsApp da página 71 da parte 2.
+- Revisão, página 126: duas capturas da Plataforma Kuteka em modo Superadministrador, com contadores de Administração e de Receita, incluindo cobranças capturadas 30 000 Kz.
+- Revisão, página 137: os mesmos dois anúncios da página 69 da parte 2.
+- Revisão, página 138: o mesmo anúncio T1 Samba.
+- Revisão, página 139: a mesma conversa WhatsApp de venda.
+
+A lista pede usar estes exemplos e melhorar a publicação. Isso não foi retestado no formulário real nesta sessão.
 
 ### Sobreposição das partes comprimidas
 

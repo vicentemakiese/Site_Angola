@@ -1,11 +1,12 @@
 # Kuteka — QA final e validação em runtime
 
 **Data:** 31 de Dezembro de 2026, cerca das 09:00 (hora de Luanda, UTC+1)  
-**Commit:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`
+**Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
+**Ramo documental antes desta revisão:** `addb5b0a4e55ddef0629d871029b9d0bff0f963d`
 
 ## Resumo executivo
 
-O runtime foi reconfirmado por GET. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda). A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida.
+O runtime foi reconfirmado por GET nesta revisão. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `addb5b0a`, não `f7f7a75d`.
 
 Esta sessão **não** repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. Os testes que exigem palavra-passe ficam **BLOQUEADA POR CREDENCIAIS**.
 
@@ -26,13 +27,14 @@ O HTML público da landing mostra a mensagem de Beta. Isso não distingue a home
 
 ## Git e PR
 
-| Referência                                                 | SHA ou estado                              |
-| ---------------------------------------------------------- | ------------------------------------------ |
-| `origin/grok/final-kuteka-completion` antes dos relatórios | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431` |
-| `origin/main`                                              | `450894f25e6692ca8889a1519927de127fd5da57` |
-| PR 84                                                      | aberta, não fundida, head `f7f7a75d`       |
+| Referência                                                | SHA ou estado                                            |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| Aplicação publicada na Beta                               | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`               |
+| `origin/grok/final-kuteka-completion` antes desta revisão | `addb5b0a4e55ddef0629d871029b9d0bff0f963d`               |
+| `origin/main`                                             | `450894f25e6692ca8889a1519927de127fd5da57`               |
+| PR 84                                                     | aberta, não fundida, head `addb5b0a` antes desta revisão |
 
-Os relatórios desta auditoria são um commit documental posterior. Não alteram a aplicação publicada. A Beta viva continua a servir o build de `f7f7a75d` até uma publicação autorizada.
+Os relatórios são commits documentais. Não alteram a aplicação publicada. A Beta viva continua a servir o build de `f7f7a75d`.
 
 ## O que já estava validado ao vivo
 
@@ -114,6 +116,10 @@ Código de insights e pré-análise identificado. Não se atribuiu à KAI nenhum
 ## Regressões
 
 Não foi observada regressão de runtime no GET. A ausência de reteste de clique significa que uma regressão visual autenticada **não pode ser excluída** por esta sessão. O Last-Modified inalterado indica que o artefacto publicado é o mesmo da validação anterior.
+
+## Páginas de imagem
+
+As páginas sem camada de texto foram renderizadas e lidas. Parte 2 páginas 69–71, máxima atenção 179–180 e revisão 137–139 mostram anúncios informais de arrendamento e venda. A revisão página 126 mostra capturas do painel Superadministrador. Nenhuma dessas páginas ficou por renderizar.
 
 ## Conclusão de QA
 
