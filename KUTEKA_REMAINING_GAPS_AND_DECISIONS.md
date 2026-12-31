@@ -2,14 +2,14 @@
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `1a985ce0022e5c09e5a77f8ed698b6e731ecb726`  
+**Ramo documental antes desta revisão:** `790c4803b567481564b9bb18add0ec9852f820b6`  
 **Matriz:** 867 linhas
 
 ## Resumo executivo
 
 A home do Cliente no commit actual já foi validada ao vivo e não entra nesta lista de pendências. O que resta divide-se em quatro grupos: problemas técnicos corrigíveis com autorização existente; decisões do Founder; validação externa; e funcionalidades futuras que não devem atrasar a Beta actual.
 
-A matriz tem 130 linhas NÃO IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 43 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo.
+A matriz tem 156 linhas NÃO IMPLEMENTADA e 290 linhas PARCIALMENTE IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 58 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo. FORA DO ÂMBITO ACTUAL ficou em 165 linhas, só para método, estratégia pura, ou evolução adiada pela própria fonte.
 
 Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
@@ -18,7 +18,7 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### A1. Reteste autenticado dos fluxos que não são a home já validada
 
 - **O que falta:** retestar, com sessão de teste, sino, popovers, área do prestador, patrimónios do parceiro, reconciliação e recusas de acesso.
-- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 43 linhas como IMPLEMENTADA, MAS NÃO VALIDADA e 11 linhas como BLOQUEADA POR CREDENCIAIS.
+- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 58 linhas como IMPLEMENTADA, MAS NÃO VALIDADA e 26 linhas como BLOQUEADA POR CREDENCIAIS.
 - **Risco:** um fluxo parcial continuar sem prova de comportamento.
 - **Dependência:** sessão já aberta. A conta Founder não deve ser usada. Se for precisa palavra-passe, o teste fica BLOQUEADA POR CREDENCIAIS.
 - **Quem age:** operador técnico.
@@ -105,6 +105,26 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 - **O que se resolve tecnicamente:** ensaio documentado.
 - **Teste:** restaurar uma cópia e verificar login e um anúncio.
 
+### A10. Ciclo de lead do agente
+
+- **O que falta:** Lead ID, processo, chat oficial, histórico, visitas, propostas, contratos e resultado ligados ao mesmo ciclo, e a resposta a quantos clientes do agente chegaram a contrato.
+- **Porquê:** a migração `0048` só atribui `property_interests.assigned_agent_id`. R0035 está PARCIALMENTE IMPLEMENTADA.
+- **Risco:** o agente desvia o cliente e a empresa não mede a conversão.
+- **Dependência:** autorização do Founder para o ciclo completo. A atribuição mínima já existe.
+- **Quem age:** técnico, depois da autorização do ciclo; Founder para a regra comercial.
+- **O que se resolve tecnicamente:** o reteste da atribuição existente pode avançar com sessão. O Lead ID e o relatório de conversão esperam autorização.
+- **Teste que confirma:** um interesse atribuído mostra Lead ID, o percurso até ao contrato, e o Founder lê quantos clientes desse agente chegaram a contrato.
+
+### A11. Distinção entre duração comercial e rotação técnica
+
+- **O que falta:** um painel em que o Founder configure a duração comercial da campanha, distinto da rotação técnica.
+- **Porquê:** `finance_campaigns.starts_at` e `ends_at` são a validade comercial. `PREMIUM_AD_ROTATION_MS_DEFAULT = 90_000` é a rotação técnica. R0405 e R0406 estão PARCIALMENTE IMPLEMENTADA. Não há temporizador de 90 minutos.
+- **Risco:** tratar 90 segundos como duração da campanha, ou inventar um prazo que o código não tem.
+- **Dependência:** sessão Founder para o reteste. Preço e duração oficial dependem do Founder.
+- **Quem age:** técnico para o reteste; Founder para o painel comercial.
+- **O que se resolve tecnicamente:** retestar leitura de `starts_at` e `ends_at`. O painel completo espera autorização.
+- **Teste que confirma:** uma campanha fora de `starts_at`/`ends_at` não aparece; a rotação do anúncio continua cerca de 90 segundos.
+
 ## B. Decisões do Founder
 
 ### B1. Activar ou manter desligado o Kuteka Pay real
@@ -129,8 +149,8 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
 ### B3. Assistência de procura persistente
 
-- **O que falta:** decidir duração, canais e se o benefício é Premium ou não.
-- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `AssistedLocationPanel.tsx` não é essa assistência.
+- **O que falta:** decidir duração, canais e se o benefício é Premium ou não. R0264 pede três níveis: Standard, Premium e Persistent Search Assistance.
+- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `/app/encontrar-casa` é pesquisa prioritária em sandbox. `AssistedLocationPanel.tsx` não é essa assistência. R0264 está PARCIALMENTE IMPLEMENTADA.
 - **Risco:** prometer acompanhamento que a plataforma não faz.
 - **Dependência:** decisão comercial e autorização de funcionalidade.
 - **Quem decide:** Founder.
@@ -186,6 +206,26 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 - **Quem decide:** Founder.
 - **O que se resolve tecnicamente:** nada.
 - **Teste:** o Founder confirma por escrito o protocolo vigente.
+
+### B10. Distinguir cargo, função, responsabilidade, autoridade, permissão e delegação
+
+- **O que falta:** um modelo que separe os seis conceitos pedidos em R0053.
+- **Porquê:** há `public.roles`, `MODE_LENS` e `user_permission_grants`. O grant acrescenta um `permission_code` e não cria função, responsabilidade ou autoridade próprias. R0053 está PARCIALMENTE IMPLEMENTADA.
+- **Risco:** tratar papel, permissão e delegação como a mesma coisa.
+- **Dependência:** autorização. Esta auditoria não alterou RLS.
+- **Quem decide:** Founder.
+- **O que se resolve tecnicamente:** nada de modelo novo sem autorização.
+- **Teste:** um grant mostra permissão sem mudar o cargo, e a auditoria distingue delegação de papel.
+
+### B11. Pedidos informais sensíveis
+
+- **O que falta:** um processo institucional que impeça o administrador de executar em silêncio um pedido recebido por telefone, WhatsApp, email pessoal ou influência.
+- **Porquê:** R0162 está NÃO IMPLEMENTADA. `AuditCenterPanel.tsx` lista eventos e não faz esse encaminhamento.
+- **Risco:** suspensão, dados ou pagamentos alterados fora do processo.
+- **Dependência:** autorização do Founder.
+- **Quem decide:** Founder.
+- **O que se resolve tecnicamente:** nada de processo novo sem autorização.
+- **Teste:** um pedido sensível informal fica registado e não é executado sem o processo institucional.
 
 ### B9. Produção
 
