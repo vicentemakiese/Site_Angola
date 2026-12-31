@@ -13,24 +13,24 @@ As alterações da home já validadas ao vivo no mesmo commit, com o mesmo Last-
 
 ## GET fresco
 
-| Pedido | HTTP | Last-Modified | Nota |
-| --- | --- | --- | --- |
-| `https://kuteka-beta.onrender.com/` | 200 | Thu, 31 Dec 2026 07:10:02 UTC | 08:10 Luanda |
-| `https://kuteka-beta.onrender.com/health.json` | 200 | Thu, 31 Dec 2026 07:10:02 UTC | `status: ok`, modo static |
-| `https://kuteka-beta.onrender.com/app` | 200 | Thu, 31 Dec 2026 07:10:01 UTC | casca HTML; não prova a home autenticada |
-| `https://kuteka-beta.onrender.com/app/fundador` | 200 | Thu, 31 Dec 2026 07:10:01 UTC | casca HTML; sem sessão não prova o Founder Center |
-| `https://kutekalink.com/` | 200 | Wed, 30 Dec 2026 20:31:39 UTC | 21:31 Luanda, 30 Dez |
-| `https://kutekalink.com/health.json` | 200 | Wed, 30 Dec 2026 20:31:39 UTC | produção inalterada |
+| Pedido                                          | HTTP | Last-Modified                 | Nota                                              |
+| ----------------------------------------------- | ---- | ----------------------------- | ------------------------------------------------- |
+| `https://kuteka-beta.onrender.com/`             | 200  | Thu, 31 Dec 2026 07:10:02 UTC | 08:10 Luanda                                      |
+| `https://kuteka-beta.onrender.com/health.json`  | 200  | Thu, 31 Dec 2026 07:10:02 UTC | `status: ok`, modo static                         |
+| `https://kuteka-beta.onrender.com/app`          | 200  | Thu, 31 Dec 2026 07:10:01 UTC | casca HTML; não prova a home autenticada          |
+| `https://kuteka-beta.onrender.com/app/fundador` | 200  | Thu, 31 Dec 2026 07:10:01 UTC | casca HTML; sem sessão não prova o Founder Center |
+| `https://kutekalink.com/`                       | 200  | Wed, 30 Dec 2026 20:31:39 UTC | 21:31 Luanda, 30 Dez                              |
+| `https://kutekalink.com/health.json`            | 200  | Wed, 30 Dec 2026 20:31:39 UTC | produção inalterada                               |
 
 O HTML público da landing mostra a mensagem de Beta. Isso não distingue a home do Cliente.
 
 ## Git e PR
 
-| Referência | SHA ou estado |
-| --- | --- |
+| Referência                                                 | SHA ou estado                              |
+| ---------------------------------------------------------- | ------------------------------------------ |
 | `origin/grok/final-kuteka-completion` antes dos relatórios | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431` |
-| `origin/main` | `450894f25e6692ca8889a1519927de127fd5da57` |
-| PR 84 | aberta, não fundida, head `f7f7a75d` |
+| `origin/main`                                              | `450894f25e6692ca8889a1519927de127fd5da57` |
+| PR 84                                                      | aberta, não fundida, head `f7f7a75d`       |
 
 Os relatórios desta auditoria são um commit documental posterior. Não alteram a aplicação publicada. A Beta viva continua a servir o build de `f7f7a75d` até uma publicação autorizada.
 
@@ -100,16 +100,16 @@ Código de insights e pré-análise identificado. Não se atribuiu à KAI nenhum
 
 ## Testes não executados
 
-| Teste | Motivo | Classificação do bloqueio |
-| --- | --- | --- |
-| Login novo | palavra-passe não usada | BLOQUEADA POR CREDENCIAIS |
-| Home autenticada nesta sessão | sem sessão disponível ao agente | BLOQUEADA POR CREDENCIAIS |
-| Founder Center com números reais | conta Founder não deve ser usada; sem sessão | BLOQUEADA POR CREDENCIAIS |
-| Delegar e revogar | exige Founder | BLOQUEADA POR CREDENCIAIS |
-| Pagamento sandbox | exige sessão | BLOQUEADA POR CREDENCIAIS |
-| Teste negativo RLS | exige várias contas | BLOQUEADA POR CREDENCIAIS |
-| Viewports 320–1440 | sem browser autenticado nesta sessão | não validado agora |
-| Restore drill | não autorizado nesta tarefa | DOCUMENTADA, MAS NÃO IMPLEMENTADA |
+| Teste                            | Motivo                                       | Classificação do bloqueio         |
+| -------------------------------- | -------------------------------------------- | --------------------------------- |
+| Login novo                       | palavra-passe não usada                      | BLOQUEADA POR CREDENCIAIS         |
+| Home autenticada nesta sessão    | sem sessão disponível ao agente              | BLOQUEADA POR CREDENCIAIS         |
+| Founder Center com números reais | conta Founder não deve ser usada; sem sessão | BLOQUEADA POR CREDENCIAIS         |
+| Delegar e revogar                | exige Founder                                | BLOQUEADA POR CREDENCIAIS         |
+| Pagamento sandbox                | exige sessão                                 | BLOQUEADA POR CREDENCIAIS         |
+| Teste negativo RLS               | exige várias contas                          | BLOQUEADA POR CREDENCIAIS         |
+| Viewports 320–1440               | sem browser autenticado nesta sessão         | não validado agora                |
+| Restore drill                    | não autorizado nesta tarefa                  | DOCUMENTADA, MAS NÃO IMPLEMENTADA |
 
 ## Regressões
 

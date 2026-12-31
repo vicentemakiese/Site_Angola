@@ -19,16 +19,16 @@ A matriz tem 128 linhas. Contagens: CONCLUÍDA E VALIDADA 7; IMPLEMENTADA, MAS N
 
 ## Estado de referência reconfirmado
 
-| Superfície | Resultado do GET fresco | Hora |
-| --- | --- | --- |
-| Beta `https://kuteka-beta.onrender.com/` | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` | 08:10 Luanda |
-| Beta `/health.json` | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`; `status: ok` | 08:10 Luanda |
-| Beta `/app` e `/app/fundador` | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:01 UTC` (casca HTML estática) | 08:10 Luanda |
-| Produção `https://kutekalink.com/` | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` | 21:31 Luanda, 30 Dez |
-| Produção `/health.json` | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` | 21:31 Luanda, 30 Dez |
-| `origin/grok/final-kuteka-completion` | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431` | commit 08:03 Luanda |
-| `origin/main` | `450894f25e6692ca8889a1519927de127fd5da57` | inalterado |
-| PR 84 | aberta, `merged: false`, head `f7f7a75d` | — |
+| Superfície                               | Resultado do GET fresco                                                       | Hora                 |
+| ---------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
+| Beta `https://kuteka-beta.onrender.com/` | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | 08:10 Luanda         |
+| Beta `/health.json`                      | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`; `status: ok`         | 08:10 Luanda         |
+| Beta `/app` e `/app/fundador`            | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:01 UTC` (casca HTML estática) | 08:10 Luanda         |
+| Produção `https://kutekalink.com/`       | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez |
+| Produção `/health.json`                  | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez |
+| `origin/grok/final-kuteka-completion`    | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                    | commit 08:03 Luanda  |
+| `origin/main`                            | `450894f25e6692ca8889a1519927de127fd5da57`                                    | inalterado           |
+| PR 84                                    | aberta, `merged: false`, head `f7f7a75d`                                      | —                    |
 
 Não houve commit autorizado posterior a `f7f7a75d` no momento desta auditoria.
 
@@ -40,15 +40,15 @@ O ficheiro `2_Lista de recomendações.pdf` **não existe** nesta máquina. A pe
 
 ### Ficheiros efectivamente lidos, página a página
 
-| Ficheiro | Páginas | Páginas sem texto legível |
-| --- | --- | --- |
-| `...\Lista de recomendações_compressed parte1_2_3\1_Lista de recomendações Kuteka_compressed.pdf` | 129 | nenhuma |
-| `...\2_Lista de recomendações_compressed.pdf` | 205 | 69 e 71 sem camada de texto; 70 só com um carácter solto |
-| `...\3_Lista de recomendações_compressed.pdf` | 157 | nenhuma |
-| `...\Lista de recomendações Kuteka_maxima atenção e importância.pdf` | 442 | 180 sem camada de texto |
-| `...\Lista de recomendações Kuteka_maxima atenção e importância.docx` (30 Set 2026) | 446 páginas Word | lido por extracção Word |
-| `...\Kuteka\revisão da Lista de Recomendações para o Grok.pdf` | 497 | 126, 137 e 139 sem camada de texto |
-| `...\Kuteka\revisão da Lista de Recomendações para o Grok.docx` | 497 páginas Word | lido por extracção Word |
+| Ficheiro                                                                                          | Páginas          | Páginas sem texto legível                                |
+| ------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------- |
+| `...\Lista de recomendações_compressed parte1_2_3\1_Lista de recomendações Kuteka_compressed.pdf` | 129              | nenhuma                                                  |
+| `...\2_Lista de recomendações_compressed.pdf`                                                     | 205              | 69 e 71 sem camada de texto; 70 só com um carácter solto |
+| `...\3_Lista de recomendações_compressed.pdf`                                                     | 157              | nenhuma                                                  |
+| `...\Lista de recomendações Kuteka_maxima atenção e importância.pdf`                              | 442              | 180 sem camada de texto                                  |
+| `...\Lista de recomendações Kuteka_maxima atenção e importância.docx` (30 Set 2026)               | 446 páginas Word | lido por extracção Word                                  |
+| `...\Kuteka\revisão da Lista de Recomendações para o Grok.pdf`                                    | 497              | 126, 137 e 139 sem camada de texto                       |
+| `...\Kuteka\revisão da Lista de Recomendações para o Grok.docx`                                   | 497 páginas Word | lido por extracção Word                                  |
 
 As páginas sem texto são páginas de imagem. O texto adjacente indica exemplos de publicações em Angola e capturas de interface. O conteúdo visual dessas páginas **não foi transcrito** e **não foi inventado**.
 
