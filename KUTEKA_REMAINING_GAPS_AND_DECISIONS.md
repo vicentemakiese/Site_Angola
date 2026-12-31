@@ -2,7 +2,7 @@
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `991e9cbd2b157478c80d0b0c3eface7107bf0353`  
+**Ramo documental antes desta revisão:** `1c4c3bb7c0a1f744349cbe5bd1fedefd3ed48533`  
 **Matriz:** 867 linhas
 
 ## Resumo executivo
@@ -150,7 +150,7 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### B3. Assistência de procura persistente
 
 - **O que falta:** decidir duração, canais e se o benefício é Premium ou não. R0264 pede três níveis: Standard, Premium e Persistent Search Assistance. R0719 pede período não hardcoded, configuração do Founder em Feature Management, histórico, auditoria, verificações cumulativas e assistência sem estatuto Premium.
-- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `/app/encontrar-casa` é pesquisa prioritária em sandbox. `FeatureFlagsPanel.tsx` só liga ou desliga flags. `AssistedLocationPanel.tsx` não é essa assistência. R0264 está PARCIALMENTE IMPLEMENTADA. R0719 está NÃO IMPLEMENTADA.
+- **Porquê:** a lista pede 4 meses configuráveis. O motor não existe. `/app/encontrar-casa` é pesquisa prioritária em sandbox. `FeatureFlagsPanel.tsx` só liga ou desliga flags. `AssistedLocationPanel.tsx` não é essa assistência. R0264 está PARCIALMENTE IMPLEMENTADA. R0719, R0265 e R0255 estão NÃO IMPLEMENTADA.
 - **Risco:** prometer acompanhamento que a plataforma não faz.
 - **Dependência:** decisão comercial e autorização de funcionalidade.
 - **Quem decide:** Founder.

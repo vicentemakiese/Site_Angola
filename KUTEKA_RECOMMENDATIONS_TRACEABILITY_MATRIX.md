@@ -2,7 +2,7 @@
 
 Data: 31 de Dezembro de 2026, hora de Luanda.
 
-Aplicação publicada na Beta: `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`. Esta revisão corrige a matriz do commit `991e9cbd`.
+Aplicação publicada na Beta: `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`. Esta revisão corrige a matriz do commit `1c4c3bb7`.
 
 ## Resumo executivo
 

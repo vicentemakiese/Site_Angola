@@ -2,13 +2,13 @@
 
 **Data:** 31 de Dezembro de 2026, hora de Luanda (UTC+1)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `991e9cbd2b157478c80d0b0c3eface7107bf0353`
+**Ramo documental antes desta revisão:** `1c4c3bb7c0a1f744349cbe5bd1fedefd3ed48533`
 
 ## Resumo executivo
 
-O runtime foi reconfirmado por GET nesta revisão, às 11:54 Luanda. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `991e9cbd`, não `f7f7a75d`.
+O runtime foi reconfirmado por GET nesta revisão, às 12:06 Luanda. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `1c4c3bb7`, não `f7f7a75d`.
 
-Esta sessão não repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. A matriz tem 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA, porque o código ou o ecrã existe e o clique não foi repetido, e 30 linhas BLOQUEADA POR CREDENCIAIS, quando a prova restante exige sessão e não pôde ser fechada só com a leitura do código. As 8 linhas da home permanecem CONCLUÍDA E VALIDADA pela validação ao vivo anterior no build inalterado. Contagens da matriz: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 31; PARCIALMENTE IMPLEMENTADA 264; NÃO IMPLEMENTADA 150; DOCUMENTADA, MAS NÃO IMPLEMENTADA 121; PENDENTE DE DECISÃO DO FOUNDER 28; PENDENTE DE TERCEIROS 33; FORA DO ÂMBITO ACTUAL 202; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 30; SUPERADA OU SUBSTITUÍDA 0. R0019, R0242, R0038, R0073 e R0138 respondem ao pedido de cada linha. R0719 está NÃO IMPLEMENTADA e regista o período configurável, Feature Management, histórico, auditoria, verificações cumulativas e a ausência de estatuto Premium.
+Esta sessão não repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. A matriz tem 31 linhas IMPLEMENTADA, MAS NÃO VALIDADA, porque o código ou o ecrã existe e o clique não foi repetido, e 30 linhas BLOQUEADA POR CREDENCIAIS, quando a prova restante exige sessão e não pôde ser fechada só com a leitura do código. As 8 linhas da home permanecem CONCLUÍDA E VALIDADA pela validação ao vivo anterior no build inalterado. Contagens da matriz: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 31; PARCIALMENTE IMPLEMENTADA 264; NÃO IMPLEMENTADA 150; DOCUMENTADA, MAS NÃO IMPLEMENTADA 121; PENDENTE DE DECISÃO DO FOUNDER 28; PENDENTE DE TERCEIROS 33; FORA DO ÂMBITO ACTUAL 202; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 30; SUPERADA OU SUBSTITUÍDA 0. R0019, R0242, R0038, R0073 e R0138 respondem ao pedido de cada linha. R0719 e R0265 estão NÃO IMPLEMENTADA e registam o período configurável, Feature Management, histórico, auditoria, verificações cumulativas e a ausência de estatuto Premium. R0255 regista que o prazo configurável da recuperação de procura também não existe.
 
 As alterações da home já validadas ao vivo no mesmo commit, com o mesmo Last-Modified, não são reabertas e não são listadas como pendentes.
 
@@ -29,7 +29,7 @@ O HTML público da landing mostra a mensagem de Beta. Isso não distingue a home
 | Referência                                                | SHA ou estado                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Aplicação publicada na Beta                               | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                              |
-| `origin/grok/final-kuteka-completion` antes desta revisão | `991e9cbd2b157478c80d0b0c3eface7107bf0353`                                              |
+| `origin/grok/final-kuteka-completion` antes desta revisão | `1c4c3bb7c0a1f744349cbe5bd1fedefd3ed48533`                                              |
 | `origin/main`                                             | `450894f25e6692ca8889a1519927de127fd5da57`                                              |
 | PR 84                                                     | aberta, não fundida, título «Reorganize Client home around search, tiles, and listings» |
 
