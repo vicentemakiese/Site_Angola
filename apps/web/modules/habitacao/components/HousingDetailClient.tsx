@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Badge, Button, Heading, buttonVariants } from '@kuteka/ui';
 import { cn } from '@kuteka/shared';
 import { formatAoa } from '@/lib/format/aoa';
+import { createBrowserClient } from '@/lib/supabase/client';
 import { useAppSession } from '@/modules/authentication/components/app-session';
 import { useLocale } from '@/modules/i18n/LocaleProvider';
 import { ExperiencePulse } from '@/modules/kocc/components/ExperiencePulse';
@@ -21,6 +22,7 @@ import { SessionStatusGate } from '@/modules/shell/components/SessionStatusGate'
 import { SoftListSlot } from '@/modules/shell/components/SoftListSlot';
 import { NotifyAvailabilityButton } from '@/modules/ops/components/NotifyAvailabilityButton';
 import { availabilityLabel } from '../lib/visit-request';
+import { rememberListingViewed } from '../lib/listing-view-history';
 import { showcaseById } from '../lib/demo-showcase';
 import { getHabitacaoCopy } from '../content';
 import {
@@ -61,6 +63,24 @@ export function HousingDetailClient({ id }: { id: string }) {
         listPropertyMedia(id),
         canExplore ? listMyInterests() : Promise.resolve({ ok: true as const, data: [] }),
       ]);
+      const opened = prop.ok ? prop.data : showcaseById(id);
+      if (opened) {
+        try {
+          const client = createBrowserClient();
+          const {
+            data: { user },
+          } = await client.auth.getUser();
+          if (user) {
+            rememberListingViewed({
+              userId: user.id,
+              email: user.email ?? session?.email,
+              listingId: opened.id,
+            });
+          }
+        } catch {
+          // View history is best-effort and must not block the detail page.
+        }
+      }
       if (cancelled) return;
       if (!prop.ok) {
         const demo = showcaseById(id);
@@ -95,7 +115,7 @@ export function HousingDetailClient({ id }: { id: string }) {
     return () => {
       cancelled = true;
     };
-  }, [id, canExplore, sessionStatus]);
+  }, [id, canExplore, sessionStatus, session?.email]);
 
   async function onInterest() {
     setBusy(true);

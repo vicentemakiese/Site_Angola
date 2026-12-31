@@ -70,8 +70,8 @@ function NavList({
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Procurar destino"
-        aria-label="Procurar no menu"
+        placeholder="Filtrar destinos do menu"
+        aria-label="Filtrar destinos do menu"
         className="w-full rounded-kuteka border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-300"
       />
 

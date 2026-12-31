@@ -18,7 +18,6 @@ import {
 import { getAuthCopy } from '../content';
 import { trackBetaFeature } from '@/modules/kocc/services/kocc-client';
 import { useAppSession } from './app-session';
-import { ClientHomeQuickActions } from '@/modules/client-area/components/ClientHomeQuickActions';
 
 /**
  * /app home — experience cockpit driven by the official role operating matrix.
@@ -92,17 +91,15 @@ export function AppHomeClient() {
 
   return (
     <div className="flex flex-col gap-4" data-client-home={clientHome ? 'true' : undefined}>
-      {clientHome ? <ClientHomeQuickActions /> : null}
-
-      <header className="kuteka-detail-panel flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <p className="kuteka-detail-eyebrow">{modeBadgeLabel(mode, locale)}</p>
-          <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
-            {greetingName ? `${copy.app.welcome}, ${greetingName}` : copy.app.welcomeAnonymous}
-          </h1>
-          {clientHome ? null : <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>}
-        </div>
-        {clientHome ? null : (
+      {clientHome ? null : (
+        <header className="kuteka-detail-panel flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="kuteka-detail-eyebrow">{modeBadgeLabel(mode, locale)}</p>
+            <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
+              {greetingName ? `${copy.app.welcome}, ${greetingName}` : copy.app.welcomeAnonymous}
+            </h1>
+            <p className="kuteka-detail-body mt-0.5">{profile.mission}</p>
+          </div>
           <div className="flex flex-wrap gap-2">
             {profile.homeCtas.map((cta) => (
               <Link
@@ -120,8 +117,8 @@ export function AppHomeClient() {
               </Link>
             ))}
           </div>
-        )}
-      </header>
+        </header>
+      )}
 
       {clientHome && showFeed ? <PlatformFeed canExplore={canHousing} /> : null}
 

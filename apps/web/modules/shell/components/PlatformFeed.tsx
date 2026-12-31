@@ -239,6 +239,17 @@ export function PlatformFeed({ canExplore }: { canExplore: boolean }) {
             let inFeedSlotCount = 0;
             return items.map((item) => {
               if (item.kind === 'marker') {
+                if (mode === 'client' && item.theme.id === 'new' && item.key === 'marker-new-p0') {
+                  return (
+                    <p
+                      key={item.key}
+                      className="px-1 text-sm text-slate-200"
+                      data-client-new-properties="true"
+                    >
+                      Novos patrimónios disponíveis
+                    </p>
+                  );
+                }
                 return (
                   <FeedMarker
                     key={item.key}

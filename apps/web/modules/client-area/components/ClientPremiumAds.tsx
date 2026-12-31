@@ -18,15 +18,6 @@ export function ClientPremiumAds({ compact = false }: { compact?: boolean }) {
       data-client-kai-safe="true"
       data-client-premium-compact={compact ? 'true' : 'false'}
     >
-      <div className={compact ? 'px-1' : 'kuteka-detail-panel px-4 py-3'}>
-        <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Patrocinada</p>
-        {compact ? null : (
-          <p className="mt-1 text-xs text-slate-600">
-            Um cartão de cada vez. A rotação mantém o painel visível. Sem empresa real, a Kuteka
-            mostra publicidade institucional.
-          </p>
-        )}
-      </div>
       <div data-client-ad-slots="true">
         {ready && current ? (
           <div data-client-ad-slot="1">
