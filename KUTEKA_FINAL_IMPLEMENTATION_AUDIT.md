@@ -3,7 +3,7 @@
 **Data:** 31 de Dezembro de 2026, hora de Luanda (UTC+1)  
 **Âmbito:** auditoria de leitura. Sem publicação, sem merge, sem migração remota, sem alteração de RBAC/RLS, sem alteração de regras comerciais.  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `227d4b335fd2b6274d850236b4b8933edd415219`  
+**Ramo documental antes desta revisão:** `1a985ce0022e5c09e5a77f8ed698b6e731ecb726`  
 **Branch:** `grok/final-kuteka-completion`  
 **PR:** [#84](https://github.com/vicentemakiese/Site_Angola/pull/84) aberta, não fundida  
 **`origin/main`:** `450894f25e6692ca8889a1519927de127fd5da57`
@@ -16,7 +16,7 @@ O trabalho técnico autorizado mais recente está publicado só na Beta: limpeza
 
 Uma recomendação só é CONCLUÍDA E VALIDADA quando há evidência de comportamento real. Código, botão, página, migração local ou documento não bastam. O GET desta revisão confirmou a Beta e a produção. O reteste autenticado de clique não foi repetido: não havia sessão assinada disponível e não foi usada palavra-passe. As alterações da home já validadas ao vivo no mesmo commit, com o Last-Modified inalterado, não são listadas como pendentes.
 
-A matriz reconstruída tem 857 linhas. Cada linha é uma recomendação, instrução, requisito, condição, restrição ou exemplo visual distinto, com o texto original completo. Os textos são únicos. Contagens: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 0; PARCIALMENTE IMPLEMENTADA 135; NÃO IMPLEMENTADA 523; DOCUMENTADA, MAS NÃO IMPLEMENTADA 48; PENDENTE DE DECISÃO DO FOUNDER 3; PENDENTE DE TERCEIROS 7; FORA DO ÂMBITO ACTUAL 83; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 50; SUPERADA OU SUBSTITUÍDA 0. As 8 linhas concluídas são só a home já validada ao vivo. Os 50 testes que exigem sessão ficam BLOQUEADA POR CREDENCIAIS. Detalhe em `KUTEKA_RECOMMENDATIONS_TRACEABILITY_MATRIX.md`.
+A matriz corrigida tem 867 linhas. Cada linha é uma recomendação distinta. Linhas que juntavam recomendações diferentes foram separadas. O texto de R0002 foi reposto a partir da página legível: «ID Requisito O que entendeste». Contagens: CONCLUÍDA E VALIDADA 8; IMPLEMENTADA, MAS NÃO VALIDADA 43; PARCIALMENTE IMPLEMENTADA 130; NÃO IMPLEMENTADA 130; DOCUMENTADA, MAS NÃO IMPLEMENTADA 49; PENDENTE DE DECISÃO DO FOUNDER 35; PENDENTE DE TERCEIROS 14; FORA DO ÂMBITO ACTUAL 447; BLOQUEADA POR AUTORIZAÇÃO 0; BLOQUEADA POR CREDENCIAIS 11; SUPERADA OU SUBSTITUÍDA 0. As 8 linhas concluídas são só a home já validada ao vivo. Quando o código ou o ecrã existe e o teste ao vivo não foi feito, a linha fica IMPLEMENTADA, MAS NÃO VALIDADA ou BLOQUEADA POR CREDENCIAIS. Nenhuma linha usa pesquisa de palavras como prova de ausência. Detalhe em `KUTEKA_RECOMMENDATIONS_TRACEABILITY_MATRIX.md`.
 
 A matriz de 13 467 fragmentos do commit `227d4b33` foi substituída. Essa matriz cortava frases, repetia cabeçalhos e usava o mesmo estado anterior em todas as linhas.
 
@@ -24,13 +24,13 @@ A matriz de 13 467 fragmentos do commit `227d4b33` foi substituída. Essa matriz
 
 | Superfície                                                | Resultado do GET fresco                                                       | Hora                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------- |
-| Beta `https://kuteka-beta.onrender.com/`                  | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | 08:10 Luanda           |
+| Beta `https://kuteka-beta.onrender.com/`                  | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`                       | GET às 10:13 Luanda    |
 | Beta `/health.json`                                       | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC`; `status: ok`         | 08:10 Luanda           |
 | Beta `/app`                                               | HTTP 200; Last-Modified `Thu, 31 Dec 2026 07:10:01 UTC` (casca HTML estática) | 08:10 Luanda           |
-| Produção `https://kutekalink.com/`                        | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez   |
+| Produção `https://kutekalink.com/`                        | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | GET às 10:13 Luanda    |
 | Produção `/health.json`                                   | HTTP 200; Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC`                       | 21:31 Luanda, 30 Dez   |
 | Aplicação publicada na Beta                               | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                    | build das 08:10 Luanda |
-| `origin/grok/final-kuteka-completion` antes desta revisão | `227d4b335fd2b6274d850236b4b8933edd415219`                                    | só documentos          |
+| `origin/grok/final-kuteka-completion` antes desta revisão | `1a985ce0022e5c09e5a77f8ed698b6e731ecb726`                                    | só documentos          |
 | `origin/main`                                             | `450894f25e6692ca8889a1519927de127fd5da57`                                    | inalterado             |
 | PR 84                                                     | aberta, não fundida, título preservado                                        | —                      |
 
@@ -112,7 +112,7 @@ Existem superfícies separadas: `/app/fundador` (`FounderCenterClient`) e `/app/
 
 ### Governação e delegações
 
-A migração `0052` cria `user_permission_grants`, concessão, revogação e auditoria. Não há `expires_at` nos grants de permissão. O fluxo autenticado de delegação não foi retestado. Classificação: PARCIALMENTE IMPLEMENTADA.
+A migração `0052` cria `user_permission_grants`, concessão, revogação e auditoria. Não há `expires_at` nos grants de permissão. O menor privilégio, a delegação temporária, a revogação, a auditoria, a sucessão e o relatório de delegações são linhas distintas. A revogação está no código e não foi retestada: IMPLEMENTADA, MAS NÃO VALIDADA. O prazo automático está em falta: NÃO IMPLEMENTADA.
 
 ### Disponibilidade e observação do parceiro
 

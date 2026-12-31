@@ -2,14 +2,14 @@
 
 **Data:** 31 de Dezembro de 2026 (hora de Luanda)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `227d4b335fd2b6274d850236b4b8933edd415219`  
-**Matriz:** 857 linhas
+**Ramo documental antes desta revisão:** `1a985ce0022e5c09e5a77f8ed698b6e731ecb726`  
+**Matriz:** 867 linhas
 
 ## Resumo executivo
 
 A home do Cliente no commit actual já foi validada ao vivo e não entra nesta lista de pendências. O que resta divide-se em quatro grupos: problemas técnicos corrigíveis com autorização existente; decisões do Founder; validação externa; e funcionalidades futuras que não devem atrasar a Beta actual.
 
-As lacunas abaixo nomeiam capacidades em falta. Não repetem as 523 linhas NÃO IMPLEMENTADA da matriz como se cada linha fosse uma capacidade distinta já provada ausente por teste vivo. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção.
+A matriz tem 130 linhas NÃO IMPLEMENTADA. Cada uma nomeia o ficheiro, a rota, a migração ou o comportamento em falta verificado nessa linha. As lacunas abaixo agrupam essas faltas. Cada lacuna indica o que falta, a razão, o risco, a dependência, quem age, o que se resolve tecnicamente e o teste que confirma a correcção. As 43 linhas IMPLEMENTADA, MAS NÃO VALIDADA têm código ou ecrã e ainda não têm reteste ao vivo.
 
 Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 
@@ -18,7 +18,7 @@ Nada aqui autoriza publicação, merge, migração remota ou alteração de RLS.
 ### A1. Reteste autenticado dos fluxos que não são a home já validada
 
 - **O que falta:** retestar, com sessão de teste, sino, popovers, área do prestador, patrimónios do parceiro, reconciliação e recusas de acesso.
-- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 50 linhas como BLOQUEADA POR CREDENCIAIS.
+- **Porquê:** esta auditoria confirmou o GET e leu o código. Não repetiu cliques autenticados e não usou palavra-passe. A matriz classifica 43 linhas como IMPLEMENTADA, MAS NÃO VALIDADA e 11 linhas como BLOQUEADA POR CREDENCIAIS.
 - **Risco:** um fluxo parcial continuar sem prova de comportamento.
 - **Dependência:** sessão já aberta. A conta Founder não deve ser usada. Se for precisa palavra-passe, o teste fica BLOQUEADA POR CREDENCIAIS.
 - **Quem age:** operador técnico.

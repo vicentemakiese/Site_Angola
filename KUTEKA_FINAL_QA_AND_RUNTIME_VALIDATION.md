@@ -2,13 +2,13 @@
 
 **Data:** 31 de Dezembro de 2026, hora de Luanda (UTC+1)  
 **Aplicação publicada na Beta:** `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`  
-**Ramo documental antes desta revisão:** `227d4b335fd2b6274d850236b4b8933edd415219`
+**Ramo documental antes desta revisão:** `1a985ce0022e5c09e5a77f8ed698b6e731ecb726`
 
 ## Resumo executivo
 
-O runtime foi reconfirmado por GET nesta revisão. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `227d4b33`, não `f7f7a75d`.
+O runtime foi reconfirmado por GET nesta revisão, às 10:13 Luanda. A Beta responde com Last-Modified `Thu, 31 Dec 2026 07:10:02 UTC` (08:10 Luanda) e continua a servir a aplicação `f7f7a75d`. A produção responde com Last-Modified `Wed, 30 Dec 2026 20:31:39 UTC` (21:31 Luanda, 30 Dez). `main` continua em `450894f2`. A PR 84 continua aberta e não fundida. O head documental antes desta revisão é `1a985ce0`, não `f7f7a75d`.
 
-Esta sessão não repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. Os testes que exigem palavra-passe ficam BLOQUEADA POR CREDENCIAIS. A matriz reconstruída tem 50 linhas com essa classificação. As 8 linhas da home permanecem CONCLUÍDA E VALIDADA pela validação ao vivo anterior no build inalterado.
+Esta sessão não repetiu o percurso autenticado de clique. Não havia sessão assinada disponível para este agente e não foi introduzida palavra-passe. A matriz tem 43 linhas IMPLEMENTADA, MAS NÃO VALIDADA, porque o código ou o ecrã existe e o clique não foi repetido, e 11 linhas BLOQUEADA POR CREDENCIAIS, quando a prova restante exige sessão e não pôde ser fechada só com a leitura do código. As 8 linhas da home permanecem CONCLUÍDA E VALIDADA pela validação ao vivo anterior no build inalterado.
 
 As alterações da home já validadas ao vivo no mesmo commit, com o mesmo Last-Modified, não são reabertas e não são listadas como pendentes.
 
@@ -29,7 +29,7 @@ O HTML público da landing mostra a mensagem de Beta. Isso não distingue a home
 | Referência                                                | SHA ou estado                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Aplicação publicada na Beta                               | `f7f7a75df18c763fa9d890d9578c8ac1e7c5a431`                                              |
-| `origin/grok/final-kuteka-completion` antes desta revisão | `227d4b335fd2b6274d850236b4b8933edd415219`                                              |
+| `origin/grok/final-kuteka-completion` antes desta revisão | `1a985ce0022e5c09e5a77f8ed698b6e731ecb726`                                              |
 | `origin/main`                                             | `450894f25e6692ca8889a1519927de127fd5da57`                                              |
 | PR 84                                                     | aberta, não fundida, título «Reorganize Client home around search, tiles, and listings» |
 
@@ -117,7 +117,7 @@ Não se atribuiu à KAI nenhuma decisão do Founder. Não houve percurso autenti
 | Viewports 320–1440                                        | sem browser autenticado nesta sessão         | BLOQUEADA POR CREDENCIAIS         |
 | Restore drill                                             | não autorizado nesta tarefa                  | DOCUMENTADA, MAS NÃO IMPLEMENTADA |
 
-A matriz tem 50 linhas BLOQUEADA POR CREDENCIAIS. Esse número corresponde aos itens cujo comportamento depende de sessão e cujo teste não foi feito sem palavra-passe. Não é a contagem de todos os testes da tabela acima, porque vários testes da tabela cobrem o mesmo bloqueio de sessão em mais do que uma linha.
+A matriz tem 11 linhas BLOQUEADA POR CREDENCIAIS e 43 linhas IMPLEMENTADA, MAS NÃO VALIDADA. A tabela acima lista os testes de sessão que esta passagem não repetiu. Quando o código ou o ecrã foi lido e o clique não foi feito, a linha fica IMPLEMENTADA, MAS NÃO VALIDADA.
 
 ## Regressões
 
@@ -129,4 +129,4 @@ As páginas sem camada de texto foram renderizadas e lidas. Parte 2 páginas 69�
 
 ## Conclusão de QA
 
-A Beta e a produção estão no estado de referência. A aplicação no commit `f7f7a75d` não foi republicada por esta auditoria. O QA autenticado completo da plataforma não está fechado. Só o estado HTTP e as verificações de código acima foram feitos agora. A matriz e os outros relatórios usam as mesmas contagens: 857 linhas, 8 concluídas, 50 bloqueadas por credenciais.
+A Beta e a produção estão no estado de referência. A aplicação no commit `f7f7a75d` não foi republicada por esta auditoria. O QA autenticado completo da plataforma não está fechado. Só o estado HTTP e as verificações de código acima foram feitos agora. A matriz e os outros relatórios usam as mesmas contagens: 867 linhas, 8 concluídas, 43 implementadas mas não validadas, 11 bloqueadas por credenciais.
